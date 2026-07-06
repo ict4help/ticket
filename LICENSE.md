@@ -1,21 +1,138 @@
-The MIT License (MIT)
+# Allinside RO Commercial Software License Agreement (ASLA)
 
-Copyright (c) Taylor Otwell
+**Version:** 1.0
+**Copyright © Allinside RO. All rights reserved.**
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+## 1. General
 
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
+This software and its source code ("Software") are the intellectual property of **Allinside RO**.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
+By installing, copying, modifying, or using this Software, you agree to the terms of this License Agreement.
+
+---
+
+# BASIC License
+
+The BASIC License grants the Licensee the following rights:
+
+### Permitted
+
+* Use the Software for personal or commercial purposes.
+* Modify the source code for internal use.
+* Customize the Software according to business needs.
+* Install the Software on the number of domains or servers specified in the purchase.
+
+### Restrictions
+
+The Licensee may **NOT**:
+
+* Sell the Software.
+* Resell the Software.
+* Redistribute the Software.
+* Publish the source code.
+* Offer the Software as a competing product or template.
+* Transfer the license to another person or company without written approval from Allinside RO.
+
+### Support
+
+The BASIC License **does not include technical support or software updates**, unless otherwise specified in the purchase agreement.
+
+---
+
+# PREMIUM License
+
+The PREMIUM License includes all rights granted by the BASIC License.
+
+Additionally, the Licensee receives:
+
+* Technical support during the active support period.
+* Bug fixes.
+* Software updates released during the support period.
+* Priority assistance from Allinside RO.
+
+### Restrictions
+
+The Licensee may **NOT**:
+
+* Sell or redistribute the Software.
+* Publish or distribute the source code.
+* Transfer the license without written permission from Allinside RO.
+
+---
+
+# RESELLER License
+
+The RESELLER License includes all rights granted by the PREMIUM License.
+
+Additionally, the Licensee may:
+
+* Resell the Software to third parties.
+* Deploy the Software for clients.
+* Modify the Software before resale.
+
+### Mandatory Conditions
+
+The Licensee **must**:
+
+* Keep the footer attribution:
+
+> **Built by Allinside RO**
+
+or
+
+> **Powered by Allinside RO**
+
+The attribution must remain visible within the application unless Allinside RO grants written permission for its removal.
+
+### Restrictions
+
+The Licensee may **NOT**:
+
+* Claim ownership of the original Software.
+* Remove copyright notices.
+* Sell the source code as an independent software product.
+* Grant reseller rights to other parties unless expressly authorized by Allinside RO.
+
+---
+
+# Ownership
+
+Purchasing a license does **not** transfer ownership of the Software.
+
+All copyrights, trademarks, design rights, and source code ownership remain the exclusive property of **Allinside RO**.
+
+---
+
+# Modifications
+
+The Licensee may modify any part of the Software for internal use.
+
+Ownership of the original Software remains with Allinside RO.
+
+---
+
+# Warranty Disclaimer
+
+The Software is provided "AS IS", without any express or implied warranties.
+
+Allinside RO shall not be liable for any direct, indirect, incidental, or consequential damages arising from the use of the Software.
+
+---
+
+# Termination
+
+This License terminates automatically if the Licensee violates any provision of this Agreement.
+
+Upon termination, the Licensee must cease using the Software and destroy all copies unless otherwise agreed in writing.
+
+---
+
+# Governing Law
+
+This Agreement shall be governed by the laws of Romania.
+
+Any disputes shall be resolved by the competent courts of Romania.
+
+---
+
+© Allinside RO. All Rights Reserved.
