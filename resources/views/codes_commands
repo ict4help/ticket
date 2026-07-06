@@ -1,0 +1,13 @@
+<x-slot name="header">
+    <h2 class="max-w-7xl mx-auto font-semibold text-xl text-gray-800 leading-tight">
+        {{ __('Profile') }}
+    </h2>
+</x-slot>
+
+Cron
+* * * * * php /path/artisan schedule:run >> /dev/null 2>&1 (run the schedules from route/console)
+php artisan schedule:work (run continuously)(daemon)
+
+Seeds
+php artisan db:seed --class=TicketSeeder
+php artisan db:seed --class=ArticleSeeder

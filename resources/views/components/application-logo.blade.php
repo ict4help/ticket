@@ -1,0 +1,1 @@
+<img src="{{url('public/logo.png')}}" class="mt-10">

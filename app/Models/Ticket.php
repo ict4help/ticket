@@ -1,0 +1,52 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use App\Models\Article;
+use Auth;
+
+class Ticket extends Model
+{
+    //
+    use HasFactory;
+    
+    protected $table = 'tickets';
+    protected $fillable = ['ticket_number', 'status', 'priority', 'title', 'customer', 'owner', 'article_count', 'attachment_count', 'last_article_id', 'last_reply_at', 'last_customer_reply_at', 'last_agent_reply_at', 'created_by', 'updated_by'];
+
+    protected static function booted(): void
+    {
+        static::observe(\App\Observers\UserActionsObserver::class);
+    }
+
+    public function scopeMine($query)
+    {
+        return $query->where('owner', auth()->id());
+    }
+
+    public function scopeNew($query)
+    {
+        return $query->where('status', 'New');
+    }
+
+    public function assignedOwner()
+    {
+        return $this->belongsTo(User::class, 'owner');
+    }
+
+    public function createdBy()
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function updatedBy()
+    {
+        return $this->belongsTo(User::class, 'updated_by');
+    }
+
+    public function articles()
+    {
+        return $this->hasMany(Article::class);
+    }
+}
