@@ -2,7 +2,7 @@
     <div class="container-fluid">
 
         <!-- Logo -->
-        <a class="navbar-brand" href="{{ route('dashboard.index') }}">
+        <a class="navbar-brand ms-2" href="{{ route('dashboard.index') }}">
             <x-application-logo-xs />
         </a>
 
@@ -17,7 +17,7 @@
         <div class="collapse navbar-collapse" id="mainNavbar">
 
             <!-- Left menu -->
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <ul class="navbar-nav me-auto mb-2 ms-2 mb-lg-0 gap-3">
 
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('dashboard.index') ? 'active fw-semibold' : '' }}"

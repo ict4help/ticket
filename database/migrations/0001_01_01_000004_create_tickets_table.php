@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('tickets', function (Blueprint $table) {
             $table->id();
             $table->unsignedInteger('ticket_number');
-            $table->enum('status', ['New', 'Open',  'Pending', 'Resolved', 'Closed'])->nullable()->index();
+            $table->enum('status', ['New', 'Open', 'Draft',  'Pending', 'Resolved', 'Closed'])->nullable()->index();
             $table->enum('priority', ['Critical', 'High',  'Medium', 'Low'])->nullable()->index();
             $table->string('title'); //Mail Subject
             $table->string('customer', 100); //Sender email

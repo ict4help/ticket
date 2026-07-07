@@ -14,6 +14,9 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         @include('partials.stylesheets')
+
+        <!-- Page-specific CSS -->
+        @stack('styles')
     </head>
     <body class="font-sans antialiased">
         <div class="min-h-screen bg-gray-100">
@@ -59,5 +62,8 @@
             </footer>
         </div>
         @include('partials.javascripts')
+
+        <!-- Page-specific JS -->
+        @stack('scripts')
     </body>
 </html>

@@ -16,7 +16,7 @@
                             <form method="POST" action="{{ route('emails.send') }}" class="m-0">
                                 @csrf
                                 <button type="submit" class="btn btn-sm btn-info">
-                                    Mail Queue
+                                    Mail Queue Resend
                                 </button>
                             </form>
 

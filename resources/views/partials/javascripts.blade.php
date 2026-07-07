@@ -14,8 +14,8 @@
 <script type="text/javascript" src="{{ asset('quickadmin/js') }}/3.0.2-js-buttons.html5.min.js"></script>
 <script type="text/javascript" src="{{ asset('quickadmin/js') }}/3.0.2-js-buttons.print.min.js"></script>
 
-<script type="text/javascript" src="{{ url('quickadmin/js') }}/3.0.2-dataTables.responsive.js"></script>
-<script type="text/javascript" src="{{ url('quickadmin/js') }}/3.0.2-responsive.bootstrap5.js"></script>
+<script type="text/javascript" src="{{ asset('quickadmin/js') }}/3.0.2-dataTables.responsive.js"></script>
+<script type="text/javascript" src="{{ asset('quickadmin/js') }}/3.0.2-responsive.bootstrap5.js"></script>
 
 <script type="text/javascript">
 const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
@@ -28,35 +28,6 @@ const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstra
         var popoverTriggerList = document.querySelectorAll('[data-bs-toggle="popover"]');
         var popoverList = [...popoverTriggerList].map(popoverTriggerEl => new bootstrap.Popover(popoverTriggerEl));
     });
-</script>
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-    const sidebar = document.getElementById('sidebar');
-    const toggle = document.getElementById('sidebarToggle');
-    const mediaQuery = window.matchMedia('(max-width: 767.98px)');
-
-    function handleScreenChange(e) {
-        sidebar.classList.toggle('collapsed', e.matches);
-    }
-
-    handleScreenChange(mediaQuery);
-    mediaQuery.addEventListener('change', handleScreenChange);
-
-    toggle.addEventListener('click', () => {
-        sidebar.classList.toggle('collapsed');
-        const logo = document.querySelector('#sidebar-logo img, #sidebar-logo svg');
-        if (!logo) return;
-
-        if (sidebar.classList.contains('collapsed')) {
-            logo.style.width = '40px';
-            logo.style.height = 'auto';
-        } else {
-            logo.style.width = '';
-            logo.style.height = '';
-        }
-    });
-});
 </script>
 
 <script>
@@ -74,19 +45,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 buttons: ['copy', 'csv', 'excel', 'print', 'pageLength']
             }
         }
-    });
-
-    // Sidebar toggle fix (CRITICAL)
-    document.getElementById('sidebarToggle')
-        .addEventListener('click', function () {
-            setTimeout(() => {
-                table.columns.adjust().responsive.recalc();
-            }, 300); // must match sidebar animation
-        });
-
-    // Optional: window resize safety
-    window.addEventListener('resize', () => {
-        table.columns.adjust().responsive.recalc();
     });
 </script>
 

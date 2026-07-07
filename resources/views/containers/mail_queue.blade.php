@@ -11,10 +11,8 @@
                             <tr class="text-bg-secondary">
                                 <th>{{ __('ID') }}</th>
                                 <th>{{ __('Ticket Number') }}</th>
+                                <th>{{ __('Article ID') }}</th>
                                 <th>{{ __('Status') }}</th>
-                                <th>{{ __('Title') }}</th>
-                                <th>{{ __('Customer') }}</th>
-                                <th>{{ __('Owner') }}</th>
                                 <th>{{__('Options') }}</th>
                             </tr>
                         </thead>
@@ -24,13 +22,11 @@
                                 @foreach($mailQueues as $mailQueue)
                                     <tr>
                                         <td>{{ $mailQueue->id }}</td>
-                                        <td>{{ $mailQueue->ticket_number }}</td>
+                                        <td>{{ $mailQueue->article->ticket_number }}</td>
+                                        <td>{{ $mailQueue->article_id }}</td>
                                         <td>{{ $mailQueue->status }}</td>
-                                        <td>{{ $mailQueue->title }}</td>
-                                        <td>{{ $mailQueue->customer }}</td>
-                                        <td>{!! $mailQueue->user['name'] ?? ''!!}</td>
                                         <td class="text-center">
-                                            <x-table.actions :model="$mailQueue" route="mailQueue" />
+                                            Send
                                         </td>
                                     </tr>
                                 @endforeach

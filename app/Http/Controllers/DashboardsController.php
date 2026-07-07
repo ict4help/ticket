@@ -29,7 +29,8 @@ class DashboardsController extends Controller
         ")->first();        
         
         if (Auth::user()->role == 'Admin' OR Auth::user()->role == 'Agent') {
-            $mailQueues = MailQueue::all();
+            // $mailQueues = MailQueue::all();
+            $mailQueues = MailQueue::whereHas('article.ticket', function ($query) {$query->where('owner', Auth::id());})->get();
 
             $ticketStats = [
                 'New' => Ticket::where('status', 'New')->count(),
