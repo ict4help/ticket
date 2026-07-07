@@ -1,1 +1,1 @@
-<img src="{{url('public/logo.png')}}" class="mt-10">
+<img src="{{url('logo.png')}}" class="mt-10">

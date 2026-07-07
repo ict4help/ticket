@@ -2,7 +2,7 @@
 
     {{-- View --}}
     <a href="{{ route($route.'.show', $model) }}"
-       class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-sky-600 text-white hover:bg-sky-700 transition"
+       class="btn btn-primary btn-sm rounded"
        title="View">
 
         <i class="bi bi-binoculars"></i>
@@ -11,7 +11,7 @@
 
     {{-- Edit --}}
     <a href="{{ route($route.'.edit', $model) }}"
-       class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-green-500 text-white hover:bg-amber-600 transition"
+       class="btn btn-success btn-sm rounded"
        title="Edit">
 
         <i class="bi bi-pencil-square"></i>
@@ -29,7 +29,7 @@
 
         <button
             type="submit"
-            class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-red-600 text-white hover:bg-red-700 transition"
+            class="btn btn-danger btn-sm rounded"
             title="Delete">
 
             <i class="bi bi-trash3-fill"></i>

@@ -31,7 +31,7 @@
 
 @if(Auth::user()->role == 'Admin' OR Auth::user()->role == 'Agent')
 <!-- <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> -->
-<script type="text/javascript" src="{{ url('public/quickadmin/js') }}/chart.js"></script>
+<script type="text/javascript" src="{{ url('quickadmin/js') }}/chart.js"></script>
 <script>
 const statsCtx = document.getElementById('ticketsStatusChart');
 

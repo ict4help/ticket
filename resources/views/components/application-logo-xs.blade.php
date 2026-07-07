@@ -1,1 +1,1 @@
-<img src="{{url('public/logo_xs.png')}}" class="rounded">
+<img src="{{url('logo_xs.png')}}" class="rounded">

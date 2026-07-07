@@ -1,28 +1,28 @@
-<script src="{{ url('public/quickadmin/bootstrap-5.3.3-dist/js') }}/bootstrap.bundle.min.js"></script>
+<script src="{{ url('quickadmin/bootstrap-5.3.3-dist/js') }}/bootstrap.bundle.min.js"></script>
 
-<script src="{{ asset('public/quickadmin/js') }}/jquery-3.7.1.js"></script>
-<script src="{{ asset('public/quickadmin/js') }}/dataTables-2.0.2.js"></script> <!-- show the search in table and iDisplayLength (100/page)-->
-<script src="{{ asset('public/quickadmin/js') }}/dataTables-2.0.2.bootstrap5.js"></script> <!-- arrange the search in table -->
+<script src="{{ asset('quickadmin/js') }}/jquery-3.7.1.js"></script>
+<script src="{{ asset('quickadmin/js') }}/dataTables-2.0.2.js"></script> <!-- show the search in table and iDisplayLength (100/page)-->
+<script src="{{ asset('quickadmin/js') }}/dataTables-2.0.2.bootstrap5.js"></script> <!-- arrange the search in table -->
 
-<script type="text/javascript" src="{{ asset('public/quickadmin/js') }}/2.9.2-semantic.min.js"></script>
-<script type="text/javascript" src="{{ asset('public/quickadmin/js') }}/2.0.8-js-dataTables.js"></script>
-<script type="text/javascript" src="{{ asset('public/quickadmin/js') }}/2.0.8-js-dataTables.semanticui.js"></script>
-<script type="text/javascript" src="{{ asset('public/quickadmin/js') }}/3.0.2-js-dataTables.buttons.js"></script>
-<script type="text/javascript" src="{{ asset('public/quickadmin/js') }}/3.0.2-js-buttons.semanticui.js"></script>
-<script type="text/javascript" src="{{ asset('public/quickadmin/js') }}/3.10.1-jszip.min.js"></script>
-<script type="text/javascript" src="{{ asset('public/quickadmin/js') }}/0.2.7-vfs_fonts.js"></script>
-<script type="text/javascript" src="{{ asset('public/quickadmin/js') }}/3.0.2-js-buttons.html5.min.js"></script>
-<script type="text/javascript" src="{{ asset('public/quickadmin/js') }}/3.0.2-js-buttons.print.min.js"></script>
+<script type="text/javascript" src="{{ asset('quickadmin/js') }}/2.9.2-semantic.min.js"></script>
+<script type="text/javascript" src="{{ asset('quickadmin/js') }}/2.0.8-js-dataTables.js"></script>
+<script type="text/javascript" src="{{ asset('quickadmin/js') }}/2.0.8-js-dataTables.semanticui.js"></script>
+<script type="text/javascript" src="{{ asset('quickadmin/js') }}/3.0.2-js-dataTables.buttons.js"></script>
+<script type="text/javascript" src="{{ asset('quickadmin/js') }}/3.0.2-js-buttons.semanticui.js"></script>
+<script type="text/javascript" src="{{ asset('quickadmin/js') }}/3.10.1-jszip.min.js"></script>
+<script type="text/javascript" src="{{ asset('quickadmin/js') }}/0.2.7-vfs_fonts.js"></script>
+<script type="text/javascript" src="{{ asset('quickadmin/js') }}/3.0.2-js-buttons.html5.min.js"></script>
+<script type="text/javascript" src="{{ asset('quickadmin/js') }}/3.0.2-js-buttons.print.min.js"></script>
 
-<script type="text/javascript" src="{{ url('public/quickadmin/js') }}/3.0.2-dataTables.responsive.js"></script>
-<script type="text/javascript" src="{{ url('public/quickadmin/js') }}/3.0.2-responsive.bootstrap5.js"></script>
+<script type="text/javascript" src="{{ url('quickadmin/js') }}/3.0.2-dataTables.responsive.js"></script>
+<script type="text/javascript" src="{{ url('quickadmin/js') }}/3.0.2-responsive.bootstrap5.js"></script>
 
 <script type="text/javascript">
 const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
 const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
 </script>
 <!-- Bootstrap 5.3 JavaScript Bundle for Popover-->
-<!-- <script src="{{ asset('public/quickadmin/js') }}/popper.min.js"></script> -->
+<!-- <script src="{{ asset('quickadmin/js') }}/popper.min.js"></script> -->
 <script>
     document.addEventListener("DOMContentLoaded", function () {
         var popoverTriggerList = document.querySelectorAll('[data-bs-toggle="popover"]');
@@ -91,7 +91,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 
 <script>
-    const timezone = @json($setting->timezone ?? '');
+    const timezone = @json($settings->timezone ?? 'UTC');
 
     function updateClock() {
         const now = new Date();

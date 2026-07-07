@@ -1,1 +1,1 @@
-<img src="{{url('public/logo_sm.png')}}" class="rounded">
+<img src="{{url('logo_sm.png')}}" class="rounded">

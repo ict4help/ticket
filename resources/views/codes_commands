@@ -4,7 +4,11 @@
     </h2>
 </x-slot>
 
+npm run dev (run build and vite for local)
+
 Cron
+/bin/bash /home2/USERNAME/public_html/npm_build_vite.sh >> /home2/USERNAME/tmp/cronRunBuild.log 2>&1
+*/5 * * * * cd /home2/USERNAME/public_html && npm run build >/dev/null 2>&1 (run build and vite for production)
 * * * * * php /path/artisan schedule:run >> /dev/null 2>&1 (run the schedules from route/console)
 php artisan schedule:work (run continuously)(daemon)
 

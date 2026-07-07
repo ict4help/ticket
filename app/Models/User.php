@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'role', 'status', 'email', 'password'])]
+#[Fillable(['name', 'role', 'status', 'email', 'password', 'created_by', 'updated_by'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -30,6 +30,11 @@ class User extends Authenticatable
         ];
     }
 
+    protected static function booted(): void
+    {
+        static::observe(\App\Observers\UserActionsObserver::class);
+    }
+
     public function scopeMine($query)
     {
         return $query->where('created_by', auth()->id());
@@ -43,11 +48,16 @@ class User extends Authenticatable
     public function scopeInactive($query)
     {
         return $query->where('status', 'Inactive');
+    }    
+
+    public function createdBy()
+    {
+        return $this->belongsTo(User::class, 'created_by');
     }
 
-    protected static function booted(): void
+    public function updatedBy()
     {
-        static::observe(\App\Observers\UserActionsObserver::class);
+        return $this->belongsTo(User::class, 'created_by');
     }
 
     public function onlineStatus()

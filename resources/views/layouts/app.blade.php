@@ -17,12 +17,14 @@
     </head>
     <body class="font-sans antialiased">
         <div class="min-h-screen bg-gray-100">
-            @include('layouts.navigation')
+            <div class="sticky-top border-bottom shadow-lg">
+                @include('layouts.navigation')
+            </div>
 
             <!-- Page Heading -->
             @isset($header)
                 <header class="bg-white shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+                    <div class="container-xl py-3">
                         {{ $header }}
                     </div>
                 </header>
@@ -40,6 +42,21 @@
                     </div>
                 </div>
             </main>
+            <footer class="px-4 py-2 sticky-bottom" style="background:#3F4E5E;">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-center menu-text">
+
+                    <div class="text-center text-md-start">
+                        <a href="https://allinside.eu" target="_blank" style="color:#9eaaba;">Powered by Allinside RO</a>
+                        <a href="{{ url('/home') }}" style="color:#9eaaba;"> - Copyright &copy; {{ date('Y') }}</a>
+                        <span style="color:#9eaaba;">{{ $settings->appname ?? '' }}</span>
+                    </div>
+
+                    <div class="mt-2 mt-md-0 text-center text-md-end" style="color:#9eaaba;">
+                        <span id="weekday"></span> | <span id="live-clock"></span>
+                    </div>
+
+                </div>
+            </footer>
         </div>
         @include('partials.javascripts')
     </body>

@@ -10,6 +10,7 @@ use Illuminate\Auth\Events\Logout;
 use Illuminate\Support\Facades\Event;
 use App\Listeners\UserLoggedIn;
 use App\Listeners\UserLoggedOut;
+use App\Models\Setting;
 use App\Models\User;
 
 class AppServiceProvider extends ServiceProvider
@@ -31,7 +32,14 @@ class AppServiceProvider extends ServiceProvider
         Event::listen(Login::class, UserLoggedIn::class);
         Event::listen(Logout::class, UserLoggedOut::class);
 
+        $settings = null;
         $usersOnlineStatus = null;
+
+        if (Schema::hasTable('settings')) {
+            $settings = Setting::orderBy('id', 'desc')->first();
+        }else{
+            $settings = null;
+        }        
 
         try {
             if (Schema::hasTable('users')) {
@@ -41,6 +49,7 @@ class AppServiceProvider extends ServiceProvider
             $usersOnlineStatus = null;
         }
 
+        View::share('settings', $settings);
         View::share('usersOnlineStatus', $usersOnlineStatus);
     }
 }
