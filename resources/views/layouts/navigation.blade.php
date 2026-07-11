@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm">
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm fs-5">
     <div class="container-fluid">
 
         <!-- Logo -->
@@ -20,28 +20,47 @@
             <ul class="navbar-nav me-auto mb-2 ms-2 mb-lg-0 gap-3">
 
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('dashboard.index') ? 'active fw-semibold' : '' }}"
-                       href="{{ route('dashboard.index') }}">
+                    <a href="{{ route('dashboard.index') }}" class="nav-link {{ request()->routeIs('dashboard.index') ? 'active fw-semibold' : '' }}">
                         Dashboard
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('ticket.*') ? 'active fw-semibold' : '' }}"
-                       href="{{ route('ticket.index') }}">
+                    <a href="{{ route('ticket.index') }}" class="nav-link {{ request()->routeIs('ticket.*') ? 'active fw-semibold' : '' }}">
                         Tickets
                     </a>
                 </li>
 
-                @if(Auth::user()->role == 'Admin')
+                @if(Auth::user()->role == 'Admin' OR Auth::user()->role == 'Agent')
                     <li class="nav-item">
-                        <form action="{{ route('artisan.cleanup') }}" method="POST">
-                            @csrf
-                            <button type="submit" class="btn btn-link nav-link text-decoration-none">
-                                Artisan Cleanup
-                            </button>
-                        </form>
+                        <a class="nav-link {{ request()->routeIs('mailqueue.*') ? 'active fw-semibold' : '' }}" href="{{ route('mailqueue.index') }}">
+                             Mail Queue
+                        
+                        @if ($mailQueueCount > 0)
+                             <span class="badge text-bg-danger">{{ $mailQueueCount }}</span>
+                         @else
+                         @endif
+                         </a>
                     </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('mailflow.*') ? 'active fw-semibold' : '' }}" href="{{ route('mailflow.index') }}">
+                             Mail Flow
+                         </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('company.*') ? 'active fw-semibold' : '' }}" href="{{ route('company.index') }}">
+                            Companies
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('customer.*') ? 'active fw-semibold' : '' }}" href="{{ route('customer.index') }}">
+                            Customers
+                        </a>
+                    </li>
+                @else
                 @endif
 
             </ul>
@@ -68,8 +87,13 @@
                         </li>
 
                         @if(Auth::user()->role == 'Admin')
-
                             <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item"
+                                   href="{{ route('setting.index') }}">
+                                    Setting
+                                </a>
+                            </li>
 
                             <li>
                                 <a class="dropdown-item"
@@ -93,11 +117,10 @@
                                     </button>
                                 </form>
                             </li>
-
+                        @else
                         @endif
 
                         <li><hr class="dropdown-divider"></li>
-
                         <li>
                             <form action="{{ route('logout') }}" method="POST">
                                 @csrf

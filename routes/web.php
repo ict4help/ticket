@@ -22,20 +22,42 @@ Route::middleware('auth')->group(function () {
     //User
     Route::resource('user', 'App\Http\Controllers\UsersController');
 
-    //Email
-    Route::post('/emails/fetch', function () {Artisan::call('tickets:fetch-emails'); return back()->with('success', 'Fetch emails executed.');})->name('emails.fetch');
+    //Setting
+    Route::resource('setting', 'App\Http\Controllers\SettingsController');
 
-    Route::post('/emails/send', function () {Artisan::call('mail:process-queue'); return back()->with('success', 'Mail queue executed.');})->name('emails.send');
+    //Email
+    Route::post('/emails/fetch', function () {Artisan::call('tickets:fetch-emails'); return back()->with('success', 'Fetch emails executed.');})->name('emails.fetchAll');
+    Route::post('/emails/send', function () {Artisan::call('mail:process-queue'); return back()->with('success', 'Mail queue executed.');})->name('emails.sendAll');
+    Route::post('/emails/{article}/send', [App\Http\Controllers\MailQueuesController::class, 'send'])->name('mail.sendArticle');
+
+    //Mail_Queue
+    Route::resource('mailqueue', 'App\Http\Controllers\MailQueuesController');
+
+    //Mail_Flow
+    Route::resource('mailflow', 'App\Http\Controllers\MailFlowsController');
 
     //Ticket
     Route::resource('ticket', 'App\Http\Controllers\TicketsController');
+    Route::get('/tickets', [App\Http\Controllers\TicketsController::class, 'list'])->name('tickets.list');
+    Route::get('/tickets/junk', [App\Http\Controllers\TicketsController::class, 'getJunkTickets'])->name('tickets.junk');
 
     //Article
     Route::resource('article', 'App\Http\Controllers\ArticlesController');
     Route::post('/article/{article}/send', [App\Http\Controllers\ArticlesController::class, 'send'])->name('article.send');
+    Route::get('/article/{attachment}/download', [App\Http\Controllers\ArticlesController::class, 'download'])->name('attachments.download');
+    // Reply to a specific Article
+    Route::get('/articles/{article}/reply', [App\Http\Controllers\ArticlesController::class, 'reply'])->name('articles.reply');
+    // Save the Reply
+    Route::post('/articles/{article}/reply', [App\Http\Controllers\ArticlesController::class, 'storeReply'])->name('article.storeReply');
 
     //Attachment
     Route::resource('attachment', 'App\Http\Controllers\AttachmentsController');
+
+    //Company
+    Route::resource('company', 'App\Http\Controllers\CompaniesController');
+
+    //Customer
+    Route::resource('customer', 'App\Http\Controllers\CustomersController');
 
     //UserAction
     Route::resource('useraction', 'App\Http\Controllers\UserActionsController');

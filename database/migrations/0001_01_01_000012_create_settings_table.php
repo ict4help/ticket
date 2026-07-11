@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('appname', 45);
             $table->string('appstatus', 8);
+            $table->string('email', 100);
             $table->string('timezone', 8);
             $table->string('imgheight', 5);
             $table->string('imgwidth', 5);
@@ -28,6 +29,7 @@ return new class extends Migration
             array(
                 'appname' => 'Ticket Management System',
                 'appstatus' => 'Active',
+                'email' => 'contact@admin.com',
                 'imgheight' => '40',
                 'imgwidth' => '40',
                 'timezone' => 'UTC',

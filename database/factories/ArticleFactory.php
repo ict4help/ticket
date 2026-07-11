@@ -37,16 +37,7 @@ class ArticleFactory extends Factory
 
             'mail_date'      => fake()->dateTimeBetween('-30 days', 'now'),
 
-            'mail_status'    => fake()->randomElement([
-                'Draft',
-                'Queued',
-                'Sending',
-                'Sent ',
-                'Failed',
-            ]),
-
-            'sent_at'        => now(),
-            'error_message'  => null,
+            'status'    => fake()->randomElement(['Draft', 'Send ',]),
 
             'created_by'     => 2,
             'updated_by'     => 2,

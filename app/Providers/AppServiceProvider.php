@@ -12,6 +12,7 @@ use App\Listeners\UserLoggedIn;
 use App\Listeners\UserLoggedOut;
 use App\Models\Setting;
 use App\Models\User;
+use App\Models\MailQueue;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -32,24 +33,30 @@ class AppServiceProvider extends ServiceProvider
         Event::listen(Login::class, UserLoggedIn::class);
         Event::listen(Logout::class, UserLoggedOut::class);
 
-        $settings = null;
-        $usersOnlineStatus = null;
-
         if (Schema::hasTable('settings')) {
             $settings = Setting::orderBy('id', 'desc')->first();
         }else{
             $settings = null;
-        }        
+        }
 
-        try {
-            if (Schema::hasTable('users')) {
-                $usersOnlineStatus = User::with('onlineStatus')->whereHas('onlineStatus', function ($q) {$q->where('is_online', true);})->get();
-            }
-        } catch (\Exception $e) {
+        if (Schema::hasTable('users')) {
+            $usersOnlineStatus = User::with('onlineStatus')->whereHas('onlineStatus', function ($q) {$q->where('is_online', true);})->get();
+        }else {
             $usersOnlineStatus = null;
+        }
+
+        if (Schema::hasTable('mail_queues')) {
+            $mailQueues = MailQueue::with(['article.ticket'])->where('status', 'Pending')->get();
+            $mailQueueCount = $mailQueues->count();
+        }else{
+            $settings = null;
+            $mailQueues = null;
+            $mailQueueCount = null;
         }
 
         View::share('settings', $settings);
         View::share('usersOnlineStatus', $usersOnlineStatus);
+        View::share('mailQueues', $mailQueues);
+        View::share('mailQueueCount', $mailQueueCount);
     }
 }

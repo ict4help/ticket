@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Webklex\PHPIMAP\ClientManager;
 use Illuminate\Support\Str;
+use App\Services\TicketService;
 use App\Models\Ticket;
 use App\Models\Article;
 use App\Models\Attachment;
@@ -94,7 +95,18 @@ class ImapService
                 Log::info("Found ticket {$ticket->ticket_number}");
             }
 
-            $bodyPath = $this->saveBody($ticket, $message);
+            // $bodyPath = $this->saveBody($ticket, $message);
+            $html = $message->getHTMLBody();
+            $text = $message->getTextBody();
+
+            $isHtml = !empty(trim($html));
+
+            $bodyPath = TicketService::saveBody(
+                $ticket,
+                $isHtml ? $html : $text,
+                $isHtml,
+                $messageId
+            );
 
             $data = [
                 'ticket_id'      => $ticket->id,
@@ -116,12 +128,6 @@ class ImapService
                 $ticket,
                 $message,
                 $bodyPath
-            );
-
-            $this->updateTicketStats(
-                $ticket,
-                $article,
-                $message->getAttachments()->count()
             );
 
             $this->saveAttachments(
@@ -184,60 +190,15 @@ class ImapService
         $from = $message->getFrom()->first();
 
         return Ticket::create([
-            'ticket_number' => $this->generateTicketNumber(),
+            'ticket_number' => TicketService::generateTicketNumber(),
             'status'        => 'New',
             'priority'        => 'Low',
             'title'         => (string) $message->getSubject(),
             'customer'      => $from?->mail,
             'owner'         => 2,
-            'last_article_id'        => null,
-            'last_reply_at'          => $message->getDate(),
-            'last_customer_reply_at' => $message->getDate(),
-            'last_agent_reply_at'    => null,
             'created_by'    => 2,
             'updated_by'    => 2,
         ]);
-    }
-
-    private function generateTicketNumber(): int
-    {
-        $last = Ticket::orderByDesc('ticket_number')->first();
-
-        return $last
-            ? ((int) $last->ticket_number + 1)
-            : 100000;
-    }
-
-    private function getTicketFolder(Ticket $ticket): string
-    {
-        return sprintf(
-            '%s/%s/%s/%s',
-            now()->format('Y'),
-            now()->format('m'),
-            now()->format('d'),
-            $ticket->ticket_number
-        );
-    }
-
-    private function saveBody(Ticket $ticket, $message): string
-    {
-        $folder = $this->getTicketFolder($ticket) . '/body';        
-
-        $html = $message->getHTMLBody();
-        $text = $message->getTextBody();
-
-        $messageId = (string) $message->getMessageId();
-
-        $isHtml = !empty(trim($html));
-
-        $filename = md5($messageId) . ($isHtml ? '.html' : '.txt');
-
-        Storage::disk('private')->put(
-            "{$folder}/{$filename}",
-            $isHtml ? $html : $text
-        );
-
-        return "{$folder}/{$filename}";
     }
 
     private function createArticle(Ticket $ticket, $message, string $bodyPath): Article
@@ -245,6 +206,8 @@ class ImapService
         return Article::create([
             'ticket_id'      => $ticket->id,
             'ticket_number'  => $ticket->ticket_number,
+
+            'status'  => 'New',
 
             'a_from'     => $message->getFrom()->first()?->mail,
             'a_to'       => $this->addressList($message->getTo()),
@@ -254,7 +217,7 @@ class ImapService
             'a_subject'        => (string) $message->getSubject(),
             'a_body'           => $bodyPath,
 
-            'direction'      => 'incoming',
+            'direction'      => 'Incoming',
             'is_html'        => !empty(trim($message->getHTMLBody())),
 
             'message_id'     => (string) $message->getMessageId(),
@@ -262,35 +225,9 @@ class ImapService
             'references'     => (string) $message->getReferences(),
             'mail_date'      => $message->getDate(),
 
-            'mail_status'    => null,
-            'sent_at'        => null,
-            'error_message'  => null,
-
             'created_by'     => 2,
             'updated_by'     => 2,
         ]);
-    }
-
-    private function updateTicketStats(Ticket $ticket, Article $article, int $attachmentCount = 0): void
-    {
-        $ticket->last_article_id = $article->id;
-        $ticket->last_reply_at = $article->mail_date ?? now();
-
-        if ($article->direction === 'incoming') {
-            $ticket->last_customer_reply_at = $article->mail_date ?? now();
-        }
-
-        if ($article->direction === 'outgoing') {
-            $ticket->last_agent_reply_at = $article->mail_date ?? now();
-        }
-
-        $ticket->article_count++;
-
-        if ($attachmentCount > 0) {
-            $ticket->attachment_count += $attachmentCount;
-        }
-
-        $ticket->save();
     }
 
     private function saveAttachments(Article $article, Ticket $ticket, $message): void
@@ -299,7 +236,7 @@ class ImapService
             return;
         }
 
-        $folder = $this->getTicketFolder($ticket) . '/attachments';
+        $folder = TicketService::getTicketFolder($ticket) . '/attachments';
 
         foreach ($message->getAttachments() as $attachment) {
 

@@ -6,17 +6,17 @@
                     <i class="bi bi-arrow-right-circle"></i>
                     <div class="float-end">
                         <div class="d-flex gap-2 align-items-center">
-                            <form method="POST" action="{{ route('emails.fetch') }}" class="m-0">
+                            <form method="POST" action="{{ route('emails.fetchAll') }}" class="m-0">
                                 @csrf
                                 <button type="submit" class="btn btn-sm btn-success">
                                     Mail Fetch
                                 </button>
                             </form>
 
-                            <form method="POST" action="{{ route('emails.send') }}" class="m-0">
+                            <form method="POST" action="{{ route('emails.sendAll') }}" class="m-0">
                                 @csrf
                                 <button type="submit" class="btn btn-sm btn-info">
-                                    Mail Queue Resend
+                                    Mail Queue Send
                                 </button>
                             </form>
 
@@ -51,7 +51,7 @@
                         <thead>
                             <tr class="text-bg-secondary">
                                 <th>{{ __('ID') }}</th>
-                                <th>{{ __('Ticket Number') }}</th>
+                                <th>{{ __('Ticket #') }}</th>
                                 <th>{{ __('Status') }}</th>
                                 <th>{{ __('Title') }}</th>
                                 <th>{{ __('Customer') }}</th>

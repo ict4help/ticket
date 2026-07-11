@@ -1,7 +1,7 @@
 <x-app-layout>
 
     @push('styles')
-        @include('partials.stylesheets_ticket_new')
+        @include('partials.stylesheets_ticket')
         @include('partials.stylesheets_suneditor')  
     @endpush
 
@@ -29,19 +29,9 @@
 
             <div class="p-4 border-bottom">
                 <div class="row g-3">
-                    <div class="col-lg-12">
+                    <div class="col-lg-6">
                         <label class="form-label">Title</label>
                         <input type="text" name="title" class="form-control form-control-lg" required>
-                    </div>
-
-                    <div class="col-lg-4">
-                        <label class="form-label">Customer</label>
-                        <select name="customer" class="form-select">
-                            <option value="" disabled selected>Select customer...</option>
-                                @foreach($customers as $customer) <option value="{{ $customer->id }}">{{ $customer->name }}
-                            </option>@endforeach
-                    </select>
-                        </select>
                     </div>
 
                     <div class="col-lg-4">
@@ -53,7 +43,7 @@
                         </select> -->
                     </div>
 
-                    <div class="col-lg-4">
+                    <div class="col-lg-2">
                         <label class="form-label">Priority</label>
                         <select name="priority" class="form-select">
                             <option value="Critical">Critical</option>
@@ -67,8 +57,12 @@
 
             <div class="p-4">
                 <div class="row align-items-center mb-3">
-                    <div class="col-md-2"><label class="form-label mb-0">From</label></div>
-                    <div class="col-md-10"><input type="email" name="a_from" class="form-control" placeholder="support@company.com"></div>
+                    <div class="col-md-2">
+                        <label class="form-label mb-0">From</label>
+                    </div>
+                    <div class="col-md-10">
+                        <input type="email" name="a_from" value="{{ $aFrom }}" class="form-control" readonly>
+                    </div>
                 </div>
 
                 <div class="row align-items-center mb-3">
@@ -78,7 +72,7 @@
 
                     <div class="col-md-10">
                         <div class="d-flex align-items-center gap-2">
-                            <input type="email" name="a_to" class="form-control">
+                            <input type="email" name="a_to" class="form-control" placeholder="One email allowed">
                             <button type="button" class="btn btn-sm btn-light" id="showCC">CC</button>
                             <button type="button" class="btn btn-sm btn-light" id="showBCC">BCC</button>
                         </div>
@@ -151,7 +145,7 @@
 
 @push('scripts')
     @include('partials.javascripts_suneditor')
-    @include('partials.javascripts_ticket_new')
+    @include('partials.javascripts_ticket')
 
     <!-- Initialize SunEditor for all textareas -->
     <!-- Without this we get <The invalid form control with name=a_body is not focusable.> -->

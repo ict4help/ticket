@@ -4,7 +4,7 @@ namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
-use App\Services\MailService;
+use App\Services\QueueService;
 use App\Models\MailQueue;
 
 class ProcessEmailQueue extends Command
@@ -13,10 +13,10 @@ class ProcessEmailQueue extends Command
 
     protected $description = 'Process mail queue with rate limiting';
 
-    public function handle(MailService $mailService): int
+    public function handle(QueueService $queueService): int
     {
         // 1. RATE LIMIT CHECK (global 60/min)
-        $sentInLastMinute = MailQueue::where('status', 'sent')
+        $sentInLastMinute = MailQueue::where('status', 'Sent')
             ->where('sent_at', '>=', now()->subMinute())
             ->count();
 
@@ -36,7 +36,7 @@ class ProcessEmailQueue extends Command
         // 3. FETCH JOBS SAFELY
         $jobs = DB::transaction(function () use ($limit) {
 
-            $jobs = MailQueue::where('status', 'pending')
+            $jobs = MailQueue::where('status', 'Pending')
                 ->where(function ($q) {
                     $q->whereNull('available_at')
                       ->orWhere('available_at', '<=', now());
@@ -49,7 +49,7 @@ class ProcessEmailQueue extends Command
             // mark as sending immediately (anti double-processing)
             foreach ($jobs as $job) {
                 $job->update([
-                    'status' => 'sending',
+                    'status' => 'Sending',
                 ]);
             }
 
@@ -58,31 +58,17 @@ class ProcessEmailQueue extends Command
 
         // 4. PROCESS EMAILS OUTSIDE TRANSACTION
         foreach ($jobs as $job) {
-
             try {
-                $mailService->send($job->article);
-
-                $job->update([
-                    'status'  => 'sent',
-                    'sent_at' => now(),
-                ]);
-
-                $job->article->update([
-                    'mail_status' => 'sent',
-                ]);
-
+                $queueService->send($job->article);
             } catch (\Throwable $e) {
 
-                $job->increment('attempts');
+                $attempts = $job->attempts + 1;
 
                 $job->update([
-                    'status' => $job->attempts >= 5 ? 'failed' : 'pending',
-                    'error'  => $e->getMessage(),
+                    'attempts'     => $attempts,
+                    'status'       => $attempts >= 5 ? 'Failed' : 'Pending',
+                    'error'        => $e->getMessage(),
                     'available_at' => now()->addMinutes(1),
-                ]);
-
-                $job->article->update([
-                    'mail_status' => $job->attempts >= 5 ? 'failed' : 'queued',
                 ]);
             }
         }

@@ -43,22 +43,6 @@ class TicketFactory extends Factory
             // 'owner' => User::inRandomOrder()->value('id') ?? 1,
             'owner' => fake()->randomElement([3, 4]), // We choose only 2 users IDs
 
-            'article_count' => fake()->numberBetween(1, 10),
-
-            'attachment_count' => fake()->numberBetween(0, 15),
-
-            'last_article_id' => null,
-
-            'last_reply_at' => $lastReply,
-
-            'last_customer_reply_at' => fake()->boolean(70)
-                ? fake()->dateTimeBetween($createdAt, 'now')
-                : null,
-
-            'last_agent_reply_at' => fake()->boolean(70)
-                ? fake()->dateTimeBetween($createdAt, 'now')
-                : null,
-
             'created_by' => 2,
             'updated_by' => 2,
 

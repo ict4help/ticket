@@ -6,17 +6,17 @@
                     <i class="bi bi-arrow-right-circle"></i>
                     <div class="float-end">
                         <div class="d-flex gap-2 align-items-center">
-                            <form method="POST" action="{{ route('emails.fetch') }}" class="m-0">
+                            <form method="POST" action="{{ route('emails.fetchAll') }}" class="m-0">
                                 @csrf
                                 <button type="submit" class="btn btn-sm btn-success">
                                     Mail Fetch
                                 </button>
                             </form>
 
-                            <form method="POST" action="{{ route('emails.send') }}" class="m-0">
+                            <form method="POST" action="{{ route('emails.sendAll') }}" class="m-0">
                                 @csrf
                                 <button type="submit" class="btn btn-sm btn-info">
-                                    Mail Queue Resend
+                                    Mail Queue Send
                                 </button>
                             </form>
 
@@ -34,15 +34,15 @@
             <div class="card-body">
                 <div class="row bg-secondary p-2">
                     <div class="d-flex gap-2">
-                        <a href="{{route('useraction.index')}}" class="text-white ms-2">{{ __('New') }}</a>
-                        <span class="text-white mx-4">|</span>
-                        <a href="{{route('useraction.index')}}" class="text-white ms-2">{{ __('Open') }}</a>
-                        <span class="text-white mx-4">|</span>
-                        <a href="{{route('useraction.index')}}" class="text-white ms-2">{{ __('Pending') }}</a>
-                        <span class="text-white mx-4">|</span>
-                        <a href="{{route('useraction.index')}}" class="text-white ms-2">{{ __('Resolved') }}</a>
-                        <span class="text-white mx-4">|</span>
-                        <a href="{{route('useraction.index')}}" class="text-white ms-2">{{ __('Closed') }}</a>
+                        <a href="{{ route('tickets.list', ['status' => 'New']) }}" class="text-white">All {{ __('New') }}<span class="badge">({{ $ticketsNewCount }})</a>
+                        <span class="text-white">|</span>
+                        <a href="{{ route('tickets.list', ['status' => 'Open']) }}" class="text-white">{{ __('Open') }}<span class="badge">({{ $myOpenTicketsCount }})</a>
+                        <span class="text-white">|</span>
+                        <a href="{{ route('tickets.list', ['status' => 'Unresolved']) }}" class="text-white">{{ __('Unresolved') }}<span class="badge">({{ $myUnresolvedTicketsCount }})</a>
+                        <span class="text-white">|</span>
+                        <a href="{{ route('tickets.list', ['status' => 'Closed']) }}" class="text-white">{{ __('Closed') }}<span class="badge">({{ $myClosedTicketsCount }})</a>
+                        <span class="text-white">|</span>
+                        <a href="{{ route('tickets.list', ['status' => 'Junk']) }}" class="text-white">{{ __('Junk') }}<span class="badge">({{ $myJunkTicketsCount }})</a>
                     </div>
                 </div>
 
@@ -52,11 +52,12 @@
                             <thead>
                                 <tr class="text-bg-secondary">
                                     <th>{{ __('ID') }}</th>
-                                    <th>{{ __('Ticket Number') }}</th>
+                                    <th>{{ __('Ticket #') }}</th>
                                     <th>{{ __('Status') }}</th>
                                     <th>{{ __('Title') }}</th>
                                     <th>{{ __('Customer') }}</th>
                                     <th>{{ __('Owner') }}</th>
+                                    <th>{{ __('Created By') }}</th>
                                     <th>{{__('Options') }}</th>
                                 </tr>
                             </thead>
@@ -71,6 +72,7 @@
                                             <td>{{ $ticket->title }}</td>
                                             <td>{{ $ticket->customer }}</td>
                                             <td>{!! $ticket->assignedOwner['name'] ?? ''!!}</td>
+                                            <td>{!! $ticket->createdBy['name'] ?? ''!!}</td>
                                             <td class="text-center">
                                                 <x-table.actions :model="$ticket" route="ticket" />
                                             </td>

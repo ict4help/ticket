@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
     }
 
-    form.addEventListener('submit', function () {
+    form.addEventListener('submit', function (e) {
 
         // Sync each editor to its hidden input
         Object.keys(editors).forEach((id) => {
@@ -33,8 +33,12 @@ document.addEventListener('DOMContentLoaded', function () {
             if (hidden) {
                 hidden.value = editors[id].getContents();
             }
-        });
 
+            if (editors[id].getText().trim() === '') {
+                e.preventDefault();
+                alert('Message is required.');
+            }
+        });
     });
 });
 </script>
@@ -79,5 +83,36 @@ document.addEventListener('DOMContentLoaded', function () {
             e.target.closest('.attachment-row').remove();
         }
 
+    });
+</script>
+
+<script>
+    /*new TomSelect('#a_cc', {
+        plugins: ['remove_button'],
+        create: true,
+        createOnBlur: true,
+        persist: false,
+        maxOptions: null,
+        hideSelected: true,
+        closeAfterSelect: true,
+        placeholder: 'Add CC recipients...'
+    });*/
+
+    const recipientFields = [
+        { selector: '#a_cc', placeholder: 'Add CC recipients...' },
+        { selector: '#a_bcc', placeholder: 'Add BCC recipients...' }
+    ];
+
+    recipientFields.forEach(field => {
+        new TomSelect(field.selector, {
+            plugins: ['remove_button'],
+            create: true,
+            createOnBlur: true,
+            persist: false,
+            maxOptions: null,
+            hideSelected: true,
+            closeAfterSelect: true,
+            placeholder: field.placeholder
+        });
     });
 </script>

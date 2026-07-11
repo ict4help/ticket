@@ -10,6 +10,8 @@ use App\Services\TicketService;
 use App\Models\MailQueue;
 use App\Models\Ticket;
 use App\Models\Article;
+use App\Models\Customer;
+use App\Models\Setting;
 use App\Models\User;
 
 class TicketsController extends Controller
@@ -19,47 +21,31 @@ class TicketsController extends Controller
      */
     public function index()
     {
-        //
-        $statUsers = User::selectRaw("
-            COUNT(*) as total,
-            SUM(CASE WHEN status = 'Active' THEN 1 ELSE 0 END) as active,
-            SUM(CASE WHEN status = 'Inactive' THEN 1 ELSE 0 END) as inactive
-        ")->first();
-
-        $statTickets = Ticket::selectRaw("
-            COUNT(*) as total,
-            SUM(CASE WHEN status = 'New' THEN 1 ELSE 0 END) as new,
-            SUM(CASE WHEN status = 'Open' THEN 1 ELSE 0 END) as open
-        ")->first();        
-        
+        //        
         if (Auth::user()->role == 'Admin' OR Auth::user()->role == 'Agent') {
-            $mailQueues = MailQueue::all();
-            $myTickets = Ticket::mine()->get();
-            $tickets = Ticket::get();
+
+            $myTickets = Ticket::mine()->notJunk()->get();
+            $tickets = Ticket::notJunk()->get();
             $newTickets = $tickets->where('status', 'New');
             $openTickets = $tickets->where('status', 'Open');
-            $myOpenTickets = $tickets->where('owner', auth()->id())->where('status', 'Open');
+            $myOpenTickets = $tickets->where('owner', auth()->id())->where('status', 'Open');            
+            $myDraftAricles = Article::where('created_by', Auth::id())->where('status', 'Draft')->get();
             $ticketsCount = $tickets->count();
             $ticketsOpenCount = $tickets->where('status', 'Open')->count();
             $ticketsNewCount = $tickets->where('status', 'New')->count();
+            $myOpenTicketsCount = $tickets->where('status', 'Open')->count();
+            $myUnresolvedTicketsCount = $tickets->where('status', 'Unresolved')->count();
+            $myClosedTicketsCount = $tickets->where('status', 'Closed')->count();
+            $myJunkTicketsCount = $tickets->where('status', 'Junk')->count();
 
-            $users = User::get();
-            $userActive = $users->where('status', 'New');
-            $usersCount = $users->count();
-            $usersActiveCount = $users->where('status', 'Active')->count();
-            $usersInactiveCount = $users->where('status', 'Inactive')->count();
-
-            return view('ticket.index', compact('mailQueues', 'myTickets', 'tickets', 'newTickets', 'openTickets', 'myOpenTickets', 'usersCount', 'usersActiveCount', 'usersInactiveCount', 'ticketsCount', 'ticketsNewCount', 'ticketsOpenCount'));
+            return view('ticket.index', compact('myTickets', 'tickets', 'newTickets', 'openTickets', 'myOpenTickets', 'myDraftAricles', 'ticketsCount', 'ticketsNewCount', 'ticketsOpenCount', 'myOpenTicketsCount', 'myUnresolvedTicketsCount', 'myClosedTicketsCount', 'myJunkTicketsCount'));
 
         }
         elseif (Auth::user()->role == 'User') {
-            $users = User::get();
-            $myTickets = Ticket::mine()->get();
+            $myTickets = Ticket::mine()->notJunk()->get();
 
-            return view('ticket.index', compact('users', 'myTickets'));
-        }
-
-        
+            return view('ticket.index', compact('myTickets'));
+        }        
     }
 
     /**
@@ -68,9 +54,10 @@ class TicketsController extends Controller
     public function create()
     {
         //
-        $customers = User::get();
+        $setting = Setting::first();
+        $aFrom = $setting->email;
 
-        return view('ticket.create', compact('customers'));
+        return view('ticket.create', compact('aFrom'));
     }
 
     /**
@@ -86,13 +73,15 @@ class TicketsController extends Controller
             'owner'      => 'nullable|integer',
 
             'a_from'     => 'nullable|email',
-            'a_to'       => 'nullable|string',
+            'a_to'       => 'nullable|email',
             'a_cc'       => 'nullable|string',
             'a_bcc'      => 'nullable|string',
             'a_subject'  => 'nullable|string|max:255',
             'a_body'     => 'required|string',
             'is_html'    => 'nullable|boolean',
         ]);
+
+        
 
         // Use &$ticket only if you need the created model after the transaction
         DB::transaction(function () use ($request, &$ticket) {
@@ -102,13 +91,13 @@ class TicketsController extends Controller
                 'status'                   => $request->action === 'Send' ? 'Open' : 'Draft',
                 'priority'                 => $request->priority,
                 'title'                    => $request->title,
-                'customer'                 => $request->customer,
+                'customer'                 => $request->a_to,
                 'owner'                    => $request->owner,
-                'article_count'            => 0,
-                'attachment_count'         => 0,
                 'created_by'               => Auth::id(),
                 'updated_by'               => Auth::id(),
             ]);
+
+            $path = TicketService::saveBody($ticket, $request->a_body, (bool) $request->is_html);
 
             $article = Article::create([
                 'ticket_id'        => $ticket->id,
@@ -119,15 +108,15 @@ class TicketsController extends Controller
                 'a_cc'             => $request->a_cc,
                 'a_bcc'            => $request->a_bcc,
                 'a_subject'        => $request->a_subject,
-                'a_body'           => $request->a_body,
+                'a_body'           => $path,
 
-                'direction'        => 'outgoing',
+                'direction'        => 'Outgoing',
                 'is_html'          => $request->boolean('is_html'),
 
                 'message_id'       => Str::uuid().'@'.parse_url(config('app.url'), PHP_URL_HOST),
 
-                'mail_status'      => $request->action === 'Send'
-                                        ? 'Queued'
+                'status'      => $request->action === 'Send'
+                                        ? 'Send'
                                         : 'Draft',
 
                 'mail_date'        => now(),
@@ -136,12 +125,8 @@ class TicketsController extends Controller
                 'updated_by'       => Auth::id(),
             ]);
 
-            $ticket->update([
-                'article_count'        => 1,
-                'last_article_id'      => $article->id,
-                'last_reply_at'        => now(),
-                'last_agent_reply_at'  => now(),
-            ]);
+            // Attachment are handled here
+            TicketService::saveAttachments($ticket, $article, $request->file('attachments', []));
 
             if ($request->action === 'Send') {
 
@@ -154,13 +139,9 @@ class TicketsController extends Controller
                     'error' => '',
                 ]);
             }
-
-            // Attachment upload can be handled here
         });
 
-        return redirect()
-            ->route('ticket.show', $ticket)
-            ->with('success', 'Ticket created successfully.');
+        return redirect()->route('ticket.show', $ticket)->with('success', 'Ticket created successfully.');
     }
 
     /**
@@ -169,6 +150,23 @@ class TicketsController extends Controller
     public function show(string $id)
     {
         //
+        $ticket = Ticket::notJunk()->findOrFail($id);
+
+        $statUsers = User::selectRaw("
+            COUNT(*) as total,
+            SUM(CASE WHEN status = 'Active' THEN 1 ELSE 0 END) as active,
+            SUM(CASE WHEN status = 'Inactive' THEN 1 ELSE 0 END) as inactive
+        ")->first();
+
+        $statTickets = Ticket::notJunk()->selectRaw("
+            COUNT(*) as total,
+            SUM(CASE WHEN status = 'New' THEN 1 ELSE 0 END) as new,
+            SUM(CASE WHEN status = 'Open' THEN 1 ELSE 0 END) as open
+        ")->first(); 
+
+        $ticketArticles = Article::where('ticket_id', $ticket->id)->get();
+
+        return view('ticket.show', compact('ticket', 'ticketArticles'));
     }
 
     /**
@@ -176,7 +174,15 @@ class TicketsController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $ticket = Ticket::notJunk()->findOrFail($id);
+
+        if ($ticket->created_by == '2') {
+            return redirect()->back()->with('erroroops', __('Cannot be Edited since is sent by the Customer!'));
+        }
+
+        $customers = Customer::orderBy('name', 'asc')->get();
+
+        return view('ticket.edit', compact('ticket', 'customers'));
     }
 
     /**
@@ -185,6 +191,16 @@ class TicketsController extends Controller
     public function update(Request $request, string $id)
     {
         //
+        $ticket = Ticket::findOrFail($id);
+
+        // $ticket->update($request->only(['title', 'owner', 'status' => 'Open', 'priority']));
+
+        $ticket->update([
+            ...$request->only(['title', 'owner', 'priority']),
+            'status' => 'Open',
+        ]);
+
+        return redirect()->route('ticket.index')->with('success', 'Record updated!');
     }
 
     /**
@@ -193,5 +209,52 @@ class TicketsController extends Controller
     public function destroy(string $id)
     {
         //
+        $ticket = Ticket::findOrFail($id);
+
+        $ticket->update([
+            'status' => 'Junk',
+        ]);
+
+        return redirect()->route('ticket.index')->with('success', 'Record updated!');
+    }
+
+    public function list(Request $request)
+    {
+        $query = Ticket::query();
+
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+
+        if ($request->owner === 'me') {
+            $query->where('owner', auth()->id());
+        }
+
+        $tickets = $query->orderByDesc('id')->paginate(25);
+
+        return view('ticket.status', [
+            'tickets' => $tickets,
+            'status' => $request->status,
+        ]);
+    }
+
+    /**
+     * Display a listing of the resource.
+     */
+    public function getJunkTickets()
+    {
+        //        
+        if (Auth::user()->role == 'Admin' OR Auth::user()->role == 'Agent') {
+
+            $tickets = Ticket::mine()->junk()->get();
+
+            return view('ticket.junk', compact('tickets'));
+
+        }
+        elseif (Auth::user()->role == 'User') {
+            $tickets = Ticket::mine()->junk()->get();
+
+            return view('ticket.junk', compact('tickets'));
+        }        
     }
 }

@@ -17,6 +17,9 @@
 <!-- <link rel="stylesheet" href="{{ asset('quickadmin/css') }}/suneditor.min.css"/> -->
 <!-- <link href="https://cdn.jsdelivr.net/npm/suneditor/dist/css/suneditor.min.css" rel="stylesheet"> -->
 
+<link rel="stylesheet" href="{{ asset('quickadmin/css') }}/tom-select.css"/>
+<!-- <link href="https://cdn.jsdelivr.net/npm/tom-select/dist/css/tom-select.css" rel="stylesheet"> -->
+
 <style>
 /*----------------------
 General styles

@@ -4,8 +4,11 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\MailQueue;
-use App\Models\User;
 use App\Models\Ticket;
+use App\Models\Article;
+use App\Models\Customer;
+use App\Models\Setting;
+use App\Models\User;
 use Auth;
 
 class DashboardsController extends Controller
@@ -29,9 +32,6 @@ class DashboardsController extends Controller
         ")->first();        
         
         if (Auth::user()->role == 'Admin' OR Auth::user()->role == 'Agent') {
-            // $mailQueues = MailQueue::all();
-            $mailQueues = MailQueue::whereHas('article.ticket', function ($query) {$query->where('owner', Auth::id());})->get();
-
             $ticketStats = [
                 'New' => Ticket::where('status', 'New')->count(),
                 'Open' => Ticket::where('status', 'Open')->count(),
@@ -73,6 +73,7 @@ class DashboardsController extends Controller
             $newTickets = $tickets->where('status', 'New');
             $openTickets = $tickets->where('status', 'Open');
             $myOpenTickets = $tickets->where('owner', auth()->id())->where('status', 'Open');
+            $myDraftAricles = Article::where('created_by', Auth::id())->where('status', 'Draft')->get();
             $ticketsCount = $tickets->count();
             $ticketsOpenCount = $tickets->where('status', 'Open')->count();
             $ticketsNewCount = $tickets->where('status', 'New')->count();
@@ -83,7 +84,7 @@ class DashboardsController extends Controller
             $usersActiveCount = $users->where('status', 'Active')->count();
             $usersInactiveCount = $users->where('status', 'Inactive')->count();
 
-            return view('dashboard', compact('ticketStats', 'ticketPriority', 'ticketHours', 'recentActivities', 'mailQueues', 'mineTickets', 'newTickets', 'openTickets', 'myOpenTickets', 'users', 'usersCount', 'usersActiveCount', 'usersInactiveCount', 'ticketsCount', 'ticketsNewCount', 'ticketsOpenCount'));
+            return view('dashboard', compact('ticketStats', 'ticketPriority', 'ticketHours', 'recentActivities', 'mineTickets', 'newTickets', 'openTickets', 'myOpenTickets', 'myDraftAricles', 'users', 'usersCount', 'usersActiveCount', 'usersInactiveCount', 'ticketsCount', 'ticketsNewCount', 'ticketsOpenCount'));
         }
         elseif (Auth::user()->role == 'User') {
             $users = User::get();

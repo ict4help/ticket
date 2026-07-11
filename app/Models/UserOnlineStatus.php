@@ -10,10 +10,10 @@ class UserOnlineStatus extends Model
     protected $table = 'user_online_statuses';
     protected $fillable = ['user_id', 'is_online', 'last_login_at', 'last_logout_at', 'last_seen_at'];
 
-    protected static function booted(): void
+    /*protected static function booted(): void
     {
         static::observe(\App\Observers\UserActionsObserver::class);
-    }
+    }*/
 
     public function user()
     {

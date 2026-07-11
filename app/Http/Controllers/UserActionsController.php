@@ -90,7 +90,7 @@ class UserActionsController extends Controller
             
         }else{
             
-            return redirect()->back()->with('error', __('Delete record is not allowed if you are not SuperAdmin!'));            
+            return redirect()->back()->with('error', __('Delete record is not allowed if you are not Admin!'));            
         }
         
     }

@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('mail_queues', function (Blueprint $table) {
             $table->id();
             $table->unsignedInteger('article_id');
-            $table->string('status')->default('pending');
+            $table->string('status')->default('Pending');
             $table->unsignedInteger('attempts')->default(0);
             $table->timestamp('available_at')->nullable();
             $table->timestamp('sent_at')->nullable();

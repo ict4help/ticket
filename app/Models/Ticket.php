@@ -13,7 +13,7 @@ class Ticket extends Model
     use HasFactory;
     
     protected $table = 'tickets';
-    protected $fillable = ['ticket_number', 'status', 'priority', 'title', 'customer', 'owner', 'article_count', 'attachment_count', 'last_article_id', 'last_reply_at', 'last_customer_reply_at', 'last_agent_reply_at', 'created_by', 'updated_by'];
+    protected $fillable = ['ticket_number', 'status', 'priority', 'title', 'customer', 'owner', 'created_by', 'updated_by'];
 
     protected static function booted(): void
     {
@@ -28,6 +28,16 @@ class Ticket extends Model
     public function scopeNew($query)
     {
         return $query->where('status', 'New');
+    }
+
+    public function scopeJunk($query)
+    {
+        return $query->where('status', 'Junk');
+    }
+
+    public function scopeNotJunk($query)
+    {
+        return $query->where('status', '!=', 'Junk');
     }
 
     public function assignedOwner()

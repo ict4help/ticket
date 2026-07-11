@@ -2,7 +2,15 @@
     <div class="col-md-12">
         <div class="card shadow">
             <div class="card-header bg-secondary text-white">
-                {{ __("My Open Tickets") }}
+                <div class="d-flex gap-2">
+                    <a href="{{ route('tickets.list', ['status' => 'Open', 'owner' => Auth::id()]) }}" class="text-white">My {{ __('Open') }}<span class="badge">({{ $myOpenTicketsCount }})</a>
+                    <span class="text-white">|</span>
+                    <a href="{{ route('tickets.list', ['status' => 'Unresolved', 'owner' => Auth::id()]) }}" class="text-white">{{ __('Unresolved') }}<span class="badge">({{ $myUnresolvedTicketsCount }})</a>
+                    <span class="text-white">|</span>
+                    <a href="{{ route('tickets.list', ['status' => 'Closed', 'owner' => Auth::id()]) }}" class="text-white">{{ __('Closed') }}<span class="badge">({{ $myClosedTicketsCount }})</a>
+                    <span class="text-white">|</span>
+                    <a href="{{ route('tickets.list', ['status' => 'Junk', 'owner' => Auth::id()]) }}" class="text-white">{{ __('Junk') }}<span class="badge">({{ $myJunkTicketsCount }})</a>
+                </div>
             </div>
             <div class="card-body">
                 <div class="row justify-content-center p-3">
@@ -10,11 +18,12 @@
                         <thead>
                             <tr class="text-bg-secondary">
                                 <th>{{ __('ID') }}</th>
-                                <th>{{ __('Ticket Number') }}</th>
+                                <th>{{ __('Ticket #') }}</th>
                                 <th>{{ __('Status') }}</th>
                                 <th>{{ __('Title') }}</th>
                                 <th>{{ __('Customer') }}</th>
                                 <th>{{ __('Owner') }}</th>
+                                <th>{{ __('Created By') }}</th>
                                 <th>{{__('Options') }}</th>
                             </tr>
                         </thead>
@@ -29,6 +38,7 @@
                                         <td>{{ $ticket->title }}</td>
                                         <td>{{ $ticket->customer }}</td>
                                         <td>{!! $ticket->assignedOwner['name'] ?? ''!!}</td>
+                                        <td>{!! $ticket->createdBy['name'] ?? ''!!}</td>
                                         <td class="text-center">
                                             <x-table.actions :model="$ticket" route="ticket" />
                                         </td>

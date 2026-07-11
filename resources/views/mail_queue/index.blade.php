@@ -1,0 +1,71 @@
+<x-app-layout>
+
+    <x-slot:right>  
+        @include('containers.user_online')
+    </x-slot:right>
+    
+    @if(Auth::user()->role == 'Admin' OR Auth::user()->role == 'Agent') 
+        <div class="row justify-content-center py-2 p-2">
+            <div class="col-md-12">
+                <div class="card shadow">
+                    <div class="card-header bg-secondary text-white">
+                        {{ __("Mail Queue") }}
+                    </div>
+                    <div class="card-body">
+                        <div class="row justify-content-center p-3">
+                            <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($mailQueues) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
+                                <thead>
+                                    <tr class="text-bg-secondary">
+                                        <th>{{ __('ID') }}</th>
+                                        <th>{{ __('Ticket #') }}</th>
+                                        <th>{{ __('Article ID') }}</th>
+                                        <th>{{ __('Status') }}</th>
+                                        <th>{{ __('Attempts') }}</th>
+                                        <th>{{ __('Available At') }}</th>
+                                        <th>{{ __('Sent At') }}</th>
+                                        <th>{{ __('Error') }}</th>
+                                        <th>{{ __('Customer') }}</th>
+                                        <th>{{ __('Owner') }}</th>
+                                        <th>{{__('Options') }}</th>
+                                    </tr>
+                                </thead>
+                                
+                                <tbody>
+                                    @if (count($mailQueues) > 0)
+                                        @foreach($mailQueues as $mailQueue)
+                                            <tr>
+                                                <td>{{ $mailQueue->id }}</td>
+                                                <td>{{ $mailQueue->article->ticket_number }}</td>
+                                                <td>
+                                                    <a href="{{ route('article.show', [$mailQueue->article_id]) }}"> {{ $mailQueue->article_id }}</a>
+                                                </td>
+                                                <td>{{ $mailQueue->status }}</td>
+                                                <td>{{ $mailQueue->attempts }}</td>
+                                                <td>{{ $mailQueue->available_at }}</td>
+                                                <td>{{ $mailQueue->sent_at }}</td>
+                                                <td>{{ $mailQueue->error }}</td>
+                                                <td>{!! $mailQueue->article->ticket->customer ?? ''!!}</td>
+                                                <td>{!! $mailQueue->article->ticket->assignedOwner['name'] ?? ''!!}</td>
+                                                <td class="text-center">
+                                                    <form method="POST" action="{{ route('mail.sendArticle', [$mailQueue->article]) }}" class="m-0">
+                                                        @csrf
+                                                        <button type="submit" class="btn btn-sm btn-info">
+                                                            Send
+                                                        </button>
+                                                    </form>
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    @else
+                                    @endif
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> 
+    @else
+    @endif
+
+</x-app-layout>

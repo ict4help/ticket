@@ -18,6 +18,9 @@ return new class extends Migration
             $table->unsignedInteger('ticket_id')->index();
             $table->unsignedInteger('ticket_number')->index();
 
+            // Status
+            $table->string('status', 10)->nullable()->index(); //'Draft', 'Send'
+
             // Email
             $table->string('a_from', 255);
             $table->text('a_to');
@@ -28,7 +31,7 @@ return new class extends Migration
             $table->longText('a_body')->nullable();
 
             // Incoming | Outgoing | Internal Note
-            $table->enum('direction', ['Incoming', 'Outgoing', 'Internal'])->default('Incoming')->index();
+            $table->string('direction', 10)->default('Incoming')->index(); //'Incoming', 'Outgoing', 'Internal'
 
             // Body type
             $table->boolean('is_html')->default(true);
@@ -40,12 +43,6 @@ return new class extends Migration
 
             // Original email date
             $table->timestamp('mail_date')->nullable()->index();
-
-            // Outgoing status
-            $table->enum('mail_status', ['Draft', 'Queued',  'Sending', 'Sent', 'Failed'])->nullable()->index();
-
-            $table->timestamp('sent_at')->nullable();
-            $table->text('error_message')->nullable();
 
             // Audit
             $table->unsignedInteger('created_by')->default(2);
