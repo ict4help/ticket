@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use App\Models\Ticket;
 use Auth;
 
 class Article extends Model
@@ -19,6 +18,11 @@ class Article extends Model
     {
         static::observe(\App\Observers\UserActionsObserver::class);
     }
+    public function scopeMine($query)
+    {
+        return $query->where('created_by', auth()->id());
+    }
+    
 
     public function ticket()
     {
@@ -38,6 +42,11 @@ class Article extends Model
     public function attachments()
     {
         return $this->hasMany(Attachment::class);
+    }
+
+    public function notes()
+    {
+        return $this->hasMany(ArticleNote::class);
     }
 
     public function createdBy()

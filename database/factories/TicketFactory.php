@@ -2,9 +2,10 @@
 
 namespace Database\Factories;
 
-use App\Models\Ticket;
-use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use App\Models\Ticket;
+use App\Models\Customer;
+use App\Models\User;
 
 class TicketFactory extends Factory
 {
@@ -12,6 +13,8 @@ class TicketFactory extends Factory
 
     public function definition(): array
     {
+        $customer = Customer::inRandomOrder()->first();
+
         $createdAt = fake()->dateTimeBetween('-90 days', 'now');
 
         $lastReply = fake()->boolean(80)
@@ -19,7 +22,7 @@ class TicketFactory extends Factory
             : null;
 
         return [
-            'ticket_number' => fake()->unique()->numberBetween(100000, 999999),
+            'ticket_number' => fake()->unique()->numberBetween(1001, 1101),
 
             'status' => fake()->randomElement([
                 'New',
@@ -38,7 +41,8 @@ class TicketFactory extends Factory
 
             'title' => fake()->sentence(6),
 
-            'customer' => fake()->safeEmail(),
+            // 'customer' => fake()->safeEmail(),
+            'customer' => $customer?->email,
 
             // 'owner' => User::inRandomOrder()->value('id') ?? 1,
             'owner' => fake()->randomElement([3, 4]), // We choose only 2 users IDs

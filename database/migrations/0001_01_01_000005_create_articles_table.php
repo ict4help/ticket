@@ -28,7 +28,7 @@ return new class extends Migration
             $table->text('a_bcc')->nullable();
 
             $table->string('a_subject')->nullable();
-            $table->longText('a_body')->nullable();
+            $table->string('a_body', 100)->nullable();
 
             // Incoming | Outgoing | Internal Note
             $table->string('direction', 10)->default('Incoming')->index(); //'Incoming', 'Outgoing', 'Internal'

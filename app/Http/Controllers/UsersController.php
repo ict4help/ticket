@@ -3,7 +3,13 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rules\Password;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 use App\Models\User;
+use DB;
+use Auth;
 
 class UsersController extends Controller
 {
@@ -24,6 +30,7 @@ class UsersController extends Controller
     public function create()
     {
         //
+        return view('user.create');
     }
 
     /**
@@ -32,6 +39,37 @@ class UsersController extends Controller
     public function store(Request $request)
     {
         //
+        $validator = Validator::make($request->all(), [
+            'email' => ['string', 'lowercase', 'email', 'max:100', 'unique:' . User::class],
+            'password' => ['required', 'string', 'min:6, max:20'],
+            // 'password' => ['required', Password::defaults()],
+        ]);
+
+        if ($validator->fails()) {
+            return back()->withErrors($validator)->withInput();
+        }
+
+        $validated = $validator->validated();
+
+        $user = new User;
+
+        $user->name        = $request->input('name');
+        $user->role        = $request->input('role');
+        $user->status      = $request->input('status'); 
+        $user->created_by  = Auth::user()->id;
+        $user->updated_by  = Auth::user()->id;
+
+        if ($request->filled('email')) {
+            $user->email = $request->input('email');
+        }
+
+        if ($request->filled('password')) {
+            $user->password = Hash::make($request->input('password'));
+        }
+
+        $user->save();
+
+        return redirect()->back()->with('success', __('Record saved!'));
     }
 
     /**
@@ -40,6 +78,7 @@ class UsersController extends Controller
     public function show(string $id)
     {
         //
+        return view('user.show');
     }
 
     /**
@@ -48,6 +87,7 @@ class UsersController extends Controller
     public function edit(string $id)
     {
         //
+        return view('user.edit');
     }
 
     /**
@@ -56,6 +96,31 @@ class UsersController extends Controller
     public function update(Request $request, string $id)
     {
         //
+        $user = User::findOrFail($id);
+
+        $request->validate([
+            'email' => ['string', 'lowercase', 'email', 'max:100', Rule::unique('users', 'email')->ignore($id),],
+            'password' => ['nullable', 'string', 'min:6, max:20'],
+            // 'password' => ['required', Password::defaults()],
+        ]);        
+
+        $user->name = $request->name;
+        $user->role = $request->role;
+        $user->status = $request->status;
+
+        if ($request->filled('email')) {
+            $user->email = $request->email;
+        }
+
+        if ($request->filled('password')) {
+            $user->password = Hash::make($request->password);
+        }
+
+        $user->updated_by = Auth::id();
+
+        $user->save();
+
+        return redirect()->back()->with('success', __('Record updated!'));
     }
 
     /**

@@ -18,33 +18,24 @@ class DashboardsController extends Controller
      */
     public function index()
     {
-        //
-        $statUsers = User::selectRaw("
-            COUNT(*) as total,
-            SUM(CASE WHEN status = 'Active' THEN 1 ELSE 0 END) as active,
-            SUM(CASE WHEN status = 'Inactive' THEN 1 ELSE 0 END) as inactive
-        ")->first();
-
-        $statTickets = Ticket::selectRaw("
-            COUNT(*) as total,
-            SUM(CASE WHEN status = 'New' THEN 1 ELSE 0 END) as new,
-            SUM(CASE WHEN status = 'Open' THEN 1 ELSE 0 END) as open
-        ")->first();        
-        
+        //        
         if (Auth::user()->role == 'Admin' OR Auth::user()->role == 'Agent') {
-            $ticketStats = [
-                'New' => Ticket::where('status', 'New')->count(),
-                'Open' => Ticket::where('status', 'Open')->count(),
-                'Pending' => Ticket::where('status', 'Pending')->count(),
-                'Resolved' => Ticket::where('status', 'Resolved')->count(),
-                'Closed' => Ticket::where('status', 'Closed')->count(),
+            $ticketStats = Ticket::selectRaw('status, COUNT(*) as total')->groupBy('status')->pluck('total', 'status');
+            $ticketPriorities = Ticket::selectRaw('priority, COUNT(*) as total')->groupBy('priority')->pluck('total', 'priority');
+
+            $ticketStat = [
+                'New'      => $ticketStats['New'] ?? 0,
+                'Open'     => $ticketStats['Open'] ?? 0,
+                'Pending'  => $ticketStats['Pending'] ?? 0,
+                'Resolved' => $ticketStats['Resolved'] ?? 0,
+                'Closed'   => $ticketStats['Closed'] ?? 0,
             ];
 
             $ticketPriority = [
-                'Critical' => Ticket::where('priority', 'Critical')->count(),
-                'High'     => Ticket::where('priority', 'High')->count(),
-                'Medium'   => Ticket::where('priority', 'Medium')->count(),
-                'Low'      => Ticket::where('priority', 'Low')->count(),
+                'Critical'  => $ticketPriorities['Critical'] ?? 0,
+                'High'      => $ticketPriorities['High'] ?? 0,
+                'Medium'    => $ticketPriorities['Medium'] ?? 0,
+                'Low'       => $ticketPriorities['Low'] ?? 0,
             ];
 
             $hours = collect(range(0, 23))->mapWithKeys(function ($hour) {
@@ -68,7 +59,6 @@ class DashboardsController extends Controller
 
             $recentActivities = Ticket::with(['assignedOwner'])->latest('updated_at')->take(10)->get();
 
-            $mineTickets = null;
             $tickets = Ticket::get();
             $newTickets = $tickets->where('status', 'New');
             $openTickets = $tickets->where('status', 'Open');
@@ -84,13 +74,48 @@ class DashboardsController extends Controller
             $usersActiveCount = $users->where('status', 'Active')->count();
             $usersInactiveCount = $users->where('status', 'Inactive')->count();
 
-            return view('dashboard', compact('ticketStats', 'ticketPriority', 'ticketHours', 'recentActivities', 'mineTickets', 'newTickets', 'openTickets', 'myOpenTickets', 'myDraftAricles', 'users', 'usersCount', 'usersActiveCount', 'usersInactiveCount', 'ticketsCount', 'ticketsNewCount', 'ticketsOpenCount'));
+            return view('dashboard', compact('ticketStat', 'ticketPriority', 'ticketHours', 'recentActivities', 'newTickets', 'openTickets', 'myOpenTickets', 'myDraftAricles', 'users', 'usersCount', 'usersActiveCount', 'usersInactiveCount', 'ticketsCount', 'ticketsNewCount', 'ticketsOpenCount'));
         }
         elseif (Auth::user()->role == 'User') {
-            $users = User::get();
-            $mineTickets = Ticket::mine()->get();
+            $ticketStats = Ticket::mine()->selectRaw('status, COUNT(*) as total')->groupBy('status')->pluck('total', 'status');
+            $ticketPriorities = Ticket::mine()->selectRaw('priority, COUNT(*) as total')->groupBy('priority')->pluck('total', 'priority');
 
-            return view('dashboard', compact('users', 'mineTickets'));
+            $ticketMineStats = [
+                'New'      => $ticketStats['New'] ?? 0,
+                'Open'     => $ticketStats['Open'] ?? 0,
+                'Pending'  => $ticketStats['Pending'] ?? 0,
+                'Resolved' => $ticketStats['Resolved'] ?? 0,
+                'Closed'   => $ticketStats['Closed'] ?? 0,
+            ];
+
+            $ticketMinePriority = [
+                'Critical'  => $ticketPriorities['Critical'] ?? 0,
+                'High'      => $ticketPriorities['High'] ?? 0,
+                'Medium'    => $ticketPriorities['Medium'] ?? 0,
+                'Low'       => $ticketPriorities['Low'] ?? 0,
+            ];
+
+            $ticketsMineCount = $ticketStats->sum();
+            $ticketsMineOpenCount = $ticketStats['Open'] ?? 0;
+            $ticketsMineNewCount = $ticketStats['New'] ?? 0;
+
+            $hours = collect(range(0, 23))->mapWithKeys(function ($hour) {
+                return [sprintf('%02d:00', $hour) => 0];
+            });
+
+            $hourStats = Ticket::mine()->where('created_at', '>=', now()->subDays(30))->selectRaw('HOUR(created_at) as hour, COUNT(*) as total')->groupBy('hour')->pluck('total', 'hour');
+
+            foreach ($hourStats as $hour => $total) {
+                $hours[sprintf('%02d:00', $hour)] = $total;
+            }
+
+            $ticketMineHours = collect(range(0, 23))->mapWithKeys(function ($hour) use ($hourStats) {
+                return [
+                    sprintf('%02d:00', $hour) => $hourStats[$hour] ?? 0
+                ];
+            });
+
+            return view('dashboard', compact('ticketMineStats', 'ticketMinePriority', 'ticketsMineCount', 'ticketsMineOpenCount', 'ticketsMineNewCount', 'ticketMineHours'));
         }        
     }
 

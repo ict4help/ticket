@@ -1,4 +1,9 @@
 <x-app-layout>
+
+    <x-slot:right>  
+        @include('containers.user_online')
+        @include('containers.ticket_recent_activity')
+    </x-slot:right>
     
     @if(Auth::user()->role == 'Admin' OR Auth::user()->role == 'Agent')
         @include('containers.ticket_new')
@@ -8,9 +13,5 @@
         @include('containers.ticket_mine')
     @else
     @endif
-
-    <x-slot:right>  
-        @include('containers.user_online')
-    </x-slot:right>
 
 </x-app-layout>

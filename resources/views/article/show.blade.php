@@ -7,6 +7,7 @@
 
 <x-slot:right>
     @include('containers.user_online')
+    @include('containers.note_recent_activity')
 </x-slot:right>
 
 <div class="row justify-content-center py-2 p-2">
@@ -14,8 +15,8 @@
 
         <div class="d-flex bg-dark text-white justify-content-between align-items-center border-bottom px-4 py-3">
             <div>
-                <h3 class="mb-0">Article | Edit</h3>
-                <small class="text-white">Edit the article and Send it or leave as Draft.</small>
+                <h3 class="mb-0">Article ID: {{ $article->id }} | View</h3>
+                <small class="text-white">View the article.</small>
             </div>
 
             <div>
@@ -142,7 +143,6 @@
                 </div>
 
                 <div class="btn-group">
-                    <a href="{{ route('articles.reply', $article->id) }}" class="btn btn-success"><i class="bi bi-x-lg me-1"></i>Reply</a>
                     <a href="{{ route('ticket.show', $article->ticket->id) }}" class="btn btn-danger"><i class="bi bi-x-lg me-1"></i>Cancel</a>
                 </div>
             </div>

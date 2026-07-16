@@ -12,7 +12,7 @@
                         <div class="text-left fs-4"><b>{{ __('Users')}}</b>
                             <i class="bi bi-arrow-right-circle"></i>
                             <div class="float-end">
-                                <a href="{{ route('user.create') }}" class="btn btn-sm btn-dark text-white">
+                                <a class="btn btn-sm btn-dark text-white" data-bs-toggle="modal" data-bs-target="#userCreateModal">
                                     <span class="badge">
                                         <i class="bi bi-arrow-right-square"></i>
                                     </span>
@@ -49,7 +49,14 @@
                                 <tbody>
                                     @if (count($users) > 0)
                                         @foreach($users as $user)
-                                            <tr>
+                                            <tr
+                                                data-id="{{ $user->id }}" 
+                                                data-name="{{ $user->name }}"
+                                                data-role="{{ $user->role }}"
+                                                data-status="{{ $user->status }}"
+                                                data-email="{{ $user->email }}"
+                                                data-update="{{ route('user.update', $user) }}"
+                                                >
                                                 <td>{{ $user->id }}</td>
                                                 <td>{{ $user->name }}</td>
                                                 <td>{{ $user->status }}</td>
@@ -58,7 +65,7 @@
                                                 <td>{!! $user->createdBy['name'] ?? ''!!}</td>
                                                 <td>{!! $user->updatedBy['name'] ?? ''!!}</td>
                                                 <td class="text-center">
-                                                    <x-table.actions :model="$user" route="user" />
+                                                    <x-table.actions :model="$user" route="user" modal="userEditModal" />
                                                 </td>
                                             </tr>
                                         @endforeach
@@ -73,5 +80,34 @@
         </div>
     @else
     @endif
+
+    @include('user.create')
+    @include('user.edit')
+
+    @push('scripts')
+    <script>
+      ['userEmail', 'userPassword', 'userEditPassword'].forEach(function(id) {
+        document.getElementById(id).addEventListener('keypress', function(e) {
+          if (e.key === ' ') {
+            e.preventDefault();
+          }
+        });
+      });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const modal = document.getElementById('userEditModal');
+            modal.addEventListener('show.bs.modal', function (event) {
+                const row = event.relatedTarget.closest('tr');
+                document.getElementById('userEditName').value = row.dataset.name;
+                document.getElementById('userEditRole').value = row.dataset.role;
+                document.getElementById('userEditStatus').value = row.dataset.status;
+                document.getElementById('userEditEmail').value = row.dataset.email;
+                document.getElementById('userEditForm').action = row.dataset.update;
+            });
+        });
+    </script>
+    @endpush
 
 </x-app-layout>

@@ -17,7 +17,7 @@
 
             <div class="d-flex justify-content-between align-items-center border-bottom px-4 py-3">
                 <div>
-                    <h3 class="mb-0">Article | Edit</h3>
+                    <h3 class="mb-0">Article ID: {{ $article->id }} | Edit</h3>
                     <small class="text-muted">Edit the article and Send it or leave as Draft.</small>
                 </div>
 

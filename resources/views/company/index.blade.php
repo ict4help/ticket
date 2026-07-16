@@ -8,11 +8,11 @@
         <div class="col-md-12">
             <div class="card shadow">
                 <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
-                    <div class="text-left"><b>{{ __('Company | Create')}}</b>
+                    <div class="text-left"><b>{{ __('Company')}}</b>
                         <i class="bi bi-arrow-right-circle"></i>
                     </div>
                     <div>
-                        <a href="{{ route('company.create') }}" class="btn btn-sm btn-dark text-white">
+                        <a class="btn btn-sm btn-dark text-white" data-bs-toggle="modal" data-bs-target="#companyCreateModal">
                             <span class="badge">
                                 <i class="bi bi-arrow-right-square"></i>
                             </span>
@@ -37,12 +37,16 @@
                                 <tbody>
                                     @if (count($companies) > 0)
                                         @foreach($companies as $company)
-                                            <tr>
+                                            <tr
+                                                data-id="{{ $company->id }}" 
+                                                data-name="{{ $company->name }}"
+                                                data-update="{{ route('company.update', $company) }}"
+                                                >
                                                 <td>{{ $company->id }}</td>
                                                 <td>{{ $company->name }}</td>
                                                 <td>{!! $company->createdBy['name'] ?? ''!!}</td>
                                                 <td class="text-center">
-                                                    <x-table.actions :model="$company" route="company" />
+                                                    <x-table.actions :model="$company" route="company" modal="companyEditModal" />
                                                 </td>
                                             </tr>
                                         @endforeach
@@ -56,5 +60,20 @@
             </div>
         </div>
     </div>
+    @include('company.create')
+    @include('company.edit')
 
+    @push('scripts')
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const modal = document.getElementById('companyEditModal');
+            modal.addEventListener('show.bs.modal', function (event) {
+                const row = event.relatedTarget.closest('tr');
+                document.getElementById('companyEditName').value = row.dataset.name;
+                document.getElementById('companyEditForm').action = row.dataset.update;
+            });
+        });
+    </script>
+    @endpush
 </x-app-layout>
+

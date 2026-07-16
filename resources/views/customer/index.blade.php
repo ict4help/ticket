@@ -1,0 +1,82 @@
+<x-app-layout>
+    
+    <x-slot:right>  
+        @include('containers.user_online')
+    </x-slot:right>
+
+    <div class="row justify-content-center py-2 p-2">
+        <div class="col-md-12">
+            <div class="card shadow">
+                <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
+                    <div class="text-left"><b>{{ __('Customer')}}</b>
+                        <i class="bi bi-arrow-right-circle"></i>
+                    </div>
+                    <div>
+                        <a class="btn btn-sm btn-dark text-white" data-bs-toggle="modal" data-bs-target="#customerCreateModal">
+                            <span class="badge">
+                                <i class="bi bi-arrow-right-square"></i>
+                            </span>
+                            <b>{{ __('Create') }}</b>
+                        </a>
+                    </div>
+                </div>@include('customer.create')
+
+                <div class="card-body">
+                    <div class="p-4">
+                        <div class="row justify-content-center p-3">
+                            <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($customers) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
+                                <thead>
+                                    <tr class="text-bg-secondary">
+                                        <th>{{ __('ID') }}</th>
+                                        <th>{{ __('Name') }}</th>
+                                        <th>{{ __('Company') }}</th>
+                                        <th>{{ __('Created By') }}</th>
+                                        <th>{{__('Options') }}</th>
+                                    </tr>
+                                </thead>
+                                
+                                <tbody>
+                                    @if (count($customers) > 0)
+                                        @foreach($customers as $customer)
+                                            <tr
+                                                data-id="{{ $customer->id }}" 
+                                                data-name="{{ $customer->name }}"
+                                                data-company="{{ $customer->company_id }}"
+                                                data-update="{{ route('customer.update', $customer) }}"
+                                                >
+                                                <td>{{ $customer->id }}</td>
+                                                <td>{{ $customer->name }}</td>
+                                                <td>{!! $customer->company['name'] ?? ''!!}</td>                                                
+                                                <td>{!! $customer->createdBy['name'] ?? ''!!}</td>
+                                                <td class="text-center">
+                                                    <x-table.actions :model="$customer" route="customer" modal="customerEditModal" />
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    @else
+                                    @endif
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    @include('customer.edit')
+
+    @push('scripts')
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const modal = document.getElementById('customerEditModal');
+            modal.addEventListener('show.bs.modal', function (event) {
+                const row = event.relatedTarget.closest('tr');
+                document.getElementById('customerEditName').value = row.dataset.name;
+                document.getElementById('customerEditCompany').value = row.dataset.company;
+                document.getElementById('customerEditForm').action = row.dataset.update;
+            });
+        });
+    </script>
+    @endpush
+</x-app-layout>
+

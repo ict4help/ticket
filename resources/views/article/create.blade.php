@@ -15,7 +15,7 @@
         <div class="bg-white rounded-4 shadow-sm">
             <div class="d-flex bg-dark text-white justify-content-between align-items-center border-bottom px-4 py-3">
                 <div>
-                    <h3 class="mb-0">Article | New</h3>
+                    <h3 class="mb-0">Article | Create</h3>
                     <small class="text-white">Create a new article and Send/Draft it.</small>
                 </div>            
 

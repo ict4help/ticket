@@ -34,6 +34,15 @@ class CompaniesController extends Controller
     public function store(Request $request)
     {
         //
+        $company = new Company;
+
+        $company->name = $request->input('name');
+        $company->created_by = Auth::id();
+        $company->updated_by = Auth::id();
+
+        $company->save();
+
+        return redirect()->route('company.index')->with('success', __('Record saved')); 
     }
 
     /**
@@ -58,6 +67,14 @@ class CompaniesController extends Controller
     public function update(Request $request, string $id)
     {
         //
+        $company = Company::findOrFail($id);
+
+        $company->name = $request->input('name');
+        $company->updated_by = Auth::id();
+
+        $company->save();
+
+        return redirect()->route('company.index')->with('success', __('Record updated')); 
     }
 
     /**

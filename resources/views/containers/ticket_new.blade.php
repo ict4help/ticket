@@ -52,7 +52,7 @@
                             <thead>
                                 <tr class="text-bg-secondary">
                                     <th>{{ __('ID') }}</th>
-                                    <th>{{ __('Ticket #') }}</th>
+                                    <th>{{ __('T#') }}</th>
                                     <th>{{ __('Status') }}</th>
                                     <th>{{ __('Title') }}</th>
                                     <th>{{ __('Customer') }}</th>

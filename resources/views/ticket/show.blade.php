@@ -1,5 +1,10 @@
 <x-app-layout>
 
+    <x-slot:right>  
+        @include('containers.user_online')
+        @include('containers.note_recent_activity')
+    </x-slot:right>
+
     <div class="row justify-content-center py-2 p-2">
         <div class="col-md-12">
             <div class="card shadow">
@@ -20,8 +25,9 @@
                                     <th>{{ __('Direction') }}</th>
                                     <th>{{ __('Subject') }}</th>
                                     <th>{{ __('Customer') }}</th>
-                                    <!-- <th>{{ __('Owner') }}</th>                                    
-                                    <th>{{ __('Created By') }}</th> -->
+                                    <th>{{ __('Owner') }}</th>                                    
+                                    <th>{{ __('Created By') }}</th>
+                                    <th>{{ __('Updated By') }}</th>
                                     <th>{{__('Options') }}</th>
                                 </tr>
                             </thead>
@@ -31,7 +37,7 @@
                                     @foreach($ticketArticles as $ticketArticle)
                                         <tr>
                                             <td>{{ $ticketArticle->id }}</td>
-                                            @if($ticketArticle->direction === 'Incoming')
+                                            @if($ticketArticle->direction === 'Incoming' && $ticketArticle->ticket->owner === Auth::id())
                                             <td>
                                                 <a href="{{ route('articles.reply', $ticketArticle->id) }}" class="btn btn-sm btn-dark text-white">
                                                     <span class="badge">
@@ -42,18 +48,16 @@
                                             </td>
                                             @else
                                             <td>
-                                                <span class="badge">
-                                                        <i class="bi bi-arrow-right-square"></i>
-                                                    </span>
-                                                    <b>{{ __('N/A') }}</b>
+                                                <b>{{ __('N/A') }}</b>
                                             </td>
                                             @endif
                                             <td>{{ $ticketArticle->status }}</td>
                                             <td>{{ $ticketArticle->direction }}</td>
-                                            <td>{{ $ticketArticle->a_subject }}</td>
+                                            <td>{{ \Illuminate\Support\Str::limit($ticketArticle->a_subject, 50) }}</td>
                                             <td>{{ $ticketArticle->a_from }}</td>
-                                            <!-- <td>{!! $ticketArticle->ticket->assignedOwner['name'] ?? ''!!}</td>
-                                            <td>{!! $ticketArticle->createdBy['name'] ?? ''!!}</td> -->
+                                            <td>{!! $ticketArticle->ticket->assignedOwner['name'] ?? ''!!}</td>
+                                            <td>{!! $ticketArticle->createdBy['name'] ?? ''!!}</td>
+                                            <td>{!! $ticketArticle->updatedBy['name'] ?? ''!!}</td>
                                             <td class="text-center">
                                                 <x-table.actions :model="$ticketArticle" route="article" />
                                             </td>
@@ -68,9 +72,5 @@
             </div>
         </div>
     </div>
-
-    <x-slot:right>  
-        @include('containers.user_online')
-    </x-slot:right>
 
 </x-app-layout>

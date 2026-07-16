@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\File;
 
 Route::get('/', function () {
     return view('welcome');
@@ -59,12 +60,24 @@ Route::middleware('auth')->group(function () {
     //Customer
     Route::resource('customer', 'App\Http\Controllers\CustomersController');
 
+    //Report
+    Route::resource('report', 'App\Http\Controllers\ReportsController');
+
     //UserAction
     Route::resource('useraction', 'App\Http\Controllers\UserActionsController');
     Route::post('useraction_mass_destroy', ['uses' => 'App\Http\Controllers\UserActionsController@massDestroy', 'as' => 'useraction.mass_destroy']);
     Route::get('useraction_deleteall', [App\Http\Controllers\UserActionsController::class, 'DeleteAll'])->name('useraction.DeleteAll');
 
     Route::post('cleanup', function () {abort_unless(auth()->user()->role == 'Admin', 403); Artisan::call('optimize:clear'); return back()->with('success', 'Laravel cache cleared successfully.');})->name('artisan.cleanup');
-});
+
+    Route::post('cleanup', function () {abort_unless(auth()->user()->role == 'Admin', 403); Artisan::call('optimize:clear');
+        // Delete all log files
+        /*foreach (File::glob(storage_path('logs/*.log')) as $log) {
+            File::delete($log);
+        } */ // Delete the log file
+        foreach (File::glob(storage_path('logs/*.log')) as $log) {
+            file_put_contents($log, ''); // Delete only the logs
+        }
+        return back()->with('success', 'Laravel cache and logs cleared successfully.');})->name('artisan.cleanup');});
 
 require __DIR__.'/auth.php';

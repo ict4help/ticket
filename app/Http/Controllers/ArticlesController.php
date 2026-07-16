@@ -12,6 +12,7 @@ use App\Services\ArticleService;
 use App\Http\Requests\UpdateArticleRequest;
 use App\Models\Ticket;
 use App\Models\Article;
+use App\Models\ArticleNote;
 use App\Models\Setting;
 use App\Models\Customer;
 use App\Models\Attachment;
@@ -58,7 +59,9 @@ class ArticlesController extends Controller
         $body = ArticleService::getBodyContent($article);
         $attachments = ArticleService::getAttachments($article);
 
-        return view('article.show', compact('article', 'aFrom', 'customers', 'body', 'attachments'));
+        $articleNotes = ArticleNote::where('article_id',$article->id)->orderBy('id', 'desc')->get();
+
+        return view('article.show', compact('article', 'aFrom', 'customers', 'body', 'attachments', 'articleNotes'));
     }
 
     /**
@@ -80,7 +83,9 @@ class ArticlesController extends Controller
         $body = ArticleService::getBodyContent($article);
         $attachments = ArticleService::getAttachments($article);
 
-        return view('article.edit', compact('article', 'aFrom', 'customers', 'body', 'attachments'));
+        $articleNotes = ArticleNote::where('article_id',$article->id)->orderBy('id', 'desc')->get();
+
+        return view('article.edit', compact('article', 'aFrom', 'customers', 'body', 'attachments', 'articleNotes'));
     }
 
     /**

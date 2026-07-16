@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm fs-5">
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm fs-6">
     <div class="container-fluid">
 
         <!-- Logo -->
@@ -58,6 +58,12 @@
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('customer.*') ? 'active fw-semibold' : '' }}" href="{{ route('customer.index') }}">
                             Customers
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('report.*') ? 'active fw-semibold' : '' }}" href="{{ route('report.index') }}">
+                            Reports
                         </a>
                     </li>
                 @else

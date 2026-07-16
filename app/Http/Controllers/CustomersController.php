@@ -3,6 +3,10 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Customer;
+use App\Models\Company;
+use DB;
+use Auth;
 
 class CustomersController extends Controller
 {
@@ -12,6 +16,10 @@ class CustomersController extends Controller
     public function index()
     {
         //
+        $customers = Customer::orderBy('id', 'desc')->get();
+        $companies = Company::orderBy('name', 'desc')->get();
+
+        return view('customer.index', compact('customers', 'companies'));
     }
 
     /**
@@ -20,6 +28,9 @@ class CustomersController extends Controller
     public function create()
     {
         //
+        $companies = Company::orderBy('name', 'desc')->get();
+
+        return view('customer.create', compact('companies'));
     }
 
     /**
@@ -28,6 +39,16 @@ class CustomersController extends Controller
     public function store(Request $request)
     {
         //
+        $customer = new Customer;
+
+        $customer->name = $request->input('name');
+        $customer->company_id = $request->input('company_id');
+        $customer->created_by = Auth::id();
+        $customer->updated_by = Auth::id();
+
+        $customer->save();
+
+        return redirect()->route('customer.index')->with('success', __('Record saved')); 
     }
 
     /**
@@ -44,6 +65,9 @@ class CustomersController extends Controller
     public function edit(string $id)
     {
         //
+        $companies = Company::orderBy('name', 'desc')->get();
+
+        return view('customer.edit', compact('companies'));
     }
 
     /**
@@ -52,6 +76,15 @@ class CustomersController extends Controller
     public function update(Request $request, string $id)
     {
         //
+        $customer = Customer::findOrFail($id);
+
+        $customer->name = $request->input('name');
+        $customer->company_id = $request->input('company_id');
+        $customer->updated_by = Auth::id();
+
+        $customer->save();
+
+        return redirect()->route('customer.index')->with('success', __('Record updated')); 
     }
 
     /**

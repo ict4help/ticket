@@ -12,6 +12,13 @@ Cron
 * * * * * php /path/artisan schedule:run >> /dev/null 2>&1 (run the schedules from route/console)
 php artisan schedule:work (run continuously)(daemon)
 
-Seeds
+Seeds all together
+php artisan migrate
+php artisan db:seed --class=DatabaseSeeder
+
+Seeds one by one
+php artisan migrate
+php artisan db:seed --class=CompanySeeder
+php artisan db:seed --class=CustomerSeeder
 php artisan db:seed --class=TicketSeeder
 php artisan db:seed --class=ArticleSeeder

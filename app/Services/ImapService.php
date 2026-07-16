@@ -236,7 +236,7 @@ class ImapService
             return;
         }
 
-        $folder = TicketService::getTicketFolder($ticket) . '/attachments';
+        $folder = TicketService::getTicketFolder($ticket) . '/attachments/' .$article->id;
 
         foreach ($message->getAttachments() as $attachment) {
 
@@ -254,7 +254,7 @@ class ImapService
 
             Attachment::create([
                 'article_id'    => $article->id,
-                'ticket_number'    => $ticket->id,
+                'ticket_number' => $ticket->id,
                 'filename'      => $storedFilename,
                 'original_name' => $originalName,
                 'path'          => $relativePath,

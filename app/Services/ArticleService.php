@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use App\Models\Ticket;
 use App\Models\Article;
+use App\Models\ArticleNote;
 use App\Models\Attachment;
 use App\Models\MailQueue;
 
@@ -35,6 +36,13 @@ class ArticleService
 
         return $disk->exists($article->a_body)
             ? $disk->get($article->a_body)
+            : '';
+    }
+
+    public static function getNoteContent(ArticleNote $note): string
+    {
+        return Storage::disk('private')->exists($note->a_note)
+            ? Storage::disk('private')->get($note->a_note)
             : '';
     }
 
@@ -68,6 +76,21 @@ class ArticleService
         $path = "{$folder}/{$filename}";
 
         Storage::disk('private')->put($path, $body);
+
+        return $path;
+    }
+
+    public static function saveNoteBody(Ticket $ticket, Article $article, string $note): string
+    {
+        $folder = self::getTicketFolder($ticket) . '/note/' . $article->id;
+
+        $notecount = Storage::disk('private')->files($folder); //count existing notes in folder
+
+        $filename = (count($notecount) + 1) . '.txt';
+
+        $path = "{$folder}/{$filename}";
+
+        Storage::disk('private')->put($path, $note);
 
         return $path;
     }

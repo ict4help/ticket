@@ -22,6 +22,11 @@ class Ticket extends Model
 
     public function scopeMine($query)
     {
+        return $query->where('created_by', auth()->id());
+    }
+
+    public function scopeOwner($query)
+    {
         return $query->where('owner', auth()->id());
     }
 
@@ -45,6 +50,16 @@ class Ticket extends Model
         return $this->belongsTo(User::class, 'owner');
     }
 
+    public function articles()
+    {
+        return $this->hasMany(Article::class);
+    }
+
+    public function articleNotes()
+    {
+        return $this->hasMany(ArticleNote::class);
+    }
+
     public function createdBy()
     {
         return $this->belongsTo(User::class, 'created_by');
@@ -53,10 +68,5 @@ class Ticket extends Model
     public function updatedBy()
     {
         return $this->belongsTo(User::class, 'updated_by');
-    }
-
-    public function articles()
-    {
-        return $this->hasMany(Article::class);
     }
 }
