@@ -121,13 +121,13 @@ class ArticlesController extends Controller
     public function reply(Article $article)
     {
         if ($article->ticket->status == 'New') {
-            return redirect()->back()->with('erroroops', __('Cannot Reply. Take the Ownership of the Ticket first!'));
+            return redirect()->back()->with('erroroops', __('Cannot Reply. Take the Ownership by Locking the Ticket first!'));
         }
         elseif ($article->ticket->status == 'Closed') {
-            return redirect()->back()->with('erroroops', __('Cannot Reply. The Ticket is Closed. Open it first!'));
+            return redirect()->back()->with('erroroops', __('Cannot Reply. The Ticket is Closed. Lock it first to Open!'));
         }
         elseif ($article->ticket->status == 'Junk') {
-            return redirect()->back()->with('erroroops', __('Cannot Reply. The Ticket is Junk. Restore it first!'));
+            return redirect()->back()->with('erroroops', __('Cannot Reply. The Ticket is Junk. Go to Ticket Menu and select Junk then Restore it!'));
         }
 
         $setting = Setting::first();
@@ -141,7 +141,7 @@ class ArticlesController extends Controller
 
     public function storeReply(Request $request, Article $article)
     {
-        // creezi articolul nou în ticketul articolului
+        // Create a new Article in the Ticket
         $ticket = $article->ticket;
         $reply = $article;
 

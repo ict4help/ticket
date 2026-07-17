@@ -158,7 +158,7 @@
                                         <span class="timeline-dot"></span>
 
                                         Read the
-                                        <a href="https://laravel.com/docs"
+                                        <a href="https://allinside.eu/tms/docs"
                                            target="_blank"
                                            class="link-danger fw-semibold ms-1">
                                             Documentation →
@@ -169,16 +169,16 @@
                                         <span class="timeline-dot"></span>
 
                                         Watch video tutorials at
-                                        <a href="https://laracasts.com"
+                                        <a href="https://allinside.eu/tms"
                                            target="_blank"
                                            class="link-danger fw-semibold ms-1">
-                                            Laracasts →
+                                            TMS →
                                         </a>
                                     </li>
                                 </ul>
 
                                 <div class="mt-4">
-                                    <a href="https://cloud.laravel.com"
+                                    <a href="https://allinside.eu/tms"
                                        class="btn btn-dark-custom">
                                         Deploy now
                                     </a>
@@ -186,7 +186,19 @@
 
                                 <p class="text-secondary mt-3 mb-0">
 
-                                    v{{ app()->version() }}
+                                    v{{ config('app.version') }} - Application -
+
+                                    <a href="https://allinside.eu/tms"
+                                       target="_blank"
+                                       class="link-danger fw-semibold ms-2">
+
+                                        View changelog →
+                                    </a>
+                                </p>
+
+                                <p class="text-secondary mt-3 mb-0">
+
+                                    v{{ app()->version() }} - Framework - 
 
                                     <a href="https://github.com/laravel/framework/blob/13.x/CHANGELOG.md"
                                        target="_blank"

@@ -1,9 +1,0 @@
-<x-app-layout> 
-
-    <x-slot:right>  
-        @include('containers.user_online')
-    </x-slot:right>
-
-    @include('containers.ticket_junk')
-
-</x-app-layout>

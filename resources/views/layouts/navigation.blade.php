@@ -4,7 +4,7 @@
         <!-- Logo -->
         <a class="navbar-brand ms-2" href="{{ route('dashboard.index') }}">
             <x-application-logo-xs />
-        </a>
+        </a>     
 
         <!-- Hamburger -->
         <button class="navbar-toggler"
@@ -62,9 +62,35 @@
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('report.*') ? 'active fw-semibold' : '' }}" href="{{ route('report.index') }}">
-                            Reports
+                        <a class="nav-link {{ request()->routeIs('ticketfilter.*') ? 'active fw-semibold' : '' }}" href="{{ route('ticketfilter.index') }}">
+                            Filters
                         </a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-funnel"></i> {{ __('Show Filters') }}
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            @forelse($ticketFilters as $filter)
+                                <div class="d-flex justify-content-between align-items-center px-3 py-2">
+                                    <li>
+                                        <a class="dropdown-item"
+                                           href="{{ route('ticketfilter.show', $filter) }}">
+                                            {{ $filter->name }}
+                                        </a>
+                                    </li>
+                                    <x-table.group.delete :model="$filter" route="ticketfilter" compact />
+                                </div>
+                            @empty
+                                <li>
+                                    <span class="dropdown-item-text text-muted">
+                                        {{ __('No filters found') }}
+                                    </span>
+                                </li>
+                            @endforelse
+                        </ul>
                     </li>
                 @else
                 @endif

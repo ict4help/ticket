@@ -4,13 +4,12 @@ namespace App\Services;
 
 use App\Models\Ticket;
 
-class ReportService
+class TicketFilterService
 {
 	//
 	public function tickets(array $filters)
 	{
-	    $query = Ticket::query()
-	        ->with(['assignedOwner', 'articles']);
+	    $query = Ticket::query()->with(['assignedOwner', 'articles']);
 
 	    $query->when($filters['ticket_number'] ?? null, function ($q, $value) {
 	        $q->where('ticket_number', 'like', "%{$value}%");
@@ -44,7 +43,19 @@ class ReportService
 	        $q->whereDate('created_at', '<=', $value);
 	    });
 
-	    return $query->latest()->get();
+	    $query->latest();
+
+	    
+	    $hasFilters = collect($filters)->filter(function ($value) {
+	        return $value !== null && $value !== '';
+	    })->isNotEmpty();
+
+	    // If no filter then show only last 50 records
+	    if (! $hasFilters) {
+	        $query->limit(50);
+	    }
+
+	    return $query->get();
 	}
 
 }

@@ -23,6 +23,20 @@
             <x-input-error class="mt-2" :messages="$errors->get('name')" />
         </div>
 
+        <div class="flex gap-2">
+            <div>
+                <x-input-label for="role" :value="__('Role')" />
+                <x-text-input id="role" name="role" type="text" class="mt-1 block w-full" :value="old('role', $user->role)" readonly autofocus autocomplete="role" />
+                <x-input-error class="mt-2" :messages="$errors->get('role')" />
+            </div>
+
+            <div>
+                <x-input-label for="status" :value="__('Status')" />
+                <x-text-input id="status" name="status" type="text" class="mt-1 block w-full" :value="old('status', $user->status)" readonly autofocus autocomplete="status" />
+                <x-input-error class="mt-2" :messages="$errors->get('status')" />
+            </div>
+        </div>
+
         <div>
             <x-input-label for="email" :value="__('Email')" />
             <x-text-input id="email" name="email" type="email" class="mt-1 block w-full" :value="old('email', $user->email)" required autocomplete="username" />

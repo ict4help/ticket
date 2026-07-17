@@ -2,19 +2,22 @@
 
     <x-slot:right>  
         @include('containers.user_online')
+        @include('containers.ticket_recent_activity')
     </x-slot:right>
 
     <div class="container-fluid">
 
         {{-- Filters --}}
         <div class="card shadow-sm mb-3">
-
-            <div class="card-header bg-secondary text-white">
-                <i class="fas fa-filter"></i> {{ __('Ticket Report') }}
+            <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
+                {{ __('Ticket Filter') }}
+                <div>
+                    <x-header-back />
+                </div>
             </div>
 
             <div class="card-body">
-                <form method="GET" action="{{ route('report.index') }}">
+                <form method="GET" action="{{ route('ticketfilter.index') }}">
                     <div class="row g-3">
 
                         <div class="col-md-2">
@@ -84,27 +87,34 @@
                         <div class="col-md-5 d-flex align-items-end">
                             <button class="btn btn-primary me-2">
                                 <i class="fas fa-search"></i>
-                                {{ __('Search') }}
+                                {{ __('Filter') }}
                             </button>
 
-                            <a href="{{ route('report.index') }}"
+                            <button type="button" class="btn btn-success me-2" data-bs-toggle="modal" data-bs-target="#saveFilterModal">
+                                <i class="bi bi-bookmark-plus"></i> {{ __('Save the Filter') }}
+                            </button>
+
+                            <a href="{{ route('ticketfilter.index') }}"
                                class="btn btn-secondary">
                                 {{ __('Reset') }}
                             </a>
                         </div>
                     </div>
-                </form>
+                </form>@include('ticketfilter.filter_modal')
             </div>
         </div>
 
         {{-- Results --}}
         <div class="card shadow-sm">
-            <div class="card-header bg-secondary text-white">
-                {{ __('Report Results') }}
+            <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
+                {{ __('Report Results') }} ({{ __('by default we show only the latest 50 records') }})
+                <div>
+                    <x-header-back />
+                </div>
             </div>
 
             <div class="card-body">
-                <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($reports) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
+                <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($ticketFilters) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
                     <thead>
                         <tr>
                             <th>{{ __('Ticket') }}</th>
@@ -119,22 +129,25 @@
                     </thead>
 
                     <tbody>
-                        @foreach($reports as $ticket)
-                            <tr>
-                                <td>{{ $ticket->ticket_number }}</td>
-                                <td>{{ Str::limit($ticket->title,60) }}</td>
-                                <td>{{ $ticket->customer }}</td>
-                                <td>{{ $ticket->assignedOwner?->name }}</td>
-                                <td>
-                                    <span class="badge bg-secondary">
-                                        {{ $ticket->status }}
-                                    </span>
-                                </td>
-                                <td>{{ $ticket->priority }}</td>
-                                <td>{{ $ticket->articles->count() }}</td>
-                                <td>{{ $ticket->created_at->format('d.m.Y H:i') }}</td>
-                            </tr>
-                        @endforeach
+                        @if (count($ticketFilters) > 0)
+                            @foreach($ticketFilters as $ticket)
+                                <tr>
+                                    <td>{{ $ticket->ticket_number }}</td>
+                                    <td>{{ Str::limit($ticket->title,60) }}</td>
+                                    <td>{{ $ticket->customer }}</td>
+                                    <td>{{ $ticket->assignedOwner?->name }}</td>
+                                    <td>
+                                        <span class="badge bg-secondary">
+                                            {{ $ticket->status }}
+                                        </span>
+                                    </td>
+                                    <td>{{ $ticket->priority }}</td>
+                                    <td>{{ $ticket->articles->count() }}</td>
+                                    <td>{{ $ticket->created_at->format('d.m.Y H:i') }}</td>
+                                </tr>
+                            @endforeach
+                        @else
+                        @endif
                     </tbody>
                 </table>
             </div>

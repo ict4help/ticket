@@ -156,7 +156,7 @@
                     <div class="btn-group">
                         <button type="submit" name="action" value="Send" class="btn btn-success"><i class="bi bi-send me-1"></i>Save & Send</button>
                         <button type="submit" name="action" value="Draft" class="btn btn-secondary"><i class="bi bi-file-earmark me-1"></i>Save Draft</button>
-                        <a href="{{ route('ticket.index') }}" class="btn btn-danger"><i class="bi bi-x-lg me-1"></i>Cancel</a>
+                        <a href="{{ route('ticket.show', $article->ticket_id) }}" class="btn btn-danger"><i class="bi bi-x-lg me-1"></i>Cancel</a>
                     </div>
                 </div>
             </div>

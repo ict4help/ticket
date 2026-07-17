@@ -18,6 +18,11 @@ class Company extends Model
         static::observe(\App\Observers\UserActionsObserver::class);
     }
 
+    public function customer()
+    {
+        return $this->hasMany(Customer::class);
+    }
+
     public function createdBy()
     {
         return $this->belongsTo(User::class, 'created_by');

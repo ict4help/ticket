@@ -9,6 +9,7 @@ use Illuminate\Support\Str;
 use App\Services\TicketService;
 use App\Models\MailQueue;
 use App\Models\Ticket;
+use App\Models\TicketFilter;
 use App\Models\Article;
 use App\Models\ArticleNote;
 use App\Models\Customer;
@@ -25,29 +26,46 @@ class TicketsController extends Controller
         //        
         if (Auth::user()->role == 'Admin' OR Auth::user()->role == 'Agent') {
 
-            $tickets = Ticket::notJunk()->get();
+            $tickets = Ticket::get();
+            $ticketsMine = Ticket::owner()->get();
+            $ticketFilters = TicketFilter::where('created_by', auth()->id())->orderBy('name')->get();
 
             $newTickets = $tickets->where('status', 'New');
             $openTickets = $tickets->where('status', 'Open');
-            $myOpenTickets = $tickets->where('owner', auth()->id())->where('status', 'Open'); //mine() doesnt work after get()         
+
+            $myOpenTickets = $ticketsMine->where('status', 'Open');        
             $myDraftAricles = Article::mine()->where('status', 'Draft')->get();
+
             $ticketsCount = $tickets->count();
             $ticketsOpenCount = $tickets->where('status', 'Open')->count();
             $ticketsNewCount = $tickets->where('status', 'New')->count();
+            $ticketsUnresolvedCount = $tickets->where('status', 'Unresolved')->count();
+            $ticketsClosedCount = $tickets->where('status', 'Closed')->count();
+            $ticketsJunkCount = $tickets->where('status', 'Junk')->count();
+
+            $myOpenTicketsCount = $ticketsMine->where('status', 'Open')->count();
+            $myUnresolvedTicketsCount = $ticketsMine->where('status', 'Unresolved')->count();
+            $myClosedTicketsCount = $ticketsMine->where('status', 'Closed')->count();
+            $myJunkTicketsCount = $ticketsMine->where('status', 'Junk')->count();
+
+            $recentActivities = Ticket::with(['assignedOwner'])->latest('updated_at')->take(10)->get();
+
+            // dd($ticketsMine);
+
+            return view('ticket.index', compact('tickets', 'newTickets', 'ticketFilters', 'openTickets', 'myOpenTickets', 'myDraftAricles', 'ticketsCount', 'ticketsNewCount', 'ticketsUnresolvedCount', 'ticketsClosedCount', 'ticketsJunkCount', 'ticketsOpenCount', 'myOpenTicketsCount', 'myUnresolvedTicketsCount', 'myClosedTicketsCount', 'myJunkTicketsCount', 'recentActivities'));
+
+        }
+        elseif (Auth::user()->role == 'User') {
+            $tickets = Ticket::mine()->get();
+
             $myOpenTicketsCount = $tickets->where('status', 'Open')->count();
             $myUnresolvedTicketsCount = $tickets->where('status', 'Unresolved')->count();
             $myClosedTicketsCount = $tickets->where('status', 'Closed')->count();
             $myJunkTicketsCount = $tickets->where('status', 'Junk')->count();
 
-            $recentActivities = Ticket::with(['assignedOwner'])->latest('updated_at')->take(10)->get();
+            $recentActivities = Ticket::mine()->with(['assignedOwner'])->latest('updated_at')->take(10)->get();
 
-            return view('ticket.index', compact('tickets', 'newTickets', 'openTickets', 'myOpenTickets', 'myDraftAricles', 'ticketsCount', 'ticketsNewCount', 'ticketsOpenCount', 'myOpenTicketsCount', 'myUnresolvedTicketsCount', 'myClosedTicketsCount', 'myJunkTicketsCount', 'recentActivities'));
-
-        }
-        elseif (Auth::user()->role == 'User') {
-            $myTickets = Ticket::mine()->notJunk()->get();
-
-            return view('ticket.index', compact('myTickets'));
+            return view('ticket.index', compact('tickets', 'myOpenTicketsCount', 'myUnresolvedTicketsCount', 'myClosedTicketsCount', 'myJunkTicketsCount', 'recentActivities'));
         }        
     }
 
@@ -216,11 +234,24 @@ class TicketsController extends Controller
         //
         $ticket = Ticket::findOrFail($id);
 
+        if ($ticket->created_by !== auth()->id()) {
+            return redirect()->route('ticket.index')->with('erroroops', 'Cannot be Deleted since is not created by you!');
+        }
+
         $ticket->update([
             'status' => 'Junk',
         ]);
 
         return redirect()->route('ticket.index')->with('success', 'Record updated!');
+    }
+
+    public function restore(Ticket $ticket)
+    {
+        $ticket->update([
+            'status' => 'Open',
+        ]);
+
+        return back()->with('success', 'Ticket restored.');
     }
 
     public function list(Request $request)
@@ -235,28 +266,41 @@ class TicketsController extends Controller
             $query->where('owner', auth()->id());
         }
 
-        $tickets = $query->orderByDesc('id')->paginate(25);
+        if ($request->createdBy === 'me') {
+            $query->where('created_by', auth()->id());
+        }
+
+        $tickets = $query->orderByDesc('id')->get();
 
         return view('ticket.status', ['tickets' => $tickets, 'status' => $request->status]);
     }
 
-    /**
-     * Display a listing of the resource.
-     */
-    public function getJunkTickets()
-    {
-        //        
-        if (Auth::user()->role == 'Admin' OR Auth::user()->role == 'Agent') {
+    public function openTicket(Ticket $ticket){
+        //
+        $ticket->update([
+            'status' => 'Open',
+            'owner' => auth()->id(),
+        ]);
 
-            $tickets = Ticket::mine()->junk()->get();
+        return back();
+    }
 
-            return view('ticket.junk', compact('tickets'));
+    public function newTicket(Ticket $ticket){
+        //
+        $ticket->update([
+            'status' => 'New',
+            'owner' => '2',
+        ]);
 
-        }
-        elseif (Auth::user()->role == 'User') {
-            $tickets = Ticket::mine()->junk()->get();
+        return back();
+    }
 
-            return view('ticket.junk', compact('tickets'));
-        }        
+    public function closeTicket(Ticket $ticket){
+        //
+        $ticket->update([
+            'status' => 'Closed',
+        ]);
+
+        return back();
     }
 }

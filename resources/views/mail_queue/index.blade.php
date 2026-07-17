@@ -8,8 +8,11 @@
         <div class="row justify-content-center py-2 p-2">
             <div class="col-md-12">
                 <div class="card shadow">
-                    <div class="card-header bg-secondary text-white">
+                    <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
                         {{ __("Mail Queue") }}
+                        <div>
+                            <x-header-back />
+                        </div>
                     </div>
                     <div class="card-body">
                         <div class="row justify-content-center p-3">
@@ -35,7 +38,7 @@
                                         @foreach($mailQueues as $mailQueue)
                                             <tr>
                                                 <td>{{ $mailQueue->id }}</td>
-                                                <td>{{ $mailQueue->article->ticket_number }}</td>
+                                                <td><a href="{{ route('ticket.show', [$mailQueue->article->ticket_id]) }}">{{ $mailQueue->article->ticket_number }}</a></td>
                                                 <td>
                                                     <a href="{{ route('article.show', [$mailQueue->article_id]) }}"> {{ $mailQueue->article_id }}</a>
                                                 </td>

@@ -16,6 +16,7 @@ new Chart(statsCtx, {
                 '#fd7e14', // Pending - Orange
                 '#198754', // Resolved - Green
                 '#6c757d', // Closed - Gray
+                '#f54242', // Junk - Red
             ],
             borderColor: [
                 '#0d6efd',
@@ -23,6 +24,7 @@ new Chart(statsCtx, {
                 '#fd7e14',
                 '#198754',
                 '#6c757d',
+                '#f54242',
             ],
             borderWidth: 1,
             borderRadius: 6,

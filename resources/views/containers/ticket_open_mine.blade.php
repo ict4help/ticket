@@ -3,13 +3,13 @@
         <div class="card shadow">
             <div class="card-header bg-secondary text-white">
                 <div class="d-flex gap-2">
-                    <a href="{{ route('tickets.list', ['status' => 'Open', 'owner' => Auth::id()]) }}" class="text-white">My {{ __('Open') }}<span class="badge">({{ $myOpenTicketsCount }})</a>
+                    <a href="{{ route('tickets.list', ['status' => 'Open', 'owner' => 'me']) }}" class="text-white">My {{ __('Open') }}<span class="badge">({{ $myOpenTicketsCount }})</a>
                     <span class="text-white">|</span>
-                    <a href="{{ route('tickets.list', ['status' => 'Unresolved', 'owner' => Auth::id()]) }}" class="text-white">{{ __('Unresolved') }}<span class="badge">({{ $myUnresolvedTicketsCount }})</a>
+                    <a href="{{ route('tickets.list', ['status' => 'Unresolved', 'owner' => 'me']) }}" class="text-white">{{ __('Unresolved') }}<span class="badge">({{ $myUnresolvedTicketsCount }})</a>
                     <span class="text-white">|</span>
-                    <a href="{{ route('tickets.list', ['status' => 'Closed', 'owner' => Auth::id()]) }}" class="text-white">{{ __('Closed') }}<span class="badge">({{ $myClosedTicketsCount }})</a>
+                    <a href="{{ route('tickets.list', ['status' => 'Closed', 'owner' => 'me']) }}" class="text-white">{{ __('Closed') }}<span class="badge">({{ $myClosedTicketsCount }})</a>
                     <span class="text-white">|</span>
-                    <a href="{{ route('tickets.list', ['status' => 'Junk', 'owner' => Auth::id()]) }}" class="text-white">{{ __('Junk') }}<span class="badge">({{ $myJunkTicketsCount }})</a>
+                    <a href="{{ route('tickets.list', ['status' => 'Junk', 'owner' => 'me']) }}" class="text-white">{{ __('Junk') }}<span class="badge">({{ $myJunkTicketsCount }})</a>
                 </div>
             </div>
             <div class="card-body">

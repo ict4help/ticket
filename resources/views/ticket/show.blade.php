@@ -1,7 +1,8 @@
 <x-app-layout>
 
     <x-slot:right>  
-        @include('containers.user_online')
+        <!-- @include('containers.user_online') -->
+        @include('containers.ticket_details')
         @include('containers.note_recent_activity')
     </x-slot:right>
 
@@ -11,6 +12,13 @@
                 <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
                     {{ __("Ticket:") }} T# {{ $ticket->ticket_number }} | {{ __("Articles") }}
                     <div>
+                        @if($ticket->status == 'New' OR $ticket->status == 'Closed')
+                        <a href="{{ route('ticket.lock', [$ticket->id]) }}" class="btn btn-sm btn-success border">Lock Ticket</a>
+                        @elseif($ticket->status == 'Open' AND $ticket->owner == auth()->id())
+                        <a href="{{ route('ticket.unlock', [$ticket->id]) }}" class="btn btn-sm btn-warning border">Unlock Ticket</a>
+                        <a href="{{ route('ticket.close', [$ticket->id]) }}" class="btn btn-sm btn-danger border">Close Ticket</a>
+                        @else
+                        @endif
                         <x-header-back />
                     </div>
 	            </div>

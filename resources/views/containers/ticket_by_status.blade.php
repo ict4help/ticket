@@ -1,8 +1,11 @@
 <div class="row justify-content-center py-2 p-2">
     <div class="col-md-12">
         <div class="card shadow">
-            <div class="card-header bg-secondary text-white">
+            <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
                 {{ __("Tickets") }}
+                <div>
+                    <x-header-back />
+                </div>
             </div>
             <div class="card-body">
                 <div class="row justify-content-center p-3">

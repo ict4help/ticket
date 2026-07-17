@@ -16,27 +16,58 @@ class QueueService
 {
     public function send(Article $article): void
     {    
-        $mailQueue = $article->mailQueue;
+        try {
 
-        if (!$mailQueue || $mailQueue->status !== 'Pending') {
-            abort_if(!$mailQueue || $mailQueue->status !== 'Pending', 403);
-        }
+            // $mailQueue = $article->mailQueue;
 
-        Mail::send(new ArticleMail($article));
+            // To make sure you are reading the latest state from the database
+            $mailQueue = $article->mailQueue()->first();
 
-        Log::info("Mail sent for Article ID:{$article->id} and T#{$article->ticket_number}");
+            /*if (!$mailQueue || $mailQueue->status !== 'Sending') {
+                return;
+            }*/
 
-        MailFlow::create([
-            'article_id'    => $article->id,
-            'status'   => 'Sent',
-        ]);
+            if (!$mailQueue) {
+                Log::warning("Mail queue missing for article {$article->id}");
+                return;
+            }
 
-        $mailQueue->update([
-            'status' => 'Sent',
-            'sent_at' => now(),
-            'attempts' => $mailQueue->attempts + 1,
-            'error' => null,
-        ]);
+            if ($mailQueue->status !== 'Sending') {
+                Log::info("Mail queue skipped", ['article_id' => $article->id, 'status' => $mailQueue->status,]);
+                return;
+            }
+
+            Mail::send(new ArticleMail($article));
+
+            Log::info("Mail sent for Article ID:{$article->id} and T#{$article->ticket_number}");
+
+            MailFlow::create([
+                'article_id'    => $article->id,
+                'status'   => 'Sent',
+            ]);
+
+            Log::info("Mail Flow created for Article ID:{$article->id} and T#{$article->ticket_number}");
+
+            $mailQueue->update([
+                'status' => 'Sent',
+                'sent_at' => now(),
+                'attempts' => $mailQueue->attempts + 1,
+                'error' => null,
+            ]);
+
+            Log::info("Mail Queue updated to Sent for Article ID:{$article->id} and T#{$article->ticket_number}");
+            Log::info("_______________________________________");
+
+        } catch (\Throwable $e) {
+
+            Log::error('Mail send failed', [
+                'article_id' => $article->id,
+                'message' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            throw $e;
+        }        
     }
 
     private function generateMessageId(): string

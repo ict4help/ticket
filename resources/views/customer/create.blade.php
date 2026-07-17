@@ -13,6 +13,10 @@
 			            <label for="customerCreateName" class="form-label">{{ __('Name') }}</label>
 			            <input type="text" class="form-control" name="name" id="customerCreateName">
 			         </div>
+					<div class="mb-3">
+			            <label for="customerCreateEmail" class="form-label">{{ __('Email') }}</label>
+			            <input type="text" class="form-control" name="email" id="customerCreateEmail" aria-label="customerCreateEmail" oninput="this.value = this.value.toLowerCase().replace(/\s/g, '')" required>
+			         </div>					
 			         <div class="mb-3">
 			            <label for="customerCompany" class="form-label">{{ __('Company') }}</label>
 				         <select class="form-select" name="company_id" id="customerCompany" aria-label="customerCompany" required>

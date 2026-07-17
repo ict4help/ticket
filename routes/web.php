@@ -39,14 +39,17 @@ Route::middleware('auth')->group(function () {
 
     //Ticket
     Route::resource('ticket', 'App\Http\Controllers\TicketsController');
+    Route::patch('/ticket/{ticket}/restore', [App\Http\Controllers\TicketsController::class, 'restore'])->name('ticket.restore');
     Route::get('/tickets', [App\Http\Controllers\TicketsController::class, 'list'])->name('tickets.list');
-    Route::get('/tickets/junk', [App\Http\Controllers\TicketsController::class, 'getJunkTickets'])->name('tickets.junk');
+    Route::get('/ticket/{ticket}/lock', [App\Http\Controllers\TicketsController::class, 'openTicket'])->name('ticket.lock');
+    Route::get('/ticket/{ticket}/unlock', [App\Http\Controllers\TicketsController::class, 'newTicket'])->name('ticket.unlock');
+    Route::get('/ticket/{ticket}/close', [App\Http\Controllers\TicketsController::class, 'closeTicket'])->name('ticket.close');
 
     //Article
     Route::resource('article', 'App\Http\Controllers\ArticlesController');
     Route::post('/article/{article}/send', [App\Http\Controllers\ArticlesController::class, 'send'])->name('article.send');
     Route::get('/article/{attachment}/download', [App\Http\Controllers\ArticlesController::class, 'download'])->name('attachments.download');
-    // Reply to a specific Article
+    // Open the Reply
     Route::get('/articles/{article}/reply', [App\Http\Controllers\ArticlesController::class, 'reply'])->name('articles.reply');
     // Save the Reply
     Route::post('/articles/{article}/reply', [App\Http\Controllers\ArticlesController::class, 'storeReply'])->name('article.storeReply');
@@ -60,8 +63,8 @@ Route::middleware('auth')->group(function () {
     //Customer
     Route::resource('customer', 'App\Http\Controllers\CustomersController');
 
-    //Report
-    Route::resource('report', 'App\Http\Controllers\ReportsController');
+    //TicketFilter
+    Route::resource('ticketfilter', 'App\Http\Controllers\TicketFiltersController');
 
     //UserAction
     Route::resource('useraction', 'App\Http\Controllers\UserActionsController');

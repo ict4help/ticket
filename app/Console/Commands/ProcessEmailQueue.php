@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\DB;
 use App\Services\QueueService;
 use App\Models\MailQueue;
@@ -15,21 +16,29 @@ class ProcessEmailQueue extends Command
 
     public function handle(QueueService $queueService): int
     {
-        // 1. RATE LIMIT CHECK (global 60/min)
+        // 1. RATE LIMIT CHECK (global 60/min) Count emails sent in the last minute
         $sentInLastMinute = MailQueue::where('status', 'Sent')
             ->where('sent_at', '>=', now()->subMinute())
             ->count();
 
+        // If you have already sent 60 emails
         if ($sentInLastMinute >= 60) {
-            return self::SUCCESS;
+            Log::info("_______________________________________");
+            Log::info("Mail queue paused: 60 emails sent in the last minute.");
+            return self::SUCCESS;            
         }
 
+        // Calculate how many emails you are allowed to send
         $availableSlots = 60 - $sentInLastMinute;
 
-        // 2. BATCH SIZE (max 10 per run)
+        // 2. BATCH SIZE (max 10 per run) Limit the batch to a maximum of 10
         $limit = min(10, $availableSlots);
+        Log::info("_______________________________________");
+        Log::info("Mail queue rate limit", ['sent_last_minute' => $sentInLastMinute, 'available_slots' => $availableSlots, 'batch_limit' => $limit,]);
 
         if ($limit <= 0) {
+            Log::info("_______________________________________");
+            Log::info('Mail queue skipped: rate limit reached (60 emails/minute).');
             return self::SUCCESS;
         }
 
@@ -46,14 +55,15 @@ class ProcessEmailQueue extends Command
                 ->lockForUpdate()
                 ->get();
 
+            // dd($jobs);
+
             // mark as sending immediately (anti double-processing)
             foreach ($jobs as $job) {
                 $job->update([
                     'status' => 'Sending',
                 ]);
-            }
-
-            return $jobs;
+            }                        
+            return $jobs;            
         });
 
         // 4. PROCESS EMAILS OUTSIDE TRANSACTION

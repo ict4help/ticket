@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Customer;
 use App\Models\Company;
+use App\Models\Ticket;
 use DB;
 use Auth;
 
@@ -19,7 +20,9 @@ class CustomersController extends Controller
         $customers = Customer::orderBy('id', 'desc')->get();
         $companies = Company::orderBy('name', 'desc')->get();
 
-        return view('customer.index', compact('customers', 'companies'));
+        $customerActivites = Ticket::with('customerName')->latest('updated_at')->take(10)->get();
+
+        return view('customer.index', compact('customers', 'companies', 'customerActivites'));
     }
 
     /**
@@ -42,6 +45,7 @@ class CustomersController extends Controller
         $customer = new Customer;
 
         $customer->name = $request->input('name');
+        $customer->email = $request->input('email');
         $customer->company_id = $request->input('company_id');
         $customer->created_by = Auth::id();
         $customer->updated_by = Auth::id();
@@ -79,6 +83,7 @@ class CustomersController extends Controller
         $customer = Customer::findOrFail($id);
 
         $customer->name = $request->input('name');
+        $customer->email = $request->input('email');
         $customer->company_id = $request->input('company_id');
         $customer->updated_by = Auth::id();
 

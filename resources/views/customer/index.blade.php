@@ -2,6 +2,7 @@
     
     <x-slot:right>  
         @include('containers.user_online')
+        @include('containers.customer_recent_activity')
     </x-slot:right>
 
     <div class="row justify-content-center py-2 p-2">
@@ -29,8 +30,10 @@
                                     <tr class="text-bg-secondary">
                                         <th>{{ __('ID') }}</th>
                                         <th>{{ __('Name') }}</th>
+                                        <th>{{ __('Email') }}</th>
                                         <th>{{ __('Company') }}</th>
                                         <th>{{ __('Created By') }}</th>
+                                        <th>{{ __('Updated By') }}</th>
                                         <th>{{__('Options') }}</th>
                                     </tr>
                                 </thead>
@@ -41,13 +44,16 @@
                                             <tr
                                                 data-id="{{ $customer->id }}" 
                                                 data-name="{{ $customer->name }}"
+                                                data-email="{{ $customer->email }}"
                                                 data-company="{{ $customer->company_id }}"
                                                 data-update="{{ route('customer.update', $customer) }}"
                                                 >
                                                 <td>{{ $customer->id }}</td>
                                                 <td>{{ $customer->name }}</td>
+                                                <td>{{ $customer->email }}</td>
                                                 <td>{!! $customer->company['name'] ?? ''!!}</td>                                                
                                                 <td>{!! $customer->createdBy['name'] ?? ''!!}</td>
+                                                <td>{!! $customer->updatedBy['name'] ?? ''!!}</td>
                                                 <td class="text-center">
                                                     <x-table.actions :model="$customer" route="customer" modal="customerEditModal" />
                                                 </td>
@@ -72,6 +78,7 @@
             modal.addEventListener('show.bs.modal', function (event) {
                 const row = event.relatedTarget.closest('tr');
                 document.getElementById('customerEditName').value = row.dataset.name;
+                document.getElementById('customerEditEmail').value = row.dataset.email;
                 document.getElementById('customerEditCompany').value = row.dataset.company;
                 document.getElementById('customerEditForm').action = row.dataset.update;
             });

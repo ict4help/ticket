@@ -29,6 +29,7 @@ class DashboardsController extends Controller
                 'Pending'  => $ticketStats['Pending'] ?? 0,
                 'Resolved' => $ticketStats['Resolved'] ?? 0,
                 'Closed'   => $ticketStats['Closed'] ?? 0,
+                'Junk'   => $ticketStats['Junk'] ?? 0,
             ];
 
             $ticketPriority = [

@@ -36,13 +36,13 @@
                     <div class="d-flex gap-2">
                         <a href="{{ route('tickets.list', ['status' => 'New']) }}" class="text-white">All {{ __('New') }}<span class="badge">({{ $ticketsNewCount }})</a>
                         <span class="text-white">|</span>
-                        <a href="{{ route('tickets.list', ['status' => 'Open']) }}" class="text-white">{{ __('Open') }}<span class="badge">({{ $myOpenTicketsCount }})</a>
+                        <a href="{{ route('tickets.list', ['status' => 'Open']) }}" class="text-white">{{ __('Open') }}<span class="badge">({{ $ticketsOpenCount }})</a>
                         <span class="text-white">|</span>
-                        <a href="{{ route('tickets.list', ['status' => 'Unresolved']) }}" class="text-white">{{ __('Unresolved') }}<span class="badge">({{ $myUnresolvedTicketsCount }})</a>
+                        <a href="{{ route('tickets.list', ['status' => 'Unresolved']) }}" class="text-white">{{ __('Unresolved') }}<span class="badge">({{ $ticketsUnresolvedCount }})</a>
                         <span class="text-white">|</span>
-                        <a href="{{ route('tickets.list', ['status' => 'Closed']) }}" class="text-white">{{ __('Closed') }}<span class="badge">({{ $myClosedTicketsCount }})</a>
+                        <a href="{{ route('tickets.list', ['status' => 'Closed']) }}" class="text-white">{{ __('Closed') }}<span class="badge">({{ $ticketsClosedCount }})</a>
                         <span class="text-white">|</span>
-                        <a href="{{ route('tickets.list', ['status' => 'Junk']) }}" class="text-white">{{ __('Junk') }}<span class="badge">({{ $myJunkTicketsCount }})</a>
+                        <a href="{{ route('tickets.list', ['status' => 'Junk']) }}" class="text-white">{{ __('Junk') }}<span class="badge">({{ $ticketsJunkCount }})</a>
                     </div>
                 </div>
 
