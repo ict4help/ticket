@@ -18,6 +18,11 @@ class Company extends Model
         static::observe(\App\Observers\UserActionsObserver::class);
     }
 
+    public function scopeMine($query)
+    {
+        return $query->where('created_by', auth()->id());
+    }
+
     public function customer()
     {
         return $this->hasMany(Customer::class);

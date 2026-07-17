@@ -50,7 +50,11 @@ class ArticlesController extends Controller
     public function show(string $id)
     {
         //
-        $article = Article::findOrFail($id);
+        if (auth()->user()->isAdmin() OR auth()->user()->isAgent()) {
+            $article = Article::findOrFail($id);
+        }else{
+            $article = Article::mine()->findOrFail($id);
+        }       
 
         $setting = Setting::first();
         $aFrom = $setting->email;
@@ -70,7 +74,11 @@ class ArticlesController extends Controller
     public function edit(string $id)
     {
         //
-        $article = Article::findOrFail($id);
+        if (auth()->user()->isAdmin() OR auth()->user()->isAgent()) {
+            $article = Article::findOrFail($id);
+        }else{
+            $article = Article::mine()->findOrFail($id);
+        }
 
         if ($article->created_by == '2') {
             return redirect()->back()->with('erroroops', __('Cannot be Edited since is sent by the Customer!'));

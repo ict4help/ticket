@@ -35,6 +35,21 @@ class User extends Authenticatable
         static::observe(\App\Observers\UserActionsObserver::class);
     }
 
+    public function isAdmin(): bool
+    {
+        return $this->role === 'Admin';
+    }
+
+    public function isAgent(): bool
+    {
+        return $this->role === 'Agent';
+    }
+
+    public function isUser(): bool
+    {
+        return $this->role === 'User';
+    }
+
     public function scopeMine($query)
     {
         return $query->where('created_by', auth()->id());

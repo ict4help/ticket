@@ -171,7 +171,11 @@ class TicketsController extends Controller
     public function show(string $id)
     {
         //
-        $ticket = Ticket::notJunk()->findOrFail($id);
+        if (auth()->user()->isAdmin() OR auth()->user()->isAgent()) {
+            $ticket = Ticket::notJunk()->findOrFail($id);
+        }else{
+            $ticket = Ticket::mine()->notJunk()->findOrFail($id);
+        }
 
         $statUsers = User::selectRaw("
             COUNT(*) as total,
@@ -197,7 +201,11 @@ class TicketsController extends Controller
      */
     public function edit(string $id)
     {
-        $ticket = Ticket::notJunk()->findOrFail($id);
+        if (auth()->user()->isAdmin() OR auth()->user()->isAgent()) {
+            $ticket = Ticket::notJunk()->findOrFail($id);
+        }else{
+            $ticket = Ticket::mine()->notJunk()->findOrFail($id);
+        }
 
         if ($ticket->created_by == '2') {
             return redirect()->back()->with('erroroops', __('Cannot be Edited since is sent by the Customer!'));
@@ -232,7 +240,11 @@ class TicketsController extends Controller
     public function destroy(string $id)
     {
         //
-        $ticket = Ticket::findOrFail($id);
+        if (auth()->user()->isAdmin() OR auth()->user()->isAgent()) {
+            $ticket = Ticket::findOrFail($id);
+        }else{
+            $ticket = Ticket::mine()->findOrFail($id);
+        }
 
         if ($ticket->created_by !== auth()->id()) {
             return redirect()->route('ticket.index')->with('erroroops', 'Cannot be Deleted since is not created by you!');

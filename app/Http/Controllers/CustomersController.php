@@ -69,9 +69,15 @@ class CustomersController extends Controller
     public function edit(string $id)
     {
         //
+        if (auth()->user()->isAdmin() OR auth()->user()->isAgent()) {
+            $customer = Customer::findOrFail($id);
+        }else{
+            $customer = Customer::mine()->findOrFail($id);
+        }
+        
         $companies = Company::orderBy('name', 'desc')->get();
 
-        return view('customer.edit', compact('companies'));
+        return view('customer.edit', compact('customer', 'companies'));
     }
 
     /**
