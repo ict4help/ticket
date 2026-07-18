@@ -51,7 +51,7 @@ class TicketFiltersController extends Controller
             'updated_by' => auth()->id(),
         ]);
 
-        return redirect()->back()->with('success', 'Filter saved successfully.');
+        return redirect()->route('ticketfilter.index')->with('success', 'Filter saved successfully.');
     }
 
     /**

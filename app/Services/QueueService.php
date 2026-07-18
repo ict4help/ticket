@@ -23,7 +23,7 @@ class QueueService
             // To make sure you are reading the latest state from the database
             $mailQueue = $article->mailQueue()->first();
 
-            /*if (!$mailQueue || $mailQueue->status !== 'Sending') {
+            /*if (!$mailQueue || $mailQueue->status !== 'Pending') {
                 return;
             }*/
 
@@ -32,7 +32,7 @@ class QueueService
                 return;
             }
 
-            if ($mailQueue->status !== 'Sending') {
+            if ($mailQueue->status !== 'Pending') {
                 Log::info("Mail queue skipped", ['article_id' => $article->id, 'status' => $mailQueue->status,]);
                 return;
             }

@@ -60,7 +60,7 @@
                     <label class="form-label mb-0">From</label>
                 </div>
                 <div class="col-md-10">
-                    <input type="email" name="a_from" value="{{ $aFrom }}" class="form-control" disabled>
+                    <input type="email" name="a_from" value="{{ $article->a_from }}" class="form-control" disabled>
                 </div>
             </div>
 

@@ -144,7 +144,9 @@ class ArticlesController extends Controller
         $body = ArticleService::getBodyContent($article);
         $attachments = ArticleService::getAttachments($article);
 
-        return view('article.create', ['ticket'  => $article->ticket, 'article' => $article, 'aFrom' => $aFrom, 'customers' => $customers]);
+        $articleNotes = ArticleNote::whereHas('article', function ($query) use ($article) {$query->where('id', $article);})->orderByDesc('id')->get();
+
+        return view('article.create', ['ticket'  => $article->ticket, 'article' => $article, 'aFrom' => $aFrom, 'customers' => $customers, 'articleNotes' => $articleNotes]);
     }
 
     public function storeReply(Request $request, Article $article)

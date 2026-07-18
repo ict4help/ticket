@@ -17,7 +17,7 @@
             </div>
 
             <div class="card-body">
-                <form method="GET" action="{{ route('ticketfilter.index') }}">
+                <form method="GET" action="{{ route('ticketfilter.index') }}" id="ticketFilterForm">
                     <div class="row g-3">
 
                         <div class="col-md-2">
@@ -153,5 +153,28 @@
             </div>
         </div>
     </div>
+
+    @push('scripts')
+        <script>
+            document.getElementById('saveFilterModal').addEventListener('show.bs.modal', function () {
+
+                const source = document.getElementById('ticketFilterForm');
+                const target = document.getElementById('filterHiddenFields');
+
+                target.innerHTML = '';
+                source.querySelectorAll('input, select').forEach(function(field) {
+
+                    if (!field.name || field.value === '') {
+                        return;
+                    }
+
+                    target.insertAdjacentHTML(
+                        'beforeend',
+                        `<input type="hidden" name="${field.name}" value="${field.value}">`
+                    );
+                });
+            });
+        </script>
+    @endpush
 
 </x-app-layout>
