@@ -46,7 +46,7 @@
                                                 <td>{{ $company->name }}</td>
                                                 <td>{!! $company->createdBy['name'] ?? ''!!}</td>
                                                 <td class="text-center">
-                                                    <x-table.actions :model="$company" route="company" modal="companyEditModal" />
+                                                    <x-table.actions :model="$company" route="company" modal />
                                                 </td>
                                             </tr>
                                         @endforeach
@@ -62,18 +62,35 @@
     </div>
     @include('company.create')
     @include('company.edit')
+    @include('company.show')
 
     @push('scripts')
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const modal = document.getElementById('companyEditModal');
-            modal.addEventListener('show.bs.modal', function (event) {
-                const row = event.relatedTarget.closest('tr');
-                document.getElementById('companyEditName').value = row.dataset.name;
-                document.getElementById('companyEditForm').action = row.dataset.update;
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+
+                // Edit
+                const editModal = document.getElementById('companyEditModal');
+
+                if (editModal) {
+                    editModal.addEventListener('show.bs.modal', function (event) {
+                        const row = event.relatedTarget.closest('tr');
+                        document.getElementById('companyEditName').value = row.dataset.name;
+                        document.getElementById('companyEditForm').action = row.dataset.update;
+                    });
+                }
+
+                // Show
+                const showModal = document.getElementById('companyShowModal');
+
+                if (showModal) {
+                    showModal.addEventListener('show.bs.modal', function (event) {
+                        const row = event.relatedTarget.closest('tr');
+                        document.getElementById('companyShowName').value = row.dataset.name;
+                    });
+                }
             });
-        });
-    </script>
+        </script>
     @endpush
+
 </x-app-layout>
 

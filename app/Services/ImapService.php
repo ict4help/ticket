@@ -11,6 +11,7 @@ use App\Services\TicketService;
 use App\Models\Ticket;
 use App\Models\Article;
 use App\Models\Attachment;
+use App\Models\Customer;
 
 class ImapService
 {
@@ -133,6 +134,10 @@ class ImapService
             $this->saveAttachments(
                 $article,
                 $ticket,
+                $message
+            );
+
+            $this->createCustomer(
                 $message
             );
 
@@ -266,5 +271,32 @@ class ImapService
                 'updated_by'    => 2,
             ]);
         }
+    }
+
+    private function createCustomer($message): Customer
+    {
+        $from = $message->getFrom()->first();
+
+        //We get the name from email sender if has one in front of the email
+        $name = $from?->personal;
+        
+        //If does not have a name, then we extract it from email address
+        if (empty($name)) {
+            $username = explode('@', $from?->mail)[0];
+            $name = ucwords(str_replace(['.', '_', '-'], ' ', strtolower($username)));
+        }
+
+        // firstOrCreate checks if there is already a row that matches the conditions in the first array since email must be unique
+        return Customer::firstOrCreate(
+            [
+                'email' => $from?->mail,
+            ],
+            [
+                'name'       => $name,
+                'company_id' => 0,
+                'created_by' => 2,
+                'updated_by' => 2,
+            ]
+        );
     }
 }

@@ -20,20 +20,61 @@ class ArticleFactory extends Factory
         
         $bodyPath = ArticleService::saveBody($ticket, $body, true);
 
+        $direction = fake()->randomElement(['Outgoing', 'Internal']);
+
+        $direction = fake()->randomElement(['Incoming', 'Outgoing', 'Internal']);
+
+        switch ($direction) {
+
+            case 'Incoming':
+
+                // Client -> TMS
+                $from = $ticket->customer;
+                $to   = 'tms@example.com';
+                $cc   = null;
+                $bcc  = null;
+
+                break;
+
+            case 'Outgoing':
+
+                // TMS -> Client
+                $from = 'tms@example.com';
+                $to   = $ticket->customer;
+                $cc   = null;
+                $bcc  = null;
+
+                break;
+
+            case 'Internal':
+
+                // TMS -> Agent/User
+                $staffEmail = $ticket->owner == 3
+                    ? 'agent@admin.com'
+                    : 'user@admin.com';
+
+                $from = 'tms@example.com';
+                $to   = $staffEmail;
+                $cc   = null;
+                $bcc  = null;
+
+                break;
+        }
+
         return [
             'ticket_id'      => $ticket?->id ?? 1,
             'ticket_number'  => $ticket?->ticket_number ?? 1001,
 
-            'a_from'         => fake()->safeEmail(),
-            'a_to'           => fake()->safeEmail(),
-            'a_cc'           => fake()->boolean(30) ? fake()->safeEmail() : null,
-            'a_bcc'          => fake()->boolean(10) ? fake()->safeEmail() : null,
+            'a_from'         => $ticket->customer,
+            'a_to'           => $to,
+            'a_cc'           => $cc,
+            'a_bcc'          => $bcc,
 
             'a_subject'      => fake()->sentence(),
             // 'a_body'         => '<p>' . implode('</p><p>', fake()->paragraphs(rand(2, 5))) . '</p>',
             'a_body'         => $bodyPath,
 
-            'direction'      => fake()->randomElement(['Incoming', 'Outgoing', 'Internal']),
+            'direction'      => $direction,
             'is_html'        => true,
 
             'message_id'     => '<' . fake()->uuid() . '@example.com>',
@@ -42,7 +83,7 @@ class ArticleFactory extends Factory
 
             'mail_date'      => fake()->dateTimeBetween('-30 days', 'now'),
 
-            'status'         => fake()->randomElement(['Draft', 'Send ',]),
+            'status'         => fake()->randomElement(['Draft', 'Send ']),
 
             'created_by'     => 2,
             'updated_by'     => 2,

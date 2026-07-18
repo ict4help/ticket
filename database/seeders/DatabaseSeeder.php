@@ -22,10 +22,10 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         Company::factory()->count(10)->create();
-        Customer::factory()->count(50)->create();
+        Customer::factory()->count(50)->create();       
         Ticket::factory()->count(100)->create();
         Article::factory()->count(1000)->create();
-        ArticleNote::factory()->count(100)->create();
+        ArticleNote::factory()->count(100)->create();        
 
         User::factory()->create([
             'name' => 'Agent',

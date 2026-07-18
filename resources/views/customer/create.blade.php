@@ -11,7 +11,7 @@
 				<div class="modal-body">
 					<div class="mb-3">
 			            <label for="customerCreateName" class="form-label">{{ __('Name') }}</label>
-			            <input type="text" class="form-control" name="name" id="customerCreateName">
+			            <input type="text" class="form-control" name="name" id="customerCreateName" required>
 			         </div>
 					<div class="mb-3">
 			            <label for="customerCreateEmail" class="form-label">{{ __('Email') }}</label>

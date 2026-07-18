@@ -12,14 +12,13 @@ class CustomerFactory extends Factory
     protected $model = Customer::class;
 
     public function definition(): array
-    {       
-
+    {
         $company = Company::inRandomOrder()->first();
 
-        return [
-            'company_id'    => $company?->id ?? 1,
+        return [            
             'name'          => fake()->name(),
-            'email'         => fake()->safeEmail(),
+            'email'         => fake()->unique()->safeEmail(),
+            'company_id'    => $company?->id,
             'created_by'    => 2,
             'updated_by'    => 2,
         ];

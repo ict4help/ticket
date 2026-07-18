@@ -12,7 +12,7 @@
 				<div class="modal-body">
 					<div class="mb-3">
 			            <label for="companyEditName" class="form-label">{{ __('Name') }}</label>
-			            <input type="text" class="form-control" name="name" id="companyEditName">
+			            <input type="text" class="form-control" name="name" id="companyEditName" required>
 			         </div>					
 				</div>
 				<div class="modal-footer">

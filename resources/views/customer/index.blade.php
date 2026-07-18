@@ -20,7 +20,7 @@
                             <b>{{ __('Create') }}</b>
                         </a>
                     </div>
-                </div>@include('customer.create')
+                </div>
 
                 <div class="card-body">
                     <div class="p-4">
@@ -55,7 +55,7 @@
                                                 <td>{!! $customer->createdBy['name'] ?? ''!!}</td>
                                                 <td>{!! $customer->updatedBy['name'] ?? ''!!}</td>
                                                 <td class="text-center">
-                                                    <x-table.actions :model="$customer" route="customer" modal="customerEditModal" />
+                                                    <x-table.actions :model="$customer" route="customer" modal />
                                                 </td>
                                             </tr>
                                         @endforeach
@@ -69,21 +69,43 @@
             </div>
         </div>
     </div>
+    @include('customer.create')
     @include('customer.edit')
+    @include('customer.show')
 
     @push('scripts')
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const modal = document.getElementById('customerEditModal');
-            modal.addEventListener('show.bs.modal', function (event) {
-                const row = event.relatedTarget.closest('tr');
-                document.getElementById('customerEditName').value = row.dataset.name;
-                document.getElementById('customerEditEmail').value = row.dataset.email;
-                document.getElementById('customerEditCompany').value = row.dataset.company;
-                document.getElementById('customerEditForm').action = row.dataset.update;
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+
+                // Edit
+                const editModal = document.getElementById('customerEditModal');
+
+                if (editModal) {
+                    editModal.addEventListener('show.bs.modal', function (event) {
+                        const row = event.relatedTarget.closest('tr');
+                        document.getElementById('customerEditName').value = row.dataset.name;
+                        document.getElementById('customerEditEmail').value = row.dataset.email;
+                        document.getElementById('customerEditCompany').value = row.dataset.company;
+                        document.getElementById('customerEditForm').action = row.dataset.update;
+
+                    });
+                }
+
+                // Show
+                const showModal = document.getElementById('customerShowModal');
+
+                if (showModal) {
+                    showModal.addEventListener('show.bs.modal', function (event) {
+                        const row = event.relatedTarget.closest('tr');
+                        document.getElementById('customerShowName').value = row.dataset.name;
+                        document.getElementById('customerShowEmail').value = row.dataset.email;
+                        document.getElementById('customerShowCompany').value = row.dataset.company;
+
+                    });
+                }
+
             });
-        });
-    </script>
+        </script>
     @endpush
 </x-app-layout>
 

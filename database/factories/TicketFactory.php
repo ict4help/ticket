@@ -13,39 +13,33 @@ class TicketFactory extends Factory
 
     public function definition(): array
     {
-        $customer = Customer::inRandomOrder()->first();
-
         $createdAt = fake()->dateTimeBetween('-90 days', 'now');
 
         $lastReply = fake()->boolean(80)
             ? fake()->dateTimeBetween($createdAt, 'now')
             : null;
 
+        $status = fake()->randomElement(['New', 'Open', 'Closed', 'Junk']);
+
+        $customer = Customer::inRandomOrder()->first();
+
         return [
             'ticket_number' => fake()->unique()->numberBetween(1001, 1101),
 
-            'status' => fake()->randomElement([
-                'New',
-                'Open',
-                'Pending',
-                'Resolved',
-                'Closed',
-            ]),
+            'status' => $status,
 
-            'priority' => fake()->randomElement([
-                'Critical',
-                'High',
-                'Medium',
-                'Low',
-            ]),
+            'priority' => fake()->randomElement(['Critical', 'High', 'Medium', 'Low']),
 
             'title' => fake()->sentence(6),
 
-            // 'customer' => fake()->safeEmail(),
-            'customer' => $customer?->email,
+            // 'customer' => fake()->unique()->safeEmail(),
+            'customer' => $customer->email,
 
             // 'owner' => User::inRandomOrder()->value('id') ?? 1,
-            'owner' => fake()->randomElement([3, 4]), // We choose only 2 users IDs
+            // 'owner' => fake()->randomElement([3, 4]), // We choose only 2 users IDs
+            'owner' => $status === 'New'
+                ? 2
+                : fake()->randomElement([3, 4]),
 
             'created_by' => 2,
             'updated_by' => 2,

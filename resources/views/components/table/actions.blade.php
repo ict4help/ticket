@@ -2,12 +2,13 @@
 
     <x-table.group.view 
         :model="$model" 
-        :route="$route" />
+        :route="$route"
+        :showModal="$showModal"  />
 
     <x-table.group.edit
         :model="$model"
         :route="$route"
-        :modal="$modal ?? null" />
+        :editModal="$editModal" />
 
     <x-table.group.delete
         :model="$model"

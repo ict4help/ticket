@@ -12,13 +12,20 @@
 				<div class="modal-body">
 					<div class="mb-3">
 			            <label for="customerEditName" class="form-label">{{ __('Name') }}</label>
-			            <input type="text" class="form-control" name="name" id="customerEditName">
+			            <input type="text" class="form-control" name="name" id="customerEditName" required>
 			         </div>
 			         <div class="mb-3">
+			            <label for="customerEditEmail" class="form-label">{{ __('Email') }}</label>
+			            <input type="text" class="form-control" name="email" id="customerEditEmail" aria-label="customerEditEmail" oninput="this.value = this.value.toLowerCase().replace(/\s/g, '')" required>
+			         </div>	
+			         <div class="mb-3">
 			            <label for="customerEditCompany" class="form-label">{{ __('Company') }}</label>
-			            <select class="form-select" name="company_id" id="customerEditCompany" aria-label="customerEditCompany" required>
+	                    <select class="form-select" name="company_id" id="customerEditCompany" aria-label="customerEditCompany" required>
 	                        @foreach($companies as $company)
-	                            <option value="{{ $company->id }}">{{ $company->name }}</option>
+	                            <option value="{{ $company->id }}"
+	                                @if($company->id == $customer->company['id']) selected @endif>
+	                                {{ $company->name }}
+	                            </option>
 	                        @endforeach
 	                    </select>
 			         </div>	

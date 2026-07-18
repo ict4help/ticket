@@ -11,9 +11,9 @@ class CompanyFactory extends Factory
     protected $model = Company::class;
 
     public function definition(): array
-    {       
+    {
         return [
-            'name'      => fake()->company(),
+            'name'      => fake()->unique()->company(),
             'created_by'     => 2,
             'updated_by'     => 2,
         ];

@@ -17,12 +17,10 @@
                                 <i class="bi bi-plus-circle text-primary"> {{ __('New') }}</i>
                             @elseif($ticket->status == 'Open')
                                 <i class="bi bi-folder2-open text-info"> {{ __('Open') }}</i>
-                            @elseif($ticket->status == 'Pending')
-                                <i class="bi bi-folder2-open text-warning"> {{ __('Pending') }}</i>
-                            @elseif($ticket->status == 'Resolved')
-                                <i class="bi bi-check-circle text-success"> {{ __('Resolved') }}</i>
                             @elseif($ticket->status == 'Closed')
-                                <i class="bi bi-x-circle text-secondary"> {{ __('Closed') }}</i>
+                                <i class="bi bi-x-circle text-success"> {{ __('Closed') }}</i>
+                            @elseif($ticket->status == 'Junk')
+                                <i class="bi bi-x-circle text-danger"> {{ __('Junk') }}</i>
                             @endif
                         </div>
 
