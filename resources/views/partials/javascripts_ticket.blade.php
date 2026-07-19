@@ -56,37 +56,23 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 
 <script>
-    document.getElementById('addAttachment').addEventListener('click', function () {
-
-        let container = document.getElementById('attachmentsContainer');
-
-        let row = document.createElement('div');
-        row.className = 'input-group mb-2 attachment-row';
-
-        row.innerHTML = `
-            <input type="file" name="attachments[]" class="form-control">
-
-            <button type="button" class="btn btn-outline-danger removeAttachment">
-                <i class="bi bi-trash"></i>
-            </button>
-        `;
-
-        container.appendChild(row);
-
+    // We use a_toTicket as id because gets in conflict with a_to from Article Reply which is just an input
+    new TomSelect('#a_toTicket', {
+        plugins: {
+            remove_button: {
+                title: 'Remove',
+                label: '×' // sau '×', '✕', '❌'
+            }
+        },
+        create: true,
+        persist: false,
+        maxItems: 1,
+        createOnBlur: true,
+        closeAfterSelect: true,
+        hidePlaceholder: false,
+        placeholder: 'Type a customer or email. Only one email allowed...',
     });
-</script>
 
-<script>
-    document.addEventListener('click', function(e){
-
-        if(e.target.closest('.removeAttachment')){
-            e.target.closest('.attachment-row').remove();
-        }
-
-    });
-</script>
-
-<script>
     /*new TomSelect('#a_cc', {
         plugins: ['remove_button'],
         create: true,
@@ -114,5 +100,36 @@ document.addEventListener('DOMContentLoaded', function () {
             closeAfterSelect: true,
             placeholder: field.placeholder
         });
+    });
+</script>
+
+<script>
+    document.getElementById('addAttachment').addEventListener('click', function () {
+
+        let container = document.getElementById('attachmentsContainer');
+
+        let row = document.createElement('div');
+        row.className = 'input-group mb-2 attachment-row';
+
+        row.innerHTML = `
+            <input type="file" name="attachments[]" class="form-control">
+
+            <button type="button" class="btn btn-outline-danger removeAttachment">
+                <i class="bi bi-trash"></i>
+            </button>
+        `;
+
+        container.appendChild(row);
+
+    });
+</script>
+
+<script>
+    document.addEventListener('click', function(e){
+
+        if(e.target.closest('.removeAttachment')){
+            e.target.closest('.attachment-row').remove();
+        }
+
     });
 </script>

@@ -22,6 +22,7 @@ Route::middleware('auth')->group(function () {
 
     //User
     Route::resource('user', 'App\Http\Controllers\UsersController');
+    Route::get('/users', [App\Http\Controllers\UsersController::class, 'list'])->name('users.list');
 
     //Setting
     Route::resource('setting', 'App\Http\Controllers\SettingsController');

@@ -83,5 +83,12 @@ class CompaniesController extends Controller
     public function destroy(string $id)
     {
         //
+        if (auth()->user()->isAdmin() OR auth()->user()->isAgent()) {
+            $company = Company::findOrFail($id);
+        }
+
+        $company->delete();
+
+        return redirect()->route('ticket.index')->with('success', 'Record deleted!');
     }
 }

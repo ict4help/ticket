@@ -31,7 +31,7 @@
                     <div class="row g-3">
                         <div class="col-lg-6">
                             <label class="form-label">Title</label>
-                            <input type="text" name="title" class="form-control form-control-lg" required>
+                            <input type="text" name="title" value="{{ old('title') }}" class="form-control form-control-lg" required>
                         </div>
 
                         <div class="col-lg-4">
@@ -72,7 +72,29 @@
 
                         <div class="col-md-10">
                             <div class="d-flex align-items-center gap-2">
-                                <input type="email" name="a_to" class="form-control" placeholder="One email allowed">
+                                @php
+                                    $selectedTo = old('a_to', []);
+                                @endphp
+
+                                <select id="a_toTicket" name="a_to[]" multiple class="w-100">
+                                    <!-- <option value="">{{ __('Select customer...') }}</option> -->
+
+                                    {{-- Existing customers --}}
+                                    @foreach($customers as $customer)
+                                        <option value="{{ $customer->email }}" @selected($customer->email === $selectedTo)>
+                                            {{ $customer->email }}
+                                        </option>
+                                    @endforeach
+
+                                    {{-- Email entered manually which is not yet a customer --}}
+                                    @foreach($selectedTo as $email)
+                                    @unless($customers->contains('email', $email))
+                                        <option value="{{ $email }}" selected>
+                                            {{ $email }}
+                                        </option>
+                                    @endunless
+                                @endforeach
+                                </select>
                                 <button type="button" class="btn btn-sm btn-light" id="showCC">CC</button>
                                 <button type="button" class="btn btn-sm btn-light" id="showBCC">BCC</button>
                             </div>
@@ -85,7 +107,27 @@
                         </div>
 
                         <div class="col-md-10">
-                            <input type="text" name="a_cc" class="form-control">
+                            @php
+                                $selectedCc = old('a_cc', []);
+                            @endphp
+
+                            <select id="a_cc" name="a_cc[]" multiple>
+                                {{-- Existing customers --}}
+                                @foreach($customers as $customer)
+                                    <option value="{{ $customer->email }}" @selected(in_array($customer->email, $selectedCc))>
+                                        {{ $customer->email }}
+                                    </option>
+                                @endforeach
+
+                                {{-- Emails entered manually which are not yet customers --}}
+                                @foreach($selectedCc as $email)
+                                    @unless($customers->contains('email', $email))
+                                        <option value="{{ $email }}" selected>
+                                            {{ $email }}
+                                        </option>
+                                    @endunless
+                                @endforeach
+                            </select>
                         </div>
                     </div>
 
@@ -95,13 +137,33 @@
                         </div>
 
                         <div class="col-md-10">
-                            <input type="text" name="a_bcc" class="form-control">
+                            @php
+                                $selectedBcc = old('a_bcc', []);
+                            @endphp
+
+                            <select id="a_bcc" name="a_bcc[]" multiple>
+                                {{-- Existing customers --}}
+                                @foreach($customers as $customer)
+                                    <option value="{{ $customer->email }}" @selected(in_array($customer->email, $selectedBcc))>
+                                        {{ $customer->email }}
+                                    </option>
+                                @endforeach
+
+                                {{-- Emails entered manually which are not yet customers --}}
+                                @foreach($selectedBcc as $email)
+                                    @unless($customers->contains('email', $email))
+                                        <option value="{{ $email }}" selected>
+                                            {{ $email }}
+                                        </option>
+                                    @endunless
+                                @endforeach
+                            </select>
                         </div>
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label">Subject</label>
-                        <input type="text" name="a_subject" class="form-control">
+                        <input type="text" name="a_subject" value="{{ old('a_subject') }}" class="form-control">
                     </div>
 
                     <div class="mb-4">

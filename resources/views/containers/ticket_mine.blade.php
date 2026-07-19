@@ -45,7 +45,7 @@
                                         <td>{{ $ticket->ticket_number }}</td>
                                         <td>{{ $ticket->status }}</td>
                                         <td>{{ $ticket->priority }}</td>
-                                        <td>{{ $ticket->title }}</td>
+                                        <td>{{ \Illuminate\Support\Str::limit($ticket->title, 50) }}</td>
                                         <td>{{ $ticket->customer }}</td>
                                         <td>{!! $ticket->assignedOwner['name'] ?? ''!!}</td>
                                         <td>{!! $ticket->createdBy['name'] ?? ''!!}</td>

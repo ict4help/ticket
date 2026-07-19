@@ -35,10 +35,10 @@ class AppServiceProvider extends ServiceProvider
         Event::listen(Login::class, UserLoggedIn::class);
         Event::listen(Logout::class, UserLoggedOut::class);
 
-        if (Schema::hasTable('settings')) {
-            $settings = Setting::orderBy('id', 'desc')->first();
+        if (Schema::hasTable('setting')) {
+            $setting = Setting::orderBy('id', 'desc')->first();
         }else{
-            $settings = null;
+            $setting = null;
         }
 
         if (Schema::hasTable('users')) {
@@ -51,7 +51,7 @@ class AppServiceProvider extends ServiceProvider
             $mailQueues = MailQueue::with(['article.ticket'])->where('status', 'Pending')->get();
             $mailQueueCount = $mailQueues->count();
         }else{
-            $settings = null;
+            $setting = null;
             $mailQueues = null;
             $mailQueueCount = null;
         }
@@ -72,7 +72,7 @@ class AppServiceProvider extends ServiceProvider
             $view->with('ticketFilters', $ticketFilters);
         });
 
-        View::share('settings', $settings);
+        View::share('setting', $setting);
         View::share('usersOnlineStatus', $usersOnlineStatus);
         View::share('mailQueues', $mailQueues);
         View::share('mailQueueCount', $mailQueueCount);

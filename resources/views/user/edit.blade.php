@@ -19,12 +19,9 @@
 					<div class="mb-3">
 			            <label for="userEditRole" class="form-label">{{ __('Role') }}</label>
 			            <select class="form-select" name="role" id="userEditRole" aria-label="userEditRole">
-	                        @php
-	                            $roles = ['Agent', 'User'];
-	                        @endphp
-	                        @foreach ($roles as $role)
-	                            <option value="{{ $role }}" {{ $user->role === $role ? 'selected' : '' }}>{{ __($role) }}</option>
-	                        @endforeach            
+	                        <option value="Admin" disabled>Admin</option>
+						    <option value="Agent">Agent</option>
+						    <option value="User">User</option>         
 	                    </select>
 					 </div>
 				</div>

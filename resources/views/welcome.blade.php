@@ -158,7 +158,7 @@
                                         <span class="timeline-dot"></span>
 
                                         Read the
-                                        <a href="https://allinside.eu/tms/docs"
+                                        <a href="https://allinside.eu/ticket-system/ticket-system-installation-guide"
                                            target="_blank"
                                            class="link-danger fw-semibold ms-1">
                                             Documentation →
@@ -169,7 +169,7 @@
                                         <span class="timeline-dot"></span>
 
                                         Watch video tutorials at
-                                        <a href="https://allinside.eu/tms"
+                                        <a href="https://allinside.eu/ticket-system"
                                            target="_blank"
                                            class="link-danger fw-semibold ms-1">
                                             TMS →
@@ -178,9 +178,10 @@
                                 </ul>
 
                                 <div class="mt-4">
-                                    <a href="https://allinside.eu/tms"
+                                    <a href="https://allinsidemarket.eu"
+                                       target="_blank"
                                        class="btn btn-dark-custom">
-                                        Deploy now
+                                        MARKETPLACE
                                     </a>
                                 </div>
 
@@ -188,7 +189,7 @@
 
                                     v{{ config('app.version') }} - Application -
 
-                                    <a href="https://allinside.eu/tms"
+                                    <a href="https://allinside.eu/ticket-system"
                                        target="_blank"
                                        class="link-danger fw-semibold ms-2">
 

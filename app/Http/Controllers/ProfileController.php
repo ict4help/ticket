@@ -42,7 +42,7 @@ class ProfileController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
-        if (Auth::user()->role == 'Admin') {
+        if (auth()->user()->isAdmin() || Auth::user()->id == 1 || Auth::user()->id == 2) {
             return redirect()->back()->with('erroroops', 'Delete Admin account not allowed!');
         }else{
             $request->validateWithBag('userDeletion', [

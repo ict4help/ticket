@@ -3,9 +3,15 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="Ticket Management System (TMS) on Allinsidemarket platform is a sophisticated solution designed to streamline and automate the process of tracking tickets for customers.">
+        <meta name="author" content="Allinside" />
+        <meta name="contact" content="contact@allinsidemarket.eu" />
+        <meta name="copyright" content="AllinsideMarket" />
+        <meta name="keywords" content="ticket, helpdesk, support, allinside, web, codes, script, market, games, software, programs, laravel, php, javascript, blog, miscelaneous" />
+        <link rel="canonical" href="https://tms.allinsidemarket.eu">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+        <title>{{ config('app.name', 'TMS') }}</title>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -51,7 +57,7 @@
                     <div class="text-center text-md-start">
                         <a href="https://allinside.eu" target="_blank" style="color:#9eaaba;">Powered by Allinside RO</a>
                         <a href="{{ url('/home') }}" style="color:#9eaaba;"> - Copyright &copy; {{ date('Y') }}</a>
-                        <span style="color:#9eaaba;">{{ $settings->appname ?? '' }}</span>
+                        <span style="color:#9eaaba;">{{ $setting->appname ?? '' }}</span>
                     </div>
 
                     <div class="mt-2 mt-md-0 text-center text-md-end" style="color:#9eaaba;">

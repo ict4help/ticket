@@ -15,6 +15,12 @@
                         <div class="me-2">
                             @if($ticket->status == 'New')
                                 <a href="{{ route('ticket.show', $ticket->id) }}"><i class="bi bi-plus-circle text-primary"> {{ __('New') }}</i></a>
+                            @elseif($ticket->status == 'Open')
+                                <a href="{{ route('ticket.show', $ticket->id) }}"><i class="bi bi-plus-circle text-primary"> {{ __('Open') }}</i></a>
+                                @elseif($ticket->status == 'Closed')
+                                <a href="{{ route('ticket.show', $ticket->id) }}"><i class="bi bi-plus-circle text-primary"> {{ __('Closed') }}</i></a>
+                                @elseif($ticket->status == 'Junk')
+                                <a href="{{ route('ticket.show', $ticket->id) }}"><i class="bi bi-plus-circle text-primary"> {{ __('Junk') }}</i></a>
                             @endif
                         </div>
 

@@ -8,16 +8,11 @@ use Auth;
 class Setting extends Model
 {
     protected $table = 'settings';
-    protected $fillable = ['appname', 'appstatus', 'timezone', 'imgheight', 'imgwidth', 'created_by', 'updated_by'];
+    protected $fillable = ['appname', 'appstatus', 'license', 'licenseserverpath', 'appemail', 'timezone', 'cronjobstatus', 'logoheight', 'logowidth', 'appversion', 'created_by', 'updated_by'];
 
     protected static function booted(): void
     {
         static::observe(\App\Observers\UserActionsObserver::class);
-    }
-
-    public function isEnabled(string $feature): bool
-    {
-        return $this->{$feature} === 'YES';
     }
 
     public function userCreated()

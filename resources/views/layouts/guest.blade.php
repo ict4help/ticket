@@ -2,8 +2,14 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="Ticket Management System (TMS) on Allinsidemarket platform is a sophisticated solution designed to streamline and automate the process of tracking tickets for customers.">
+        <meta name="author" content="Allinside" />
+        <meta name="contact" content="contact@allinsidemarket.eu" />
+        <meta name="copyright" content="AllinsideMarket" />
+        <meta name="keywords" content="ticket, helpdesk, support, allinside, web, codes, script, market, games, software, programs, laravel, php, javascript, blog, miscelaneous" />
+        <link rel="canonical" href="https://tms.allinsidemarket.eu">
+        <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>{{ config('app.name', 'Laravel') }}</title>
 

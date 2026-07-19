@@ -14,13 +14,17 @@ return new class extends Migration
         Schema::create('settings', function (Blueprint $table) {
             $table->id();
             $table->string('appname', 45);
-            $table->string('appstatus', 8);
-            $table->string('email', 100);
-            $table->string('timezone', 8);
-            $table->string('imgheight', 5);
-            $table->string('imgwidth', 5);
+            $table->string('appstatus', 45);
+            $table->string('license', 45);
+            $table->string('licenseserverpath', 45);
+            $table->string('appemail', 45);
+            $table->string('timezone', 45);
+            $table->string('cronjobstatus', 10);
+            $table->string('logoheight', 5);
+            $table->string('logowidth', 5);
+            $table->string('appversion', 45);
             $table->unsignedInteger('created_by');
-            $table->unsignedInteger('updated_by')->nullable();
+            $table->unsignedInteger('updated_by');
             $table->timestamps();
         });
 
@@ -29,12 +33,16 @@ return new class extends Migration
             array(
                 'appname' => 'Ticket Management System',
                 'appstatus' => 'Active',
-                'email' => 'contact@admin.com',
-                'imgheight' => '40',
-                'imgwidth' => '40',
+                'license' => '0',
+                'licenseserverpath' => 'http://pms.allinsidemarket.eu',
+                'logoheight' => '40',
+                'logowidth' => '40',
+                'appemail' => 'tms@localhost.com',
                 'timezone' => 'UTC',
-                'created_by' => '2',
-                'updated_by' => '2',
+                'cronjobstatus' => 'Disabled',
+                'appversion' => '2.1.0',
+                'created_by' => 2,
+                'updated_by' => 2,
                 'created_at' => Now(),
                 'updated_at' => Now(),
             )

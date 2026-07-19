@@ -9,7 +9,7 @@
             <div class="col-md-12">
                 <div class="card shadow">
                     <div class="card-header">
-                        <div class="text-left fs-4"><b>{{ __('Users')}}</b>
+                        <div class="text-left fs-4"><a href="{{ route('user.index') }}">{{ __('Users')}}</a></b>
                             <i class="bi bi-arrow-right-circle"></i>
                             <div class="float-end">
                                 <a class="btn btn-sm btn-dark text-white" data-bs-toggle="modal" data-bs-target="#userCreateModal">
@@ -25,9 +25,9 @@
                     <div class="card-body">
                         <div class="row bg-secondary p-2">
                             <div class="d-flex gap-2">
-                                <a href="{{route('user.index')}}" class="text-white ms-2">{{ __('Active') }}</a>
+                                <a href="{{ route('users.list', ['status' => 'Active']) }}" class="text-white ms-2">{{ __('Active') }}</a>
                                 <span class="text-white mx-4">|</span>
-                                <a href="{{route('user.index')}}" class="text-white ms-2">{{ __('Inactive') }}</a>
+                                <a href="{{ route('users.list', ['status' => 'Inactive']) }}" class="text-white ms-2">{{ __('Inactive') }}</a>
                             </div>
                         </div>
 
@@ -55,6 +55,7 @@
                                                 data-role="{{ $user->role }}"
                                                 data-status="{{ $user->status }}"
                                                 data-email="{{ $user->email }}"
+                                                data-password="{{ $user->password }}"
                                                 data-update="{{ route('user.update', $user) }}"
                                                 >
                                                 <td>{{ $user->id }}</td>
@@ -65,7 +66,7 @@
                                                 <td>{!! $user->createdBy['name'] ?? ''!!}</td>
                                                 <td>{!! $user->updatedBy['name'] ?? ''!!}</td>
                                                 <td class="text-center">
-                                                    <x-table.actions :model="$user" route="user" modal="userEditModal" />
+                                                    <x-table.actions :model="$user" route="user" modal />
                                                 </td>
                                             </tr>
                                         @endforeach
@@ -83,31 +84,66 @@
 
     @include('user.create')
     @include('user.edit')
+    @include('user.show')
 
     @push('scripts')
-    <script>
-      ['userEmail', 'userPassword', 'userEditPassword'].forEach(function(id) {
-        document.getElementById(id).addEventListener('keypress', function(e) {
-          if (e.key === ' ') {
-            e.preventDefault();
-          }
-        });
-      });
-    </script>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const modal = document.getElementById('userEditModal');
-            modal.addEventListener('show.bs.modal', function (event) {
-                const row = event.relatedTarget.closest('tr');
-                document.getElementById('userEditName').value = row.dataset.name;
-                document.getElementById('userEditRole').value = row.dataset.role;
-                document.getElementById('userEditStatus').value = row.dataset.status;
-                document.getElementById('userEditEmail').value = row.dataset.email;
-                document.getElementById('userEditForm').action = row.dataset.update;
+        <script>
+          ['userCreateEmail', 'userCreatePassword', 'userEditEmail', 'userEditPassword'].forEach(function(id) {
+            document.getElementById(id).addEventListener('keypress', function(e) {
+              if (e.key === ' ') {
+                e.preventDefault();
+              }
             });
-        });
-    </script>
+          });
+        </script>
+
+        <!-- <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const modal = document.getElementById('userEditModal');
+                modal.addEventListener('show.bs.modal', function (event) {
+                    const row = event.relatedTarget.closest('tr');
+                    document.getElementById('userEditName').value = row.dataset.name;
+                    document.getElementById('userEditRole').value = row.dataset.role;
+                    document.getElementById('userEditStatus').value = row.dataset.status;
+                    document.getElementById('userEditEmail').value = row.dataset.email;
+                    document.getElementById('userEditForm').action = row.dataset.update;
+                });
+            });
+        </script> -->
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+
+                // Edit
+                const editModal = document.getElementById('userEditModal');
+
+                if (editModal) {
+                    editModal.addEventListener('show.bs.modal', function (event) {
+                        const row = event.relatedTarget.closest('tr');
+                        document.getElementById('userEditName').value = row.dataset.name;
+                        document.getElementById('userEditRole').value = row.dataset.role;
+                        document.getElementById('userEditStatus').value = row.dataset.status;
+                        document.getElementById('userEditEmail').value = row.dataset.email;
+                        document.getElementById('userEditPassword').action = row.dataset.password;
+                        document.getElementById('userEditForm').action = row.dataset.update;                        
+                    });
+                }
+
+                // Show
+                const showModal = document.getElementById('userShowModal');
+
+                if (showModal) {
+                    showModal.addEventListener('show.bs.modal', function (event) {
+                        const row = event.relatedTarget.closest('tr');
+                        document.getElementById('userShowName').value = row.dataset.name;
+                        document.getElementById('userShowRole').value = row.dataset.role;
+                        document.getElementById('userShowStatus').value = row.dataset.status;
+                        document.getElementById('userShowEmail').value = row.dataset.email;
+                    });
+                }
+
+            });
+        </script>
     @endpush
 
 </x-app-layout>

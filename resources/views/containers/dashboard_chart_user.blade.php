@@ -13,17 +13,17 @@ new Chart(statsCtx, {
             backgroundColor: [
                 '#0d6efd', // New - Blue
                 '#ffc107', // Open - Yellow
-                '#fd7e14', // Pending - Orange
-                '#198754', // Resolved - Green
-                '#6c757d', // Closed - Gray
+                // '#fd7e14', // Pending - Orange
+                // '#6c757d', // Resolved - Gray
+                '#198754', // Closed - Green
                 '#f54242', // Junk - Red
             ],
             borderColor: [
                 '#0d6efd',
                 '#ffc107',
-                '#fd7e14',
+                /*'#fd7e14',
+                '#6c757d',*/
                 '#198754',
-                '#6c757d',
                 '#f54242',
             ],
             borderWidth: 1,

@@ -78,6 +78,12 @@ class UsersController extends Controller
     public function show(string $id)
     {
         //
+        $user = User::findOrFail($id);
+
+        if ($user->id == 1 || $user->role == 'Admin' || $user->id == 2) {
+            abort(403, 'This user cannot be viewed.');
+        }
+
         return view('user.show');
     }
 
@@ -87,7 +93,13 @@ class UsersController extends Controller
     public function edit(string $id)
     {
         //
-        return view('user.edit');
+        $user = User::findOrFail($id);
+
+        if ($user->id == 1 || $user->role == 'Admin' || $user->id == 2) {
+            abort(403, 'This user cannot be edited.');
+        }
+
+        return view('user.edit', compact('user'));
     }
 
     /**
@@ -97,6 +109,27 @@ class UsersController extends Controller
     {
         //
         $user = User::findOrFail($id);
+
+        if ($user->id == 1 || $user->role == 'Admin' || $user->id == 2) {
+            return redirect()->back()->with('erroroops', __('The default accounts cannot be Edited!'));
+        }
+
+        if ($user->id === auth()->id() && request('role') !== 'Admin') {
+            return back()->withErrors([
+                'role' => 'You cannot remove your own Admin role.'
+            ]);
+        }
+
+        if ($request->role === 'Admin' && $user->role !== 'Admin') {
+            return back()->with('warning', 'Confirm admin promotion.');
+        }
+
+        if (
+            $user->role === 'Admin' && request('role') !== 'Admin' && User::where('role', 'Admin')->count() === 1) {
+            return back()->withErrors([
+                'role' => 'At least one Admin must remain.'
+            ]);
+        }
 
         $request->validate([
             'email' => ['string', 'lowercase', 'email', 'max:100', Rule::unique('users', 'email')->ignore($id),],
@@ -129,5 +162,25 @@ class UsersController extends Controller
     public function destroy(string $id)
     {
         //
+        $user = User::findOrFail($id);
+
+        if ($user->id == 1 || $user->role == 'Admin' || $user->id == 2) {
+            return redirect()->back()->with('error', 'The default accounts cannot be Deleted!');
+        }
+
+        return redirect()->route('user.index')->with('success', 'Record deleted!');
+    }
+
+    public function list(Request $request)
+    {
+        $query = User::query();
+
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+
+        $users = $query->orderByDesc('id')->get();
+
+        return view('user.status', ['users' => $users, 'status' => $request->status]);
     }
 }

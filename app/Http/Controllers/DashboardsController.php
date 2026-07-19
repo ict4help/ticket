@@ -26,8 +26,8 @@ class DashboardsController extends Controller
             $ticketStat = [
                 'New'      => $ticketStats['New'] ?? 0,
                 'Open'     => $ticketStats['Open'] ?? 0,
-                'Pending'  => $ticketStats['Pending'] ?? 0,
-                'Resolved' => $ticketStats['Resolved'] ?? 0,
+                /*'Pending'  => $ticketStats['Pending'] ?? 0,
+                'Resolved' => $ticketStats['Resolved'] ?? 0,*/
                 'Closed'   => $ticketStats['Closed'] ?? 0,
                 'Junk'   => $ticketStats['Junk'] ?? 0,
             ];
@@ -84,8 +84,8 @@ class DashboardsController extends Controller
             $ticketMineStats = [
                 'New'      => $ticketStats['New'] ?? 0,
                 'Open'     => $ticketStats['Open'] ?? 0,
-                'Pending'  => $ticketStats['Pending'] ?? 0,
-                'Resolved' => $ticketStats['Resolved'] ?? 0,
+                /*'Pending'  => $ticketStats['Pending'] ?? 0,
+                'Resolved' => $ticketStats['Resolved'] ?? 0,*/
                 'Closed'   => $ticketStats['Closed'] ?? 0,
             ];
 

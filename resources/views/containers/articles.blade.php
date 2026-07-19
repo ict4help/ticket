@@ -29,7 +29,7 @@
                                             <td>{{ $article->id }}</td>
                                             <td>{{ $article->ticket_number }}</td>
                                             <td>{{ $article->status }}</td>
-                                            <td>{{ $article->a_subject }}</td>
+                                            <td>{{ \Illuminate\Support\Str::limit($article->a_subject, 50) }}</td>
                                             <td>{{ $article->a_to }}</td>
                                             <td>{!! $article->ticket->assignedOwner['name'] ?? ''!!}</td>
                                             <td>{!! $article->createdBy['name'] ?? ''!!}</td>

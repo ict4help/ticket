@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use App\Helpers\EmailHelper;
 use App\Services\TicketService;
 use App\Services\ArticleService;
 use App\Http\Requests\UpdateArticleRequest;
@@ -163,10 +164,10 @@ class ArticlesController extends Controller
                 'ticket_id'        => $ticket->id,
                 'ticket_number'    => $ticket->ticket_number,
 
-                'a_from'           => is_array($request->a_from) ? implode(',', $request->a_from) : $request->a_from,
-                'a_to'             => is_array($request->a_to) ? implode(',', $request->a_to) : $request->a_to,
-                'a_cc'             => is_array($request->a_cc) ? implode(',', $request->a_cc) : $request->a_cc,
-                'a_bcc'            => is_array($request->a_bcc) ? implode(',', $request->a_bcc) : $request->a_bcc,
+                'a_from'            => EmailHelper::implodeIfArray($request->a_from),
+                'a_to'              => EmailHelper::implodeIfArray($request->a_to),
+                'a_cc'              => EmailHelper::implodeIfArray($request->a_cc),
+                'a_bcc'             => EmailHelper::implodeIfArray($request->a_bcc),
 
                 'a_subject'        => $request->a_subject,
                 'a_body'           => $path,

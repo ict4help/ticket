@@ -27,7 +27,12 @@ return [
     */
 
     'env' => env('APP_ENV', 'production'),
-    'version' => env('APP_VERSION', '2.1.0'),
+    // 'version' => env('APP_VERSION', '2.1.0'),
+    'version' => trim(
+        file_exists(base_path('version.txt'))
+            ? file_get_contents(base_path('version.txt'))
+            : env('APP_VERSION', '2.1.0')
+    ),
 
     /*
     |--------------------------------------------------------------------------

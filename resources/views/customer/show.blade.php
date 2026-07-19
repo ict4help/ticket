@@ -8,15 +8,17 @@
 			</div>
 				<div class="modal-body">
 					<div class="mb-3">
-			            <label for="customerShowtName" class="form-label">{{ __('Name') }}</label>
-			            <input type="text" class="form-control" name="name" id="customerShowtName" disabled>
+			            <label for="customerShowName" class="form-label">{{ __('Name') }}</label>
+			            <input type="text" class="form-control" id="customerShowName" disabled>
+			         </div>
+			         <div class="mb-3">
+			            <label for="customerShowEmail" class="form-label">{{ __('Email') }}</label>
+			            <input type="text" class="form-control"id="customerShowEmail" disabled>
 			         </div>
 			         <div class="mb-3">
 			            <label for="customerShowCompany" class="form-label">{{ __('Company') }}</label>
-			            <select class="form-select" name="company_id" id="customerShowCompany" aria-label="customerShowCompany" disabled>
-	                        @foreach($companies as $company)
-	                            <option value="{{ $company->id }}">{{ $company->name }}</option>
-	                        @endforeach
+			            <select class="form-select" id="customerShowCompany" disabled>
+	                    	@foreach($companies as $company) <option value="{{ $company->id }}">{{ $company->name }}</option>@endforeach
 	                    </select>
 			         </div>	
 				</div>

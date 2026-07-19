@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 //use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Request;
+use Illuminate\Support\Facades\Cache;
 use App\Models\Setting;
 use App\Models\Timezone;
 use App\Models\User;
@@ -54,7 +55,7 @@ class SettingsController extends Controller
     {
         //
         $setting = Setting::findOrFail($id);
-        $timezones = Timezone::all();
+        $timezones = Timezone::orderBy('zone', 'asc')->get();
 
         return view('setting.edit', compact('setting', 'timezones'));
     }
@@ -62,7 +63,7 @@ class SettingsController extends Controller
     public function update(Request $request, Setting $setting)
     {
         //
-        $data = $request::only(['appstatus', 'timezone', 'imgheight', 'imgwidth', 'updated_by' => Auth::user()->id]);
+        $data = $request::only(['appname', 'appstatus', 'license', 'licenseserverpath', 'appemail', 'timezone', 'cronjobstatus', 'logoheight', 'logowidth', 'appversion', 'updated_by' => Auth::user()->id]);
 
         foreach ($data as $key => $value) {
             if ($setting->$key != $value) {

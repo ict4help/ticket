@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use App\Helpers\EmailHelper;
 use App\Services\TicketService;
 use App\Models\MailQueue;
 use App\Models\Ticket;
@@ -77,8 +78,9 @@ class TicketsController extends Controller
         //
         $setting = Setting::first();
         $aFrom = $setting->email;
+        $customers = Customer::orderBy('email')->get();
 
-        return view('ticket.create', compact('aFrom'));
+        return view('ticket.create', compact('aFrom', 'customers'));
     }
 
     /**
@@ -94,9 +96,15 @@ class TicketsController extends Controller
             'owner'      => 'nullable|integer',
 
             'a_from'     => 'nullable|email',
-            'a_to'       => 'nullable|email',
-            'a_cc'       => 'nullable|string',
-            'a_bcc'      => 'nullable|string',
+            'a_to'       => 'nullable|array|max:1',
+            'a_to.*'     => 'email',
+
+            'a_cc'       => 'nullable|array',
+            'a_cc.*'     => 'email',
+
+            'a_bcc'      => 'nullable|array',
+            'a_bcc.*'    => 'email',
+
             'a_subject'  => 'nullable|string|max:255',
             'a_body'     => 'required|string',
             'is_html'    => 'nullable|boolean',
@@ -112,7 +120,7 @@ class TicketsController extends Controller
                 'status'                   => $request->action === 'Send' ? 'Open' : 'Draft',
                 'priority'                 => $request->priority,
                 'title'                    => $request->title,
-                'customer'                 => $request->a_to,
+                'customer'                 => EmailHelper::implodeIfArray($request->a_to),
                 'owner'                    => $request->owner,
                 'created_by'               => Auth::id(),
                 'updated_by'               => Auth::id(),
@@ -124,10 +132,11 @@ class TicketsController extends Controller
                 'ticket_id'        => $ticket->id,
                 'ticket_number'    => $ticket->ticket_number,
 
-                'a_from'           => $request->a_from,
-                'a_to'             => $request->a_to,
-                'a_cc'             => $request->a_cc,
-                'a_bcc'            => $request->a_bcc,
+                'a_from'            => EmailHelper::implodeIfArray($request->a_from),
+                'a_to'              => EmailHelper::implodeIfArray($request->a_to),
+                'a_cc'              => EmailHelper::implodeIfArray($request->a_cc),
+                'a_bcc'             => EmailHelper::implodeIfArray($request->a_bcc),
+
                 'a_subject'        => $request->a_subject,
                 'a_body'           => $path,
 
@@ -159,6 +168,28 @@ class TicketsController extends Controller
                     'sent_at' => now(),
                     'error' => '',
                 ]);
+            }
+
+            // Create Customers from email
+            $emails = collect([
+                ...($request->a_to ?? []),
+                ...($request->a_cc ?? []),
+                ...($request->a_bcc ?? []),
+            ])
+                ->filter()
+                ->map(fn ($email) => strtolower(trim($email)))
+                ->unique();
+
+            foreach ($emails as $email) {
+                Customer::firstOrCreate(
+                    ['email' => $email],
+                    [
+                        'company_id' => 0,
+                        'name' => Str::headline(Str::before($email, '@')),
+                        'created_by'    => Auth::id(),
+                        'updated_by'    => Auth::id(),
+                    ]
+                );
             }
         });
 
@@ -254,7 +285,7 @@ class TicketsController extends Controller
             'status' => 'Junk',
         ]);
 
-        return redirect()->route('ticket.index')->with('success', 'Record updated!');
+        return redirect()->route('ticket.index')->with('success', 'Record updated to status Junk!');
     }
 
     public function restore(Ticket $ticket)

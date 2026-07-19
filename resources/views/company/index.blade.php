@@ -30,6 +30,7 @@
                                         <th>{{ __('ID') }}</th>
                                         <th>{{ __('Name') }}</th>
                                         <th>{{ __('Created By') }}</th>
+                                        <th>{{ __('Updated By') }}</th>
                                         <th>{{__('Options') }}</th>
                                     </tr>
                                 </thead>
@@ -45,6 +46,7 @@
                                                 <td>{{ $company->id }}</td>
                                                 <td>{{ $company->name }}</td>
                                                 <td>{!! $company->createdBy['name'] ?? ''!!}</td>
+                                                <td>{!! $company->updatedBy['name'] ?? ''!!}</td>
                                                 <td class="text-center">
                                                     <x-table.actions :model="$company" route="company" modal />
                                                 </td>

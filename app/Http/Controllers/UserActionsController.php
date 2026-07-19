@@ -83,7 +83,7 @@ class UserActionsController extends Controller
         //
         $user_actions = UserAction::findOrFail($id);
 
-        if (Auth::user()->role == 'Admin') {
+        if (auth()->user()->isAdmin()) {
             $user_actions->delete();
 
             return redirect()->route('useraction.index')->with('success', __('Record Deleted'));
@@ -93,21 +93,5 @@ class UserActionsController extends Controller
             return redirect()->back()->with('error', __('Delete record is not allowed if you are not Admin!'));            
         }
         
-    }
-
-    /**
-     * Delete all selected Role at once.
-     *
-     * @param Request $request
-     */
-    public function massDestroy(Request $request)
-    {
-        /*if ($request->input('ids')) {
-            $entries = UserAction::whereIn('id', $request->input('ids'))->get();
-
-            foreach ($entries as $entry) {
-                $entry->delete();
-            }
-        }*/
     }
 }
