@@ -8,9 +8,21 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/dashboard', function () {return view('dashboard');})->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::get('/registration-message', function () {
+    return view('registration-message');
+});
+
+Route::prefix('install')->group(function() {
+    Route::get('/', [App\Http\Controllers\InstallationsController::class, 'welcome'])->name('install.welcome');
+    Route::get('/step', [App\Http\Controllers\InstallationsController::class, 'step'])->name('install.step');
+    Route::get('/step1', [App\Http\Controllers\InstallationsController::class, 'step1'])->name('install.step1');
+    Route::post('/saveStep1', [App\Http\Controllers\InstallationsController::class, 'saveStep1'])->name('install.saveStep1');
+    Route::get('/step2', [App\Http\Controllers\InstallationsController::class, 'step2'])->name('install.step2');
+    Route::post('/runMigration', [App\Http\Controllers\InstallationsController::class, 'runMigration'])->name('install.runMigration');
+    Route::get('/step3', [App\Http\Controllers\InstallationsController::class, 'step3'])->name('install.step3');
+});
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [App\Http\Controllers\ProfileController::class, 'edit'])->name('profile.edit');
@@ -26,6 +38,7 @@ Route::middleware('auth')->group(function () {
 
     //Setting
     Route::resource('setting', 'App\Http\Controllers\SettingsController');
+    Route::post('/admin/maintenance-toggle', [App\Http\Controllers\SettingsController::class, 'toggleMaintenance'])->name('admin.maintenance.toggle');
 
     //Email
     Route::post('/emails/fetch', function () {Artisan::call('tickets:fetch-emails'); return back()->with('success', 'Fetch emails executed.');})->name('emails.fetchAll');

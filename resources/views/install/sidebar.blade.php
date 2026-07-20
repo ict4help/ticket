@@ -1,0 +1,3 @@
+<div class="bg-dark h-100 p-4 text-white">
+	Ticket Management System (TMS) is a modern, lightweight, and powerful Laravel-based help desk solution designed to simplify customer support and ticket management. It enables organizations to efficiently track support tickets, manage customer requests, and streamline email communication from a centralized platform. With an intuitive interface, agents and managers can easily create, assign, monitor, and resolve tickets while maintaining a complete history of conversations and attachments. TMS improves team collaboration, automates support workflows, ensures accurate record-keeping, and helps organizations deliver faster, more efficient customer service.
+</div>

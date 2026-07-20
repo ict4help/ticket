@@ -14,9 +14,18 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         //
         $middleware->web(append: [
+            \App\Http\Middleware\InstallLockMiddleware::class,
+            \App\Http\Middleware\MaintenanceMode::class,
             \App\Http\Middleware\UpdateLastSeen::class,
         ]);
+        $middleware->alias([
+            'install.lock' => \App\Http\Middleware\InstallLockMiddleware::class, //Controls the flow of requests (redirect users depending on whether the app is installed).
+        ]);
     })
+    ->withCommands([
+        __DIR__.'/app/Console/Commands',  // 👈 auto-load everything in Commands folder
+        // add other command classes here...
+    ])
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*'),

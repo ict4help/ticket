@@ -11,7 +11,7 @@
         @csrf
         @method('PUT')
 
-        <div class="row">
+        <div class="row gx-5">
 
             {{-- LEFT MENU --}}
             <div class="col-lg-3 mb-4">
@@ -112,7 +112,8 @@
 
                         {{-- ABOUT --}}
                         <div class="settings-page d-none" id="about">
-                            <h4 class="mb-4">{{ __('About') }}</h4>
+                            <h4 class="mb-4">{{ __('About') }}</h4><hr>
+                            @include('setting.about')
                         </div>
                     </div>
 

@@ -27,7 +27,22 @@
     <body class="font-sans antialiased">
         <div class="min-h-screen bg-gray-100">
             <div class="sticky-top border-bottom shadow-lg">
-                @include('layouts.navigation')
+                @if(isset($appStatus) && $appStatus === 'Inactive' && Auth::check() && Auth::user()->role === 'Admin')
+                    <div class="alert alert-warning d-flex justify-content-between align-items-center mb-0" style="border-radius:0;">
+                        <span>
+                            ⚠️ The site is currently in Maintenance Mode. Only Admin can access the site.
+                        </span>
+                        <form method="POST" action="{{ route('admin.maintenance.toggle') }}" class="mb-0">
+                            @csrf
+                            <button type="submit" class="btn btn-sm btn-{{ $appStatus === 'Inactive' ? 'danger' : 'success' }}">
+                                {{ $appStatus === 'Inactive' ? 'Desactivate Maintenance Mode' : 'Activate Maintenance Mode' }}
+                            </button>
+                        </form>
+                    </div>
+                @endif
+                @if ($isInstalled)
+                    @include('layouts.navigation')
+                @endif
             </div>
 
             <!-- Page Heading -->

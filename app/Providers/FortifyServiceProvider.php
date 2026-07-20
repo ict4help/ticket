@@ -8,6 +8,7 @@ use App\Actions\Fortify\UpdateUserPassword;
 use App\Actions\Fortify\UpdateUserProfileInformation;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
@@ -29,6 +30,10 @@ class FortifyServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        if (! File::exists(storage_path('installed.lock'))) {
+            return;
+        }
+
         //Register a custom 2FA challenge view
         Fortify::twoFactorChallengeView(function () {
             return view('auth.two-factor-challenge');
