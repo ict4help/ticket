@@ -21,20 +21,20 @@
 
                 <li class="nav-item">
                     <a href="{{ route('dashboard.index') }}" class="nav-link {{ request()->routeIs('dashboard.index') ? 'active fw-semibold' : '' }}">
-                        Dashboard
+                        {{ __('Dashboard') }}
                     </a>
                 </li>
 
                 <li class="nav-item">
                     <a href="{{ route('ticket.index') }}" class="nav-link {{ request()->routeIs('ticket.*') ? 'active fw-semibold' : '' }}">
-                        Tickets
+                        {{ __('Tickets') }}
                     </a>
                 </li>
 
                 @if(Auth::user()->role == 'Admin' OR Auth::user()->role == 'Agent')
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('mailqueue.*') ? 'active fw-semibold' : '' }}" href="{{ route('mailqueue.index') }}">
-                             Mail Queue
+                             {{ __('Mail Queue') }}
                         
                         @if ($mailQueueCount > 0)
                              <span class="badge text-bg-danger">{{ $mailQueueCount }}</span>
@@ -45,25 +45,25 @@
 
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('mailflow.*') ? 'active fw-semibold' : '' }}" href="{{ route('mailflow.index') }}">
-                             Mail Flow
+                             {{ __('Mail Flow') }}
                          </a>
                     </li>
 
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('company.*') ? 'active fw-semibold' : '' }}" href="{{ route('company.index') }}">
-                            Companies
+                            {{ __('Companies') }}
                         </a>
                     </li>
 
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('customer.*') ? 'active fw-semibold' : '' }}" href="{{ route('customer.index') }}">
-                            Customers
+                            {{ __('Customers') }}
                         </a>
                     </li>
 
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('ticketfilter.*') ? 'active fw-semibold' : '' }}" href="{{ route('ticketfilter.index') }}">
-                            Filters
+                            {{ __('Filters') }}
                         </a>
                     </li>
 
@@ -114,7 +114,7 @@
                         <li>
                             <a class="dropdown-item"
                                href="{{ route('profile.edit') }}">
-                                Profile
+                                {{ __('Profile') }}
                             </a>
                         </li>
 
@@ -123,21 +123,21 @@
                             <li>
                                 <a class="dropdown-item"
                                    href="{{ route('setting.index') }}">
-                                    Setting
+                                    {{ __('Setting') }}
                                 </a>
                             </li>
 
                             <li>
                                 <a class="dropdown-item"
                                    href="{{ route('user.index') }}">
-                                    Users
+                                    {{ __('Users') }}
                                 </a>
                             </li>
 
                             <li>
                                 <a class="dropdown-item"
                                    href="{{ route('useraction.index') }}">
-                                    Logs
+                                    {{ __('User Action') }}
                                 </a>
                             </li>
 
@@ -145,7 +145,7 @@
                                 <form action="{{ route('artisan.cleanup') }}" method="POST">
                                     @csrf
                                     <button type="submit" class="dropdown-item">
-                                        Artisan Cleanup
+                                        {{ __('Artisan Cleanup') }}
                                     </button>
                                 </form>
                             </li>
@@ -158,7 +158,7 @@
                                 @csrf
 
                                 <button type="submit" class="dropdown-item">
-                                    Log Out
+                                    {{ __('Log Out') }}
                                 </button>
                             </form>
                         </li>

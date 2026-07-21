@@ -29,12 +29,7 @@
                     <a href="#" class="list-group-item list-group-item-action"
                        data-target="security">
                         <i class="bi bi-shield-lock me-2"></i> {{ __('Security') }}
-                    </a>
-
-                    <a href="#" class="list-group-item list-group-item-action"
-                       data-target="tickets">
-                        <i class="bi bi-ticket-perforated me-2"></i> {{ __('Tickets') }}
-                    </a>                    
+                    </a>              
 
                     <a href="#" class="list-group-item list-group-item-action"
                        data-target="customers">
@@ -81,14 +76,10 @@
                             @include('setting.email')
                         </div>
 
-                        {{-- TICKETS --}}
-                        <div class="settings-page d-none" id="tickets">
-                            <h4 class="mb-4">{{ __('Tickets') }}</h4>
-                        </div>
-
                         {{-- SECURITY --}}
                         <div class="settings-page d-none" id="security">
-                            <h4 class="mb-4">{{ __('Security') }}</h4>
+                            <h4 class="mb-4">{{ __('Security') }}</h4><hr>
+                            @include('setting.security')
                         </div>
 
                         {{-- CUSTOMERS --}}

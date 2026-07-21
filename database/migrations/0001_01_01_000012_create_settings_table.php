@@ -23,6 +23,7 @@ return new class extends Migration
             $table->string('logoheight', 5);
             $table->string('logowidth', 5);
             $table->string('appversion', 45);
+            $table->string('mfastatus', 45);
             $table->unsignedInteger('created_by');
             $table->unsignedInteger('updated_by');
             $table->timestamps();
@@ -41,6 +42,7 @@ return new class extends Migration
                 'timezone' => 'UTC',
                 'cronjobstatus' => 'Disabled',
                 'appversion' => '2.1.0',
+                'mfastatus' => 'Disabled',
                 'created_by' => 2,
                 'updated_by' => 2,
                 'created_at' => Now(),

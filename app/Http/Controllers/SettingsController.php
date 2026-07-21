@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-//use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Request;
+use Illuminate\Http\Request;
+// use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
@@ -70,7 +70,7 @@ class SettingsController extends Controller
     public function update(Request $request, Setting $setting)
     {
         //
-        $data = $request::only(['appname', 'appstatus', 'license', 'licenseserverpath', 'appemail', 'timezone', 'cronjobstatus', 'logoheight', 'logowidth', 'appversion', 'updated_by' => Auth::user()->id]);
+        $data = $request->only(['appname', 'appstatus', 'license', 'licenseserverpath', 'appemail', 'timezone', 'cronjobstatus', 'logoheight', 'logowidth', 'appversion', 'mfastatus', 'updated_by' => Auth::user()->id]);
 
         foreach ($data as $key => $value) {
             if ($setting->$key != $value) {
@@ -79,6 +79,77 @@ class SettingsController extends Controller
         }
 
         $setting->save();
+
+        /*$request->validate([
+            'imap_host' => 'required',
+            'imap_port' => 'required',
+            'imap_encryption' => 'required',
+            'imap_validate_cert' => 'required',
+            'imap_username' => 'required',
+            'imap_password' => 'nullable',
+            'imap_protocol' => 'required',
+
+            'smtp_driver' => 'required',
+            'smtp_host' => 'required',
+            'smtp_port' => 'required',
+            'smtp_username' => 'required',
+            'smtp_password' => 'required',
+            'smtp_encryption' => 'required',
+            'smtp_from_address' => 'required',            
+            'smtp_from_name' => 'nullable',
+
+        ]);*/
+
+        // Update the .env file
+        $envPath = base_path('.env');
+        $envContent = File::get($envPath);
+
+        // IMAP
+        $envContent = preg_replace('/IMAP_HOST=.*/', 'IMAP_HOST=' . $request->imap_host, $envContent);
+        $envContent = preg_replace('/IMAP_PORT=.*/', 'IMAP_PORT=' . $request->imap_port, $envContent);
+        $envContent = preg_replace('/IMAP_ENCRYPTION=.*/', 'IMAP_ENCRYPTION=' . $request->imap_encryption, $envContent);
+        $envContent = preg_replace('/IMAP_VALIDATE_CERT=.*/', 'IMAP_VALIDATE_CERT=' . $request->imap_validate_cert, $envContent);
+        $envContent = preg_replace('/IMAP_USERNAME=.*/', 'IMAP_USERNAME=' . $request->imap_username, $envContent);
+        // IMAP Password
+        if ($request->filled('imap_password')) {
+            $envContent = preg_replace('/^IMAP_PASSWORD=.*/m', 'IMAP_PASSWORD=' . $request->imap_password, $envContent);
+        }
+        $envContent = preg_replace('/IMAP_PROTOCOL=.*/', 'IMAP_PROTOCOL=' . $request->imap_protocol, $envContent);
+
+        // SMTP
+        $envContent = preg_replace('/MAIL_MAILER=.*/', 'MAIL_MAILER=' . $request->smtp_driver, $envContent);
+        $envContent = preg_replace('/MAIL_HOST=.*/', 'MAIL_HOST=' . $request->smtp_host, $envContent);
+        $envContent = preg_replace('/MAIL_PORT=.*/', 'MAIL_PORT=' . $request->smtp_port, $envContent);
+        $envContent = preg_replace('/MAIL_USERNAME=.*/', 'MAIL_USERNAME=' . $request->smtp_username, $envContent);
+                // SMTP Password
+        if ($request->filled('smtp_password')) {
+            $envContent = preg_replace('/^MAIL_PASSWORD=.*/m', 'MAIL_PASSWORD=' . $request->smtp_password, $envContent);
+        }
+        $envContent = preg_replace('/MAIL_ENCRYPTION=.*/', 'MAIL_ENCRYPTION=' . $request->smtp_encryption, $envContent);
+        $envContent = preg_replace('/MAIL_FROM_ADDRESS=.*/', 'MAIL_FROM_ADDRESS=' . $request->smtp_from_address, $envContent);
+
+        File::put($envPath, $envContent);
+
+        // Also update runtime config immediately
+        config([
+            'imap.accounts.default.host' => $request->db_connection,
+            'imap.accounts.default.port' => $request->imap_port,
+            'imap.accounts.default.encryption' => $request->imap_encryption,
+            'imap.accounts.default.validate_cert' => $request->imap_validate_cert,
+            'imap.accounts.default.username' => $request->imap_username,
+            'imap.accounts.default.password' => $request->filled('imap_password') ? $request->imap_password : config('imap.accounts.default.password'),
+            'imap.accounts.default.protocol' => $request->imap_protocol,
+
+            'mail.mailers.smtp.transport' => $request->smtp_driver,
+            'mail.mailers.smtp.host' => $request->smtp_host,
+            'mail.mailers.smtp.port' => $request->smtp_port,
+            'mail.mailers.smtp.username' => $request->smtp_username,
+            'mail.mailers.smtp.password' => $request->filled('smtp_password') ? $request->smtp_password : config('mail.mailers.smtp.password'),
+            'mail.mailers.smtp.encryption' => $request->smtp_encryption,
+            'imap.from.address' => $request->smtp_from_address,
+        ]);
+
+        Artisan::call('config:clear');
 
         return redirect()->back()->with('success', 'The record was updated!');
     }
