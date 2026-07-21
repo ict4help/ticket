@@ -1,17 +1,14 @@
-@extends('layouts.app')
-
-@section('content')
+<x-guest-layout>
 
 <title>{{ __('general.Profile') }}</title>
 
 <div class="p-2 text-start px-4"> 
 
-    <div class="text-left fs-4" style="margin-left: 90px;">
+    <div class="text-center fs-4">
         <b><i class="bi bi-shield-check"></i> {{ __('Two Factor Authentication')}}</b>
     </div><hr>
 
     <div class="row justify-content-center">
-        <div class="col-md-4 col-offset-2">
         <div class="card">
             <div class="card-header bg-dark text-white">
                 <p>Enter the code from your Authenticator Application</p>
@@ -47,4 +44,5 @@
         </div>
     </div>
 </div>
-@endsection
+
+</x-guest-layout>

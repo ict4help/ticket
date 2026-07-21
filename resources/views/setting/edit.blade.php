@@ -22,14 +22,19 @@
                     </a>
 
                     <a href="#" class="list-group-item list-group-item-action"
-                       data-target="tickets">
-                        <i class="bi bi-ticket-perforated me-2"></i> {{ __('Tickets') }}
-                    </a>
-
-                    <a href="#" class="list-group-item list-group-item-action"
                        data-target="email">
                         <i class="bi bi-envelope me-2"></i> {{ __('Email') }}
                     </a>
+
+                    <a href="#" class="list-group-item list-group-item-action"
+                       data-target="security">
+                        <i class="bi bi-shield-lock me-2"></i> {{ __('Security') }}
+                    </a>
+
+                    <a href="#" class="list-group-item list-group-item-action"
+                       data-target="tickets">
+                        <i class="bi bi-ticket-perforated me-2"></i> {{ __('Tickets') }}
+                    </a>                    
 
                     <a href="#" class="list-group-item list-group-item-action"
                        data-target="customers">
@@ -44,12 +49,7 @@
                     <a href="#" class="list-group-item list-group-item-action"
                        data-target="notifications">
                         <i class="bi bi-bell me-2"></i> {{ __('Notifications') }}
-                    </a>
-
-                    <a href="#" class="list-group-item list-group-item-action"
-                       data-target="security">
-                        <i class="bi bi-shield-lock me-2"></i> {{ __('Security') }}
-                    </a>
+                    </a>                    
 
                     <a href="#" class="list-group-item list-group-item-action"
                        data-target="maintenance">
@@ -75,14 +75,20 @@
                             @include('setting.general')
                         </div>
 
+                        {{-- EMAIL --}}
+                        <div class="settings-page d-none" id="email">
+                            <h4 class="mb-4">{{ __('Email') }}</h4><hr>
+                            @include('setting.email')
+                        </div>
+
                         {{-- TICKETS --}}
                         <div class="settings-page d-none" id="tickets">
                             <h4 class="mb-4">{{ __('Tickets') }}</h4>
                         </div>
 
-                        {{-- EMAIL --}}
-                        <div class="settings-page d-none" id="email">
-                            <h4 class="mb-4">{{ __('Email') }}</h4>
+                        {{-- SECURITY --}}
+                        <div class="settings-page d-none" id="security">
+                            <h4 class="mb-4">{{ __('Security') }}</h4>
                         </div>
 
                         {{-- CUSTOMERS --}}
@@ -98,11 +104,6 @@
                         {{-- NOTIFICATIONS --}}
                         <div class="settings-page d-none" id="notifications">
                             <h4 class="mb-4">{{ __('Notifications') }}</h4>
-                        </div>
-
-                        {{-- SECURITY --}}
-                        <div class="settings-page d-none" id="security">
-                            <h4 class="mb-4">{{ __('Security') }}</h4>
                         </div>
 
                         {{-- MAINTENANCE --}}

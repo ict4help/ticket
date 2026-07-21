@@ -49,6 +49,7 @@ class AppServiceProvider extends ServiceProvider
                 $appStatus = $appSetting->appstatus ?? 'Disabled';
             }else{
                 $appSetting = null;
+                $appStatus = null;
             }
 
             if (Schema::hasTable('users')) {
@@ -86,9 +87,10 @@ class AppServiceProvider extends ServiceProvider
             $appSetting = null;
             $appStatus = null;
             $usersOnlineStatus = null;
-            $usersOnlineStatus = null;
+            $appSetting = null;
             $mailQueues = null;
             $mailQueueCount = null;
+            $ticketFilters = null;
         }
 
         View::share('isInstalled', $isInstalled);

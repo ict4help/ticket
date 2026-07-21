@@ -1,4 +1,5 @@
 <x-app-layout>
+    
     <div class="py-2 p-3">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
@@ -26,11 +27,19 @@
 
                     <div class="col-md-4 col-sm-12 p-4 sm:p-8 bg-white shadow sm:rounded-lg">
                         <div class="max-w-xl">
+                            @include('profile.QR')
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-12 p-4 sm:p-8 bg-white shadow sm:rounded-lg">
+                        <div class="max-w-xl">
                             @include('profile.partials.delete-user-form')
                         </div>
                     </div>
+                    
                 </div>
             </div>
         </div>
     </div>
+
 </x-app-layout>

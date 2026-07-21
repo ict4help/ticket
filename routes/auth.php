@@ -1,6 +1,7 @@
 <?php
 
-use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use Laravel\Fortify\Http\Controllers\AuthenticatedSessionController;
+// use App\Http\Controllers\Auth\AuthenticatedSessionController; //We use Fortify for Login
 use App\Http\Controllers\Auth\ConfirmablePasswordController;
 use App\Http\Controllers\Auth\EmailVerificationNotificationController;
 use App\Http\Controllers\Auth\EmailVerificationPromptController;

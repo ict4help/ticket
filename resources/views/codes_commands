@@ -22,3 +22,11 @@ php artisan db:seed --class=CompanySeeder
 php artisan db:seed --class=CustomerSeeder
 php artisan db:seed --class=TicketSeeder
 php artisan db:seed --class=ArticleSeeder
+
+Fortify 2Factor Authentication
+https://laravel.com/docs/13.x/fortify
+https://github.com/qirolab/laravel-fortify-example/tree/master
+https://www.youtube.com/watch?v=rDCqS277dVQ
+composer require laravel/fortify
+php artisan fortify:install
+php artisan migrate
