@@ -77,7 +77,7 @@ class TicketsController extends Controller
     {
         //
         $setting = Setting::first();
-        $aFrom = $setting->email;
+        $aFrom = $setting->appemail;
         $customers = Customer::orderBy('email')->get();
 
         return view('ticket.create', compact('aFrom', 'customers'));

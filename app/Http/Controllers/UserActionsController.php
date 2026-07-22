@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use App\Models\UserAction;
 use DB;
 use Auth;
@@ -91,7 +92,24 @@ class UserActionsController extends Controller
         }else{
             
             return redirect()->back()->with('error', __('Delete record is not allowed if you are not Admin!'));            
+        }        
+    }
+
+    public function changes(UserAction $userAction)
+    {
+        if (!$userAction->changes) {
+            return response()->json([]);
         }
-        
+
+        if (!Storage::disk('private')->exists($userAction->changes)) {
+            return response()->json([]);
+        }
+
+        return response()->json(
+            json_decode(
+                Storage::disk('private')->get($userAction->changes),
+                true
+            )
+        );
     }
 }

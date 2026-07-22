@@ -40,7 +40,7 @@
 
                         <div class="col-lg-4">
                             <label class="form-label">Status</label>
-                            <input type="text" name="title" value="{{ $article->status }}" class="form-control form-control-lg" required>
+                            <input type="text" name="title" value="{{ __('Draft') }}" class="form-control form-control-lg" readonly>
                         </div>
                     </div>
                 </div>
@@ -124,7 +124,7 @@
 
                     <div class="mb-3">
                         <label class="form-label">Subject</label>
-                        <input type="text" name="a_subject" value="{{ $article->a_subject }}" class="form-control">
+                        <input type="text" name="a_subject" value="{{ $article->a_subject }}" class="form-control" readonly>
                     </div>
 
                     <div class="mb-4">

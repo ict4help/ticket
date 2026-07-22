@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('app_record_id');
             $table->string('ip');
             $table->unsignedInteger('user_id');
+            $table->string('changes')->nullable();
             $table->timestamps();
         });
     }

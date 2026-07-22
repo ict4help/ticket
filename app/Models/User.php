@@ -32,11 +32,12 @@ class User extends Authenticatable
         ];
     }
 
-    // We treat this in Listener because we use Fortify and need be changed there and we do not want that
-    /*protected static function booted(): void
+    // The login and logout we treat in Listener because we use Fortify and need be changed there and we do not want that
+    // The others records like create, edit we use the UserActionsObserver
+    protected static function booted(): void
     {
         static::observe(\App\Observers\UserActionsObserver::class);
-    }*/
+    }
 
     public function isAdmin(): bool
     {

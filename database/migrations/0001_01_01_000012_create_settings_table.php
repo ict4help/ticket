@@ -24,6 +24,8 @@ return new class extends Migration
             $table->string('logowidth', 5);
             $table->string('appversion', 45);
             $table->string('mfastatus', 45);
+            $table->string('useraction_status', 10);
+            $table->unsignedInteger('useraction_changes_length');
             $table->unsignedInteger('created_by');
             $table->unsignedInteger('updated_by');
             $table->timestamps();
@@ -43,6 +45,8 @@ return new class extends Migration
                 'cronjobstatus' => 'Disabled',
                 'appversion' => '2.1.0',
                 'mfastatus' => 'Disabled',
+                'useraction_status' => 'Enabled',
+                'useraction_changes_length' => 40,
                 'created_by' => 2,
                 'updated_by' => 2,
                 'created_at' => Now(),

@@ -24,11 +24,12 @@ class TicketService
     public static function getTicketFolder(Ticket $ticket): string
     {
         return sprintf(
-            '%s/%s/%s/%s',
+            '%s/%s/%s/%s/%s',            
             now()->format('Y'),
             now()->format('m'),
             now()->format('d'),
-            $ticket->ticket_number
+            'ticket',
+            $ticket->ticket_number,            
         );
     }
 

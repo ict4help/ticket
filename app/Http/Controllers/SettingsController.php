@@ -70,7 +70,7 @@ class SettingsController extends Controller
     public function update(Request $request, Setting $setting)
     {
         //
-        $data = $request->only(['appname', 'appstatus', 'license', 'licenseserverpath', 'appemail', 'timezone', 'cronjobstatus', 'logoheight', 'logowidth', 'appversion', 'mfastatus', 'updated_by' => Auth::user()->id]);
+        $data = $request->only(['appname', 'appstatus', 'license', 'licenseserverpath', 'appemail', 'timezone', 'cronjobstatus', 'logoheight', 'logowidth', 'appversion', 'mfastatus', 'useraction_status', 'useraction_changes_length', 'updated_by' => Auth::user()->id]);
 
         foreach ($data as $key => $value) {
             if ($setting->$key != $value) {
@@ -79,7 +79,7 @@ class SettingsController extends Controller
         }
 
         $setting->save();
-
+        
         /*$request->validate([
             'imap_host' => 'required',
             'imap_port' => 'required',

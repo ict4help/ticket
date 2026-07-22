@@ -58,7 +58,7 @@ class ArticlesController extends Controller
         }       
 
         $setting = Setting::first();
-        $aFrom = $setting->email;
+        $aFrom = $setting->appemail;
         $customers = Customer::orderBy('email')->get();
 
         $body = ArticleService::getBodyContent($article);
@@ -86,7 +86,7 @@ class ArticlesController extends Controller
         }
 
         $setting = Setting::first();
-        $aFrom = $setting->email;
+        $aFrom = $setting->appemail;
         $customers = Customer::orderBy('email')->get();
 
         $body = ArticleService::getBodyContent($article);
@@ -140,7 +140,7 @@ class ArticlesController extends Controller
         }
 
         $setting = Setting::first();
-        $aFrom = $setting->email;
+        $aFrom = $setting->appemail;
         $customers = Customer::orderBy('email')->get();
         $body = ArticleService::getBodyContent($article);
         $attachments = ArticleService::getAttachments($article);

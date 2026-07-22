@@ -32,9 +32,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
-        Event::listen(Login::class, UserLoggedIn::class);
-        Event::listen(Logout::class, UserLoggedOut::class);     
+        // No need because Laravel descover automatically and if we keep these will be recorded twice in DB
+        /*Event::listen(Login::class, UserLoggedIn::class);
+        Event::listen(Logout::class, UserLoggedOut::class);*/     
 
         $isInstalled = File::exists(storage_path('installed.lock'));
 

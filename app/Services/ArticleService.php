@@ -2,11 +2,12 @@
 
 namespace App\Services;
 
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use App\Services\TicketService;
 use App\Models\Ticket;
 use App\Models\Article;
 use App\Models\ArticleNote;
@@ -15,7 +16,7 @@ use App\Models\MailQueue;
 
 class ArticleService
 {
-    public static function getTicketFolder(Ticket $ticket): string
+    /*public static function getTicketFolder(Ticket $ticket): string
     {
         return sprintf(
             '%s/%s/%s/%s',
@@ -24,7 +25,7 @@ class ArticleService
             now()->format('d'),
             $ticket->ticket_number
         );
-    }
+    }*/
     
     public static function getBodyContent(Article $article): string
     {
@@ -65,7 +66,7 @@ class ArticleService
 
     public static function saveBody(Ticket $ticket, string $body, bool $isHtml, ?string $messageId = null): string
     {
-        $folder = self::getTicketFolder($ticket) . '/body';
+        $folder = TicketService::getTicketFolder($ticket) . '/body';
 
         $filename = $messageId
             ? md5($messageId)
@@ -82,7 +83,7 @@ class ArticleService
 
     public static function saveNoteBody(Ticket $ticket, Article $article, string $note): string
     {
-        $folder = self::getTicketFolder($ticket) . '/note/' . $article->id;
+        $folder = TicketService::getTicketFolder($ticket) . '/note/' . $article->id;
 
         $notecount = Storage::disk('private')->files($folder); //count existing notes in folder
 
@@ -135,8 +136,9 @@ class ArticleService
         if ($data['status'] === 'Draft') {
             MailQueue::where('article_id', $article->id)->delete();
         }
-
-        Log::info("Article updated: {$article->id} - T#{$article->ticket_number}");
+        Log::info("_______________________________________");
+        Log::info("Article: {$article->id} updated - Ticket: T#{$article->ticket_number}");
+        Log::info("_______________________________________");
     }
 
     public static function updateBodyContent(Article $article, string $body): void

@@ -8,7 +8,12 @@ class MailFlow extends Model
 {
     //
     protected $table = 'mail_flows';
-    protected $fillable = ['article_id', 'mail_status', 'sent_at', 'error_message'];
+    protected $fillable = ['article_id', 'mail_status', 'status'];
+
+    protected static function booted(): void
+    {
+        static::observe(\App\Observers\UserActionsObserver::class);
+    }
 
     public function article()
     {

@@ -32,8 +32,8 @@
                     </a>              
 
                     <a href="#" class="list-group-item list-group-item-action"
-                       data-target="customers">
-                        <i class="bi bi-people me-2"></i> {{ __('Customers') }}
+                       data-target="useraction">
+                        <i class="bi bi-people me-2"></i> {{ __('UserAction') }}
                     </a>
 
                     <a href="#" class="list-group-item list-group-item-action"
@@ -82,9 +82,10 @@
                             @include('setting.security')
                         </div>
 
-                        {{-- CUSTOMERS --}}
-                        <div class="settings-page d-none" id="customers">
-                            <h4 class="mb-4">{{ __('Customers') }}</h4>
+                        {{-- USERACTION --}}
+                        <div class="settings-page d-none" id="useraction">
+                            <h4 class="mb-4">{{ __('UserAction') }}</h4><hr>
+                            @include('setting.useraction')
                         </div>
 
                         {{-- ATTACHMENTS --}}

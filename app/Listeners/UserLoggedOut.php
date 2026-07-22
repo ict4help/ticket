@@ -36,10 +36,11 @@ class UserLoggedOut
 
         UserAction::create([
             'user_id' => $event->user->id,
-            'action' => 'logged in',
+            'action' => 'logged out',
             'app_table'  => 'users',
             'ip' => request()->ip(),
             'app_record_id'   => $event->user->id, // the app_record_id is the user ID in this case
+            'changes' => null,
         ]);
     }
 }

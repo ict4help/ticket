@@ -136,7 +136,7 @@
 
                 <div class="mb-3">
                     <label class="form-label">Subject</label>
-                    <input type="text" name="a_subject" value="{{ $article->a_subject }}" class="form-control">
+                    <input type="text" name="a_subject" value="{{ $article->a_subject }}" class="form-control" readonly>
                 </div>
 
                 <div class="mb-4">

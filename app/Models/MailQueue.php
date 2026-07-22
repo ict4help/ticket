@@ -10,6 +10,11 @@ class MailQueue extends Model
     protected $table = 'mail_queues';
     protected $fillable = ['article_id', 'status', 'attempts', 'available_at', 'sent_at', 'error'];
 
+    protected static function booted(): void
+    {
+        static::observe(\App\Observers\UserActionsObserver::class);
+    }
+
     public function article()
     {
         return $this->belongsTo(Article::class, 'article_id');

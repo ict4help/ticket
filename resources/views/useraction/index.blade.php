@@ -26,6 +26,7 @@
                                         <th>{{ __('App Table') }}</th>
                                         <th>{{ __('Table Rec ID') }}</th>
                                         <th>{{ __('Record IP') }}</th>
+                                        <th>{{ __('Description') }}</th>
                                         <th>{{ __('Created_at') }}</th>
                                         <th>{{ __('Options') }}</th>
                                     </tr>
@@ -39,8 +40,17 @@
                                                 <td>{!! $useraction->user['name'] ?? ''!!}</td>
                                                 <td>{{ $useraction->action }}</td>
                                                 <td>{{ $useraction->app_table }}</td>
-                                                <td>{{ $useraction->app_record_id }}</td>
+                                                <td>{{ $useraction->app_record_id }}</td>                                                
                                                 <td>{{ $useraction->ip }}</td>
+                                                <td>
+                                                    @if($useraction->changes)
+                                                        <a href="#" class="showChanges" data-url="{{ route('useraction.changes', $useraction) }}">
+                                                            {{ __('Click') }}
+                                                        </a>
+                                                    @else
+                                                        {{ __('N/A') }}
+                                                    @endif
+                                                </td>
                                                 <td>{{ $useraction->created_at }}</td>
                                                 <td>
                                                     <div class="input-group">
@@ -61,8 +71,53 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div>@include('useraction.modal')
     @else
     @endif
+
+    @push('scripts')
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const modal = new bootstrap.Modal(document.getElementById('changesModal'));
+                document.querySelectorAll('.showChanges').forEach(button => {
+                    button.addEventListener('click', function(e){
+                        e.preventDefault();
+
+                        fetch(this.dataset.url)
+                        .then(response => response.json())
+                        .then(data => {
+
+                            let html = '';
+
+                            if(data.length === 0){
+                                html = `
+                                    <tr>
+                                        <td colspan="3" class="text-center">
+                                            No changes
+                                        </td>
+                                    </tr>
+                                `;
+
+                            }else{
+
+                                data.forEach(change => {
+                                    html += `
+                                        <tr>
+                                            <td>${change.field ?? ''}</td>
+                                            <td>${change.old ?? ''}</td>
+                                            <td>${change.new ?? ''}</td>
+                                        </tr>
+                                    `;
+                                });
+                            }
+
+                            document.getElementById('changesBody').innerHTML = html;
+                            modal.show();
+                        });
+                    });
+                });
+            });
+        </script>
+    @endpush
 
 </x-app-layout>

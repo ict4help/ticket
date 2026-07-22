@@ -39,14 +39,8 @@ class QueueService
 
             Mail::send(new ArticleMail($article));
 
-            Log::info("Mail sent for Article ID:{$article->id} and T#{$article->ticket_number}");
-
-            MailFlow::create([
-                'article_id'    => $article->id,
-                'status'   => 'Sent',
-            ]);
-
-            Log::info("Mail Flow created for Article ID:{$article->id} and T#{$article->ticket_number}");
+            Log::info("_______________________________________");
+            Log::info("Mail sent for Article ID:{$article->id} and T#{$article->ticket_number}");            
 
             $mailQueue->update([
                 'status' => 'Sent',
@@ -56,6 +50,13 @@ class QueueService
             ]);
 
             Log::info("Mail Queue updated to Sent for Article ID:{$article->id} and T#{$article->ticket_number}");
+
+            MailFlow::create([
+                'article_id'    => $article->id,
+                'status'   => 'Sent',
+            ]);
+
+            Log::info("Mail Flow created for Article ID:{$article->id} and T#{$article->ticket_number}");
             Log::info("_______________________________________");
 
         } catch (\Throwable $e) {

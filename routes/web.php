@@ -84,7 +84,9 @@ Route::middleware('auth')->group(function () {
     Route::resource('useraction', 'App\Http\Controllers\UserActionsController');
     Route::post('useraction_mass_destroy', ['uses' => 'App\Http\Controllers\UserActionsController@massDestroy', 'as' => 'useraction.mass_destroy']);
     Route::get('useraction_deleteall', [App\Http\Controllers\UserActionsController::class, 'DeleteAll'])->name('useraction.DeleteAll');
+    Route::get('/useraction/{userAction}/changes', [App\Http\Controllers\UserActionsController::class, 'changes'])->name('useraction.changes');
 
+    //Artisan Commands
     Route::post('cleanup', function () {abort_unless(auth()->user()->role == 'Admin', 403); Artisan::call('optimize:clear'); return back()->with('success', 'Laravel cache cleared successfully.');})->name('artisan.cleanup');
 
     Route::post('cleanup', function () {abort_unless(auth()->user()->role == 'Admin', 403); Artisan::call('optimize:clear');
