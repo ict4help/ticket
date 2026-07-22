@@ -32,10 +32,11 @@ class User extends Authenticatable
         ];
     }
 
-    protected static function booted(): void
+    // We treat this in Listener because we use Fortify and need be changed there and we do not want that
+    /*protected static function booted(): void
     {
         static::observe(\App\Observers\UserActionsObserver::class);
-    }
+    }*/
 
     public function isAdmin(): bool
     {
