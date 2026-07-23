@@ -32,6 +32,8 @@ class DatabaseSeeder extends Seeder
             'role' => 'Agent',
             'email' => 'agent@admin.com',
             'password' => Hash::make('agent123456'),
+            'created_by' => 2,
+            'updated_by' => 2,
         ]);
 
         User::factory()->create([
@@ -39,6 +41,8 @@ class DatabaseSeeder extends Seeder
             'role' => 'User',
             'email' => 'user@admin.com',
             'password' => Hash::make('user123456'),
+            'created_by' => 2,
+            'updated_by' => 2,
         ]);
 
         // Create other users for test if needed

@@ -1,1 +1,1 @@
-<img src="{{url('logo.png')}}" alt="TMS">
+<img src="{{route('getLogo', 'logo.png')}}" alt="TMS">

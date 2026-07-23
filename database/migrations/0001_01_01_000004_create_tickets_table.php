@@ -19,8 +19,8 @@ return new class extends Migration
             $table->string('title'); //Mail Subject
             $table->string('customer', 100); //Sender email
             $table->unsignedInteger('owner'); //User ID
-            $table->unsignedInteger('created_by')->default(2);
-            $table->unsignedInteger('updated_by')->default(2);
+            $table->unsignedInteger('created_by');
+            $table->unsignedInteger('updated_by');
             $table->timestamps();
         });
     }

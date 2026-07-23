@@ -212,7 +212,7 @@ class ImapService
             'ticket_id'      => $ticket->id,
             'ticket_number'  => $ticket->ticket_number,
 
-            'status'  => 'New',
+            'status'  => 'Received',
 
             'a_from'     => $message->getFrom()->first()?->mail,
             'a_to'       => $this->addressList($message->getTo()),

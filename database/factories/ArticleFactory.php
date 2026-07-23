@@ -20,8 +20,6 @@ class ArticleFactory extends Factory
         
         $bodyPath = ArticleService::saveBody($ticket, $body, true);
 
-        $direction = fake()->randomElement(['Outgoing', 'Internal']);
-
         $direction = fake()->randomElement(['Incoming', 'Outgoing', 'Internal']);
 
         switch ($direction) {
@@ -33,6 +31,7 @@ class ArticleFactory extends Factory
                 $to   = 'tms@example.com';
                 $cc   = null;
                 $bcc  = null;
+                $status  = 'Received';
 
                 break;
 
@@ -43,6 +42,7 @@ class ArticleFactory extends Factory
                 $to   = $ticket->customer;
                 $cc   = null;
                 $bcc  = null;
+                $status  = fake()->randomElement(['Draft', 'Send ']);
 
                 break;
 
@@ -57,6 +57,7 @@ class ArticleFactory extends Factory
                 $to   = $staffEmail;
                 $cc   = null;
                 $bcc  = null;
+                $status  = fake()->randomElement(['Draft', 'Send ']);
 
                 break;
         }
@@ -83,7 +84,7 @@ class ArticleFactory extends Factory
 
             'mail_date'      => fake()->dateTimeBetween('-30 days', 'now'),
 
-            'status'         => fake()->randomElement(['Draft', 'Send ']),
+            'status'         => $status,
 
             'created_by'     => 2,
             'updated_by'     => 2,
