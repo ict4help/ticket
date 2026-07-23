@@ -1,1 +1,0 @@
-<img src="{{url('logo_xs.png')}}" class="rounded">

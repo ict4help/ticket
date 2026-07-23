@@ -24,7 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withCommands([
-        __DIR__.'/app/Console/Commands',  // 👈 auto-load everything in Commands folder
+        __DIR__.'/..app/Console/Commands',  // 👈 auto-load everything in Commands folder
         // add other command classes here...
     ])
     ->withExceptions(function (Exceptions $exceptions): void {

@@ -25,11 +25,13 @@
                         </div>
                     </div>
 
+                    @if($appSetting->mfastatus == 'Enabled')
                     <div class="col-md-4 col-sm-12 p-4 sm:p-8 bg-white shadow sm:rounded-lg">
                         <div class="max-w-xl">
-                            @include('profile.QR')
+                            @include('profile.2FA')
                         </div>
                     </div>
+                    @endif
 
                     <div class="col-md-4 col-sm-12 p-4 sm:p-8 bg-white shadow sm:rounded-lg">
                         <div class="max-w-xl">

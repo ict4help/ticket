@@ -4,6 +4,11 @@
 	    @include('containers.user_online')
 	</x-slot:right>
 
+    @php
+        $currentVersion = \App\Helpers\AppVersionHelper::getAppVersion();
+        $updateCheck  = \App\Helpers\AppVersionHelper::getRemoteVersion();
+    @endphp
+
 <div class="row justify-content-center py-2 p-2">
 
     <form action="{{ route('setting.update', $setting->id) }}" method="POST" enctype="multipart/form-data">
@@ -37,8 +42,11 @@
                     </a>
 
                     <a href="#" class="list-group-item list-group-item-action"
-                       data-target="attachments">
-                        <i class="bi bi-paperclip me-2"></i> {{ __('Attachments') }}
+                       data-target="update">
+                        <i class="bi bi-paperclip me-2"></i> {{ __('Update') }}
+                        @if ($updateCheck['latest_version'] > $updateCheck['client_version'])
+                        🔔
+                        @endif
                     </a>
 
                     <a href="#" class="list-group-item list-group-item-action"
@@ -88,9 +96,10 @@
                             @include('setting.useraction')
                         </div>
 
-                        {{-- ATTACHMENTS --}}
-                        <div class="settings-page d-none" id="attachments">
-                            <h4 class="mb-4">{{ __('Attachments') }}</h4>
+                        {{-- UPDATE --}}
+                        <div class="settings-page d-none" id="update">
+                            <h4 class="mb-4">{{ __('Update') }}</h4><hr>
+                            @include('setting.update')
                         </div>
 
                         {{-- NOTIFICATIONS --}}
@@ -100,7 +109,8 @@
 
                         {{-- MAINTENANCE --}}
                         <div class="settings-page d-none" id="maintenance">
-                            <h4 class="mb-4">{{ __('Maintenance') }}</h4>
+                            <h4 class="mb-4">{{ __('Maintenance') }}</h4><hr>
+                            @include('setting.maintenance')
                         </div>
 
                         {{-- ABOUT --}}
@@ -140,6 +150,56 @@
 	    });
 	});
 	</script>
+
+    <!-- Check the License -->
+    <script>
+        const currentLocale = "{{ app()->getLocale() }}"; // Blade passes Laravel's current locale
+
+        document.getElementById('check-license-btn').addEventListener('click', function () {
+            fetch("{{ route('license.check') }}")
+            // console.log(window.location.pathname)
+                .then(res => res.json().then(data => ({ status: res.status, body: data })))
+                .then(({ status, body }) => {
+                    const el = document.getElementById('license-result');
+
+                    // Format date if available
+                    const formatDate = (dateStr) => {
+                        try {
+                            const date = new Date(dateStr);
+                            return new Intl.DateTimeFormat(currentLocale, {
+                                year: 'numeric',
+                                month: 'long',
+                                day: 'numeric'
+                            }).format(date);
+                        } catch (e) {
+                            return dateStr;
+                        }
+                    };
+
+                    if (status === 200 && body.status === 'Active') {
+                        let message = `<span class="text-success">${body.message ?? '✅ {!! __('✅ License is Active') !!}'}</span>`;
+
+                        if (body.expired) {
+                            message = `<span class="text-danger">{!! __('❌ The license has expired on ') !!} ${formatDate(body.end_date)}</span>`;
+                        } else if (body.expiring_soon) {
+                            message += `<br><span class="text-warning">{!! __('⚠️ The license expire soon on ') !!}: ${formatDate(body.end_date)}</span>`;
+                        } else if (body.end_date) {
+                            message += `<br>{!! __('⚠️ The license is valid until ') !!}: ${formatDate(body.end_date)}`;
+                        }
+
+                        el.innerHTML = message;
+                    } else if (status === 404 && body.status === 'Inactive') {
+                        el.innerHTML = `<span class="text-danger">${body.message ?? '{!! __('❌ License is Invalid') !!}'}</span>`;
+                    } else {
+                        el.innerHTML = `<span class="text-danger">${body.message ?? '{!! __('❌ Invalid license or server error') !!}'}</span>`;
+                    }
+                })
+                .catch(() => {
+                    document.getElementById('license-result').innerHTML =
+                        `<span class="text-danger">{!! __('❌ Error checking license. Try again.') !!}</span>`;
+                });
+        });
+    </script>
 
 	@endpush
 

@@ -31,7 +31,7 @@
         <!-- Logo -->
         <div class="mb-4 text-center">
             <a href="{{ url('/') }}">
-                <x-application-logo-sm />
+                <x-application-logo-a-sm />
             </a>
         </div>
 

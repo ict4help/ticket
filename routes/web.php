@@ -14,6 +14,9 @@ Route::get('/registration-message', function () {
     return view('registration-message');
 });
 
+Route::get('/getLogo/{file}', 'App\Http\Controllers\FilesController@getLogo')->name('getLogo');
+Route::get('/getIcon/{file}', 'App\Http\Controllers\FilesController@getIcon')->name('getIcon');
+
 Route::prefix('install')->group(function() {
     Route::get('/', [App\Http\Controllers\InstallationsController::class, 'welcome'])->name('install.welcome');
     Route::get('/step', [App\Http\Controllers\InstallationsController::class, 'step'])->name('install.step');
@@ -39,6 +42,14 @@ Route::middleware('auth')->group(function () {
     //Setting
     Route::resource('setting', 'App\Http\Controllers\SettingsController');
     Route::post('/admin/maintenance-toggle', [App\Http\Controllers\SettingsController::class, 'toggleMaintenance'])->name('admin.maintenance.toggle');
+    Route::get('/license-check', [App\Http\Controllers\SettingsController::class, 'licenseCheck'])->name('license.check'); // For some reason license/check is not working
+    Route::post('/update/import', [App\Http\Controllers\SettingsController::class, 'importUpdate'])->name('update.import');
+    Route::get('/update/logs', [App\Http\Controllers\SettingsController::class, 'showUpdateLogs'])->name('update.logs');
+    Route::post('/run-update-cleanup', [App\Http\Controllers\SettingsController::class, 'runUpdateCleanup'])->name('run.updateCleanup');
+    Route::post('/run-larave-logs', [App\Http\Controllers\SettingsController::class, 'laravelLogs'])->name('run.laravelLogs');
+    Route::post('/run-artisan-commands', [App\Http\Controllers\SettingsController::class, 'runArtisanCommands'])->name('run.runArtisanCommands');
+    Route::post('/run-all-cleanup-commands', [App\Http\Controllers\SettingsController::class, 'runAllCleanupCommands'])->name('run.runAllCleanupCommands');
+    Route::get('/update/download', [App\Http\Controllers\SettingsController::class, 'downloadZip'])->name('update.download');
 
     //Email
     Route::post('/emails/fetch', function () {Artisan::call('tickets:fetch-emails'); return back()->with('success', 'Fetch emails executed.');})->name('emails.fetchAll');
@@ -87,8 +98,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/useraction/{userAction}/changes', [App\Http\Controllers\UserActionsController::class, 'changes'])->name('useraction.changes');
 
     //Artisan Commands
-    Route::post('cleanup', function () {abort_unless(auth()->user()->role == 'Admin', 403); Artisan::call('optimize:clear'); return back()->with('success', 'Laravel cache cleared successfully.');})->name('artisan.cleanup');
-
+    // Route::post('cleanup', function () {abort_unless(auth()->user()->role == 'Admin', 403); Artisan::call('optimize:clear'); return back()->with('success', 'Laravel cache cleared successfully.');})->name('artisan.cleanup');
     Route::post('cleanup', function () {abort_unless(auth()->user()->role == 'Admin', 403); Artisan::call('optimize:clear');
         // Delete all log files
         /*foreach (File::glob(storage_path('logs/*.log')) as $log) {
@@ -97,6 +107,6 @@ Route::middleware('auth')->group(function () {
         foreach (File::glob(storage_path('logs/*.log')) as $log) {
             file_put_contents($log, ''); // Delete only the logs
         }
-        return back()->with('success', 'Laravel cache and logs cleared successfully.');})->name('artisan.cleanup');});
+        return back()->with('success', 'Application cache and logs cleared successfully.');})->name('artisan.cleanup');});
 
 require __DIR__.'/auth.php';

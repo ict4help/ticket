@@ -1,0 +1,1 @@
+<img src="{{route('getLogo', 'logo_a_sm.png')}}" class="rounded" alt="TMS">

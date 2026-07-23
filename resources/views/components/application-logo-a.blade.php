@@ -1,0 +1,2 @@
+<!-- <img height="{{$logoHeight}}" width="{{$logoWidth}}" src="{{route('getLogo', 'logo_a_sm.png')}}" alt="TMS"> -->
+<img style="width: {{ $logoWidth }}px; height: {{ $logoHeight }}px;" src="{{route('getLogo', 'logo_a_sm.png')}}" alt="TMS">

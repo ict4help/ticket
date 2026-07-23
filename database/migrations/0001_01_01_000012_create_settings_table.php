@@ -20,12 +20,11 @@ return new class extends Migration
             $table->string('appemail', 45);
             $table->string('timezone', 45);
             $table->string('cronjobstatus', 10);
-            $table->string('logoheight', 5);
-            $table->string('logowidth', 5);
+            $table->unsignedInteger('logoheight');
+            $table->unsignedInteger('logowidth');
             $table->string('appversion', 45);
             $table->string('mfastatus', 45);
             $table->string('useraction_status', 10);
-            $table->unsignedInteger('useraction_changes_length');
             $table->unsignedInteger('created_by');
             $table->unsignedInteger('updated_by');
             $table->timestamps();
@@ -38,15 +37,14 @@ return new class extends Migration
                 'appstatus' => 'Active',
                 'license' => '0',
                 'licenseserverpath' => 'http://pms.allinsidemarket.eu',
-                'logoheight' => '40',
-                'logowidth' => '40',
+                'logoheight' => 40,
+                'logowidth' => 40,
                 'appemail' => 'tms@localhost.com',
                 'timezone' => 'UTC',
                 'cronjobstatus' => 'Disabled',
                 'appversion' => '2.1.0',
                 'mfastatus' => 'Disabled',
                 'useraction_status' => 'Enabled',
-                'useraction_changes_length' => 40,
                 'created_by' => 2,
                 'updated_by' => 2,
                 'created_at' => Now(),

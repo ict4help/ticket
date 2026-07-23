@@ -3,7 +3,7 @@
 
         <!-- Logo -->
         <a class="navbar-brand ms-2" href="{{ route('dashboard.index') }}">
-            <x-application-logo-xs />
+            <x-application-logo-a />
         </a>     
 
         <!-- Hamburger -->
@@ -145,7 +145,7 @@
                                 <form action="{{ route('artisan.cleanup') }}" method="POST">
                                     @csrf
                                     <button type="submit" class="dropdown-item">
-                                        {{ __('Artisan Cleanup') }}
+                                        {{ __('Apllication Cleanup') }}
                                     </button>
                                 </form>
                             </li>

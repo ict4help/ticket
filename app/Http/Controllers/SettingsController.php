@@ -64,13 +64,22 @@ class SettingsController extends Controller
         $setting = Setting::findOrFail($id);
         $timezones = Timezone::orderBy('zone', 'asc')->get();
 
-        return view('setting.edit', compact('setting', 'timezones'));
+        $updateLogFile = storage_path('logs/update.log');        
+
+        if (!file_exists($updateLogFile)) {
+            $updatelogs = ['N/A'];
+        } else {
+            // Read last 100 lines for performance
+            $updatelogs = array_reverse(array_filter(array_slice(file($updateLogFile), -100)));
+        }
+
+        return view('setting.edit', compact('setting', 'timezones', 'updatelogs'));
     }
 
     public function update(Request $request, Setting $setting)
     {
         //
-        $data = $request->only(['appname', 'appstatus', 'license', 'licenseserverpath', 'appemail', 'timezone', 'cronjobstatus', 'logoheight', 'logowidth', 'appversion', 'mfastatus', 'useraction_status', 'useraction_changes_length', 'updated_by' => Auth::user()->id]);
+        $data = $request->only(['appname', 'appstatus', 'license', 'licenseserverpath', 'appemail', 'timezone', 'cronjobstatus', 'logoheight', 'logowidth', 'appversion', 'mfastatus', 'useraction_status', 'updated_by' => Auth::user()->id]);
 
         foreach ($data as $key => $value) {
             if ($setting->$key != $value) {
@@ -195,10 +204,10 @@ class SettingsController extends Controller
             
             return response()->json([
                 'status' => 'Inactive',
-                'message' => __('messages.license_invalid', [
+                'message' => __('❌ License is <strong>Invalid</strong>', [
                     'status' => $result['status'] ?? 'Unknown',
                     // 'message' => $result['message'] ?? 'License is not valid or expired.'
-                    'message' => $result['message'] ?? __('messages.license_invalid_default'),
+                    'message' => $result['message'] ?? __('❌ License is <strong>Invalid</strong>'),
                     'expired' => null,
                     'expiring_soon' => null,
                 ]),
@@ -208,7 +217,7 @@ class SettingsController extends Controller
         return response()->json([
             'status' => 'Active',
             'license_key' => $result['license_key'] ?? null,
-            'message' => __('messages.license_active', ['license' => $result['license_key']]),
+            'message' => __('✅ License is <strong>Active</strong>', ['license' => $result['license_key']]),
             'end_date' => $result['end_date'] ?? null,
             'expired' => $isExpired,
             'expiring_soon' => $isExpiringSoon,
@@ -222,11 +231,11 @@ class SettingsController extends Controller
             return back()->withErrors(['license' => '❌ License is not valid or inactive.']);
         }
 
-        Request::validate([
+        $request->validate([
             'update_file' => 'required|file|mimes:zip|max:51200',
         ]);
 
-        $zipFile = Request::file('update_file');
+        $zipFile = $request->file('update_file');
         $zipPath = storage_path('app/updates/update.zip');
         $extractPath = storage_path('app/updates/temp');
         $backupPath = storage_path('app/updates/backup_' . date('Ymd_His') . '.zip');
@@ -287,9 +296,6 @@ class SettingsController extends Controller
 
             \Illuminate\Support\Facades\File::copyDirectory($extractPath, base_path());
 
-            // We push the migration in case are new tables in the update package
-            Artisan::call('migrate', ['--force' => true]);
-
             // Composer dump-autoload
             exec('composer dump-autoload');
 
@@ -298,8 +304,8 @@ class SettingsController extends Controller
             \Illuminate\Support\Facades\File::delete($zipPath);
 
             // Save new version in DB
-            $maxId = DB::table('settings')->max('id');
-            DB::table('settings')->where('id', $maxId)->update(
+            $maxId = Setting::max('id');
+            Setting::where('id', $maxId)->update(
                 ['appversion' => $versionInZip]
             );
 
@@ -373,8 +379,8 @@ class SettingsController extends Controller
             $zip->close();
 
             // Restore previous version in DB
-            $maxId = DB::table('settings')->max('id');
-            DB::table('settings')->where('id', $maxId)->update(
+            $maxId = Setting::max('id');
+            Setting::where('id', $maxId)->update(
                 ['appversion' => $versionToRestore]
             );
 
@@ -406,16 +412,8 @@ class SettingsController extends Controller
             $logs = array_reverse(array_filter(array_slice(file($logFile), -100)));
         }
 
-        return view('settings.update-logs', compact('logs'));
-    }
-
-    public function runCleanup(Request $request)
-    {
-        Artisan::call('run:updatecleanup');
-        Artisan::call('run:artisancommands');
-
-        return back()->with('success', '✅ Cleanup completed successfully.');
-    }
+        return view('setting.update-logs', compact('logs'));
+    }    
 
     public function downloadZip()
     {
@@ -431,7 +429,7 @@ class SettingsController extends Controller
         // dd($licenseServerPath);
 
         // This should point to the ZIP file
-        $zipUrl = $licenseServerPath . "/download/attendance/update_attendance_{$version['latest_version']}.zip";
+        $zipUrl = $licenseServerPath . "/download/tms/update_tms_{$version['latest_version']}.zip";
         // dd($zipUrl);
 
         // Send POST request with license key and app version
@@ -458,7 +456,7 @@ class SettingsController extends Controller
                 abort(404, 'Update ZIP not found.');
             }
 
-            $filename = "update_attendance_{$version['latest_version']}.zip";
+            $filename = "update_tms_{$version['latest_version']}.zip";
             // dd(substr($response->body(), 0, 200));
 
             return response($response->body(), 200)
@@ -467,5 +465,35 @@ class SettingsController extends Controller
         } catch (\Exception $e) {
             abort(404, 'Failed to fetch update file.');
         }
+    }
+
+    public function runUpdateCleanup(Request $request)
+    {
+        Artisan::call('run:updatecleanup');
+
+        return back()->with('success', '✅ Cleanup completed successfully.');
+    }
+
+    public function runLaravelLogs(Request $request)
+    {
+        Artisan::call('run:laravellogscleanup');
+
+        return back()->with('success', '✅ Cleanup completed successfully.');
+    }
+
+    public function runArtisanCommands(Request $request)
+    {
+        Artisan::call('run:artisancommands');
+
+        return back()->with('success', '✅ Cleanup completed successfully.');
+    }
+
+    public function runAllCleanupCommands(Request $request)
+    {
+        Artisan::call('run:updatecleanup');
+        Artisan::call('run:laravellogscleanup');
+        Artisan::call('run:artisancommands');
+
+        return back()->with('success', '✅ Cleanup completed successfully.');
     }
 }

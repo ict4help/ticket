@@ -52,7 +52,7 @@ const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstra
 </script>
 
 <script>
-    const timezone = @json($setting->timezone ?? 'UTC');
+    const timezone = @json($appSetting->timezone ?? 'UTC');
 
     function updateClock() {
         const now = new Date();

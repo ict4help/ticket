@@ -47,9 +47,13 @@ class AppServiceProvider extends ServiceProvider
             if (Schema::hasTable('settings')) {
                 $appSetting = Setting::orderBy('id', 'desc')->first();
                 $appStatus = $appSetting->appstatus ?? 'Disabled';
+                $logoHeight = $appSetting->logoheight;
+                $logoWidth = $appSetting->logowidth;
             }else{
                 $appSetting = null;
                 $appStatus = null;
+                $logoHeight = 40;
+                $logoWidth = 40;
             }
 
             if (Schema::hasTable('users')) {
@@ -86,16 +90,20 @@ class AppServiceProvider extends ServiceProvider
         else {
             $appSetting = null;
             $appStatus = null;
+            $logoHeight = 40;
+            $logoWidth = 40;
             $usersOnlineStatus = null;
             $appSetting = null;
             $mailQueues = null;
             $mailQueueCount = null;
-            $ticketFilters = null;
+            $ticketFilters = null;            
         }
 
         View::share('isInstalled', $isInstalled);
         View::share('appSetting', $appSetting);
         View::share('appStatus', $appStatus);
+        View::share('logoHeight', $logoHeight);
+        View::share('logoWidth', $logoWidth);
         View::share('usersOnlineStatus', $usersOnlineStatus);
         View::share('mailQueues', $mailQueues);
         View::share('mailQueueCount', $mailQueueCount);
