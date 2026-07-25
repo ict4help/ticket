@@ -1,0 +1,131 @@
+<?php
+
+namespace App\Services;
+
+use Illuminate\Support\Facades\Storage;
+use App\Models\Article;
+
+class ArticleFilterService
+{
+	//
+	public function articles(array $filters)
+	{
+	    $query = Article::query()->with(['notes']);
+
+	    $query->when($filters['date_from'] ?? null, function ($q, $value) {
+	        $q->whereDate('created_at', '>=', $value);
+	    });
+
+	    $query->when($filters['date_to'] ?? null, function ($q, $value) {
+	        $q->whereDate('created_at', '<=', $value);
+	    });
+
+	    $query->when($filters['ticket_id'] ?? null, function ($q, $value) {
+	        $q->where('ticket_id', 'like', "%{$value}%");
+	    });
+
+	    $query->when($filters['ticket_number'] ?? null, function ($q, $value) {
+	        $q->where('ticket_number', 'like', "%{$value}%");
+	    });
+
+	    $query->when($filters['a_from'] ?? null, function ($q, $value) {
+	        $q->where('a_from', 'like', "%{$value}%");
+	    });
+
+	    $query->when($filters['a_to'] ?? null, function ($q, $value) {
+	        $q->where('a_to', 'like', "%{$value}%");
+	    });
+
+	    $query->when($filters['a_cc'] ?? null, function ($q, $value) {
+	        $q->where('a_cc', $value);
+	    });
+
+	    $query->when($filters['a_bcc'] ?? null, function ($q, $value) {
+	        $q->where('a_bcc', $value);
+	    });
+
+	    $query->when($filters['a_subject'] ?? null, function ($q, $value) {
+	        $q->where('a_subject', $value);
+	    });
+
+	    /*$query->when($filters['a_body'] ?? null, function ($q, $value) {
+	        $q->where('a_body', '>=', $value);
+	    });*/
+
+	    $query->when($filters['a_body'] ?? null, function ($q, $value) {
+		    $ids = $this->searchInStorage($q, 'a_body', $value);
+		    $q->whereIn('id', $ids);
+		});
+
+	    $query->when($filters['direction'] ?? null, function ($q, $value) {
+	        $q->where('direction', '<=', $value);
+	    });
+
+	    $query->when($filters['message_id'] ?? null, function ($q, $value) {
+	        $q->where('message_id', '<=', $value);
+	    });
+
+	    $query->when($filters['in_reply_to'] ?? null, function ($q, $value) {
+	        $q->where('in_reply_to', '<=', $value);
+	    });
+
+	    $query->when($filters['references'] ?? null, function ($q, $value) {
+	        $q->where('references', '<=', $value);
+	    });
+
+	    $query->when($filters['mail_date'] ?? null, function ($q, $value) {
+	        $q->whereDate('mail_date', '<=', $value);
+	    });
+
+	    $query->when($filters['status'] ?? null, function ($q, $value) {
+	        $q->where('status', '<=', $value);
+	    });
+
+	    $query->when($filters['created_by'] ?? null, function ($q, $value) {
+	        $q->where('created_by', '<=', $value);
+	    });
+
+	    $query->when($filters['updated_by'] ?? null, function ($q, $value) {
+	        $q->where('updated_by', '<=', $value);
+	    });
+
+	    $query->latest();
+
+	    
+	    $hasFilters = collect($filters)->filter(function ($value) {
+	        return $value !== null && $value !== '';
+	    })->isNotEmpty();
+
+	    // If no filter then show only last 50 records
+	    if (! $hasFilters) {
+	        $query->limit(50);
+	    }
+
+	    return $query->get();
+	}
+
+	protected function searchInStorage($query, string $column, string $text)
+	{
+	    $ids = [];
+
+	    foreach ((clone $query)->select('id', $column)->cursor() as $row) {
+
+	        if (!$row->$column) {
+	            continue;
+	        }
+
+	        if (!Storage::disk('private')->exists($row->$column)) {
+	            continue;
+	        }
+
+	        $content = strip_tags(Storage::disk('private')->get($row->$column));
+
+	        if (stripos($content, $text) !== false) {
+	            $ids[] = $row->id;
+	        }
+
+	    }
+
+	    return $ids;
+	}
+}

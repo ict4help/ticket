@@ -6,7 +6,7 @@
             </div>
             <div class="card-body">
                 <div class="row justify-content-center p-3">
-                    <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($myDraftAricles) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
+                    <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($myDraftArticles) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
                         <thead>
                             <tr class="text-bg-secondary">
                                 <th>{{ __('ID') }}</th>
@@ -21,13 +21,13 @@
                         </thead>
                         
                         <tbody>
-                            @if (count($myDraftAricles) > 0)
-                                @foreach($myDraftAricles as $article)
+                            @if (count($myDraftArticles) > 0)
+                                @foreach($myDraftArticles as $article)
                                     <tr>
                                         <td>{{ $article->id }}</td>
-                                        <td>{{ $article->ticket_number }}</td>
+                                        <td><a href="{{ route('ticket.show', $article->ticket_id) }}">{{ $article->ticket_number }}</a></td><
                                         <td>{{ $article->status }}</td>
-                                        <td>{{ $article->a_subject }}</td>
+                                        <td>{{ \Illuminate\Support\Str::limit($article->a_subject, 50, '…') }}</td>
                                         <td>{{ $article->a_to }}</td>
                                         <td>{!! $article->ticket->assignedOwner['name'] ?? ''!!}</td>
                                         <td>{!! $article->createdBy['name'] ?? ''!!}</td>

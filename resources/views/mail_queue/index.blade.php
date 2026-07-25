@@ -28,34 +28,35 @@
                                         <th>{{ __('Sent At') }}</th>
                                         <th>{{ __('Error') }}</th>
                                         <th>{{ __('Customer') }}</th>
-                                        <th>{{ __('Owner') }}</th>
+                                        <th>{{ __('Created By') }}</th>
                                         <th>{{__('Options') }}</th>
                                     </tr>
                                 </thead>
                                 
                                 <tbody>
                                     @if (count($mailQueues) > 0)
-                                        @foreach($mailQueues as $mailQueue)
+                                        @foreach($mailQueues as $mailqueue)
                                             <tr>
-                                                <td>{{ $mailQueue->id }}</td>
-                                                <td><a href="{{ route('ticket.show', [$mailQueue->article->ticket_id]) }}">{{ $mailQueue->article->ticket_number }}</a></td>
+                                                <td>{{ $mailqueue->id }}</td>
+                                                <td><a href="{{ route('ticket.show', [$mailqueue->article->ticket_id]) }}">{{ $mailqueue->article->ticket_number }}</a></td>
                                                 <td>
-                                                    <a href="{{ route('article.show', [$mailQueue->article_id]) }}"> {{ $mailQueue->article_id }}</a>
+                                                    <a href="{{ route('article.show', [$mailqueue->article_id]) }}"> {{ $mailqueue->article_id }}</a>
                                                 </td>
-                                                <td>{{ $mailQueue->status }}</td>
-                                                <td>{{ $mailQueue->attempts }}</td>
-                                                <td>{{ $mailQueue->available_at }}</td>
-                                                <td>{{ $mailQueue->sent_at }}</td>
-                                                <td>{{ $mailQueue->error }}</td>
-                                                <td>{!! $mailQueue->article->ticket->customer ?? ''!!}</td>
-                                                <td>{!! $mailQueue->article->ticket->assignedOwner['name'] ?? ''!!}</td>
+                                                <td>{{ $mailqueue->status }}</td>
+                                                <td>{{ $mailqueue->attempts }}</td>
+                                                <td>{{ $mailqueue->available_at }}</td>
+                                                <td>{{ $mailqueue->sent_at }}</td>
+                                                <td>{{ $mailqueue->error }}</td>
+                                                <td>{!! $mailqueue->article->ticket->customer ?? ''!!}</td>
+                                                <td>{!! $mailqueue->createdBy['name'] ?? ''!!}</td>
                                                 <td class="text-center">
-                                                    <form method="POST" action="{{ route('mail.sendArticle', [$mailQueue->article]) }}" class="m-0">
+                                                    <form method="POST" action="{{ route('mailqueue.sendArticle', [$mailqueue->article]) }}" class="d-inline">
                                                         @csrf
                                                         <button type="submit" class="btn btn-sm btn-info">
                                                             Send
                                                         </button>
                                                     </form>
+                                                    <x-table.group.delete :model="$mailqueue" route="mailqueue" />
                                                 </td>
                                             </tr>
                                         @endforeach

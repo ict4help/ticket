@@ -31,6 +31,18 @@
                     </a>
                 </li>
 
+                <li class="nav-item">
+                    <a href="{{ route('article.index') }}" class="nav-link {{ request()->routeIs('article.*') ? 'active fw-semibold' : '' }}">
+                        {{ __('Articles') }}
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="{{ route('note.index') }}" class="nav-link {{ request()->routeIs('note.*') ? 'active fw-semibold' : '' }}">
+                        {{ __('Notes') }}
+                    </a>
+                </li>
+
                 @if(Auth::user()->role == 'Admin' OR Auth::user()->role == 'Agent')
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('mailqueue.*') ? 'active fw-semibold' : '' }}" href="{{ route('mailqueue.index') }}">
@@ -61,10 +73,29 @@
                         </a>
                     </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('ticketfilter.*') ? 'active fw-semibold' : '' }}" href="{{ route('ticketfilter.index') }}">
-                            {{ __('Filters') }}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-funnel"></i> {{ __('Filters') }}
                         </a>
+                        <ul class="dropdown-menu">
+                            <div class="d-flex justify-content-between align-items-center px-3 py-2">
+                                <li>
+                                    <a class="nav-link {{ request()->routeIs('filterticketMain.*') ? 'active fw-semibold' : '' }}" href="{{ route('filter.filterticketMain') }}">
+                                        {{ __('Ticket') }}
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="nav-link {{ request()->routeIs('filterarticleMain.*') ? 'active fw-semibold' : '' }}" href="{{ route('filter.filterarticleMain') }}">
+                                        {{ __('Article') }}
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="nav-link {{ request()->routeIs('filternoteMain.*') ? 'active fw-semibold' : '' }}" href="{{ route('filter.filternoteMain') }}">
+                                        {{ __('Note') }}
+                                    </a>
+                                </li>
+                            </div>
+                        </ul>                       
                     </li>
 
                     <li class="nav-item dropdown">
@@ -73,15 +104,15 @@
                         </a>
 
                         <ul class="dropdown-menu">
-                            @forelse($ticketFilters as $filter)
+                            @forelse($filters as $filter)
                                 <div class="d-flex justify-content-between align-items-center px-3 py-2">
                                     <li>
                                         <a class="dropdown-item"
-                                           href="{{ route('ticketfilter.show', $filter) }}">
+                                           href="{{ route('filter.show', $filter) }}">
                                             {{ $filter->name }}
                                         </a>
                                     </li>
-                                    <x-table.group.delete :model="$filter" route="ticketfilter" compact />
+                                    <x-table.group.delete :model="$filter" route="filter" compact />
                                 </div>
                             @empty
                                 <li>

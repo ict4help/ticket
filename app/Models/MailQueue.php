@@ -8,7 +8,7 @@ class MailQueue extends Model
 {
     //
     protected $table = 'mail_queues';
-    protected $fillable = ['article_id', 'status', 'attempts', 'available_at', 'sent_at', 'error'];
+    protected $fillable = ['article_id', 'status', 'attempts', 'available_at', 'sent_at', 'error', 'created_by'];
 
     protected static function booted(): void
     {
@@ -18,5 +18,10 @@ class MailQueue extends Model
     public function article()
     {
         return $this->belongsTo(Article::class, 'article_id');
+    }
+
+    public function createdBy()
+    {
+        return $this->belongsTo(User::class, 'created_by');
     }
 }

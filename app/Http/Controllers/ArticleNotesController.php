@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Services\ArticleService;
 use App\Models\ArticleNote;
+use App\Models\Ticket;
 use App\Models\Article;
 
 
@@ -16,6 +17,11 @@ class ArticleNotesController extends Controller
     public function index()
     {
         //
+        $notesMine = ArticleNote::mine();
+        $articleNotes = $notesMine->latest('updated_at')->take(10)->get();
+        $notes = $notesMine->get();
+
+        return view('note.index', compact('notes', 'articleNotes'));
     }
 
     /**
@@ -31,14 +37,18 @@ class ArticleNotesController extends Controller
      */
     public function store(Request $request, Ticket $ticket, Article $article)
     {
+        $ticket = Ticket::where('id', $request->ticketID)->first();
+        $article = Article::where('ticket_id', $request->ticketID)->first();
+        $note = $request->input('a_note');
+        
         // 1. Create the note first to get an ID
-        $note = ArticleNote::create(['article_id' => $article->id]);
+        $noteDB = ArticleNote::create(['article_id' => $request->articleID, 'a_note' => $note, 'created_by' => auth()->id(), 'updated_by' => auth()->id()]);
 
         // 2. Save the body to storage
-        $path = ArticleService::saveNoteBody($ticket, $article, $note, $request->input('a_note'));
+        $path = ArticleService::saveNoteBody($ticket, $article, $note);
 
         // 3. Save the path in the database
-        $note->update(['a_note' => $path]);
+        $noteDB->update(['a_note' => $path]);
 
         return back()->with('success', 'Note added successfully.');
     }

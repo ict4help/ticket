@@ -20,8 +20,23 @@ class ArticleNote extends Model
         static::observe(\App\Observers\UserActionsObserver::class);
     }
 
+    public function scopeMine($query)
+    {
+        return $query->where('created_by', auth()->id());
+    } 
+
     public function article()
     {
         return $this->belongsTo(Article::class, 'article_id');
+    }
+
+    public function createdBy()
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function updatedBy()
+    {
+        return $this->belongsTo(User::class, 'updated_by');
     }
 }

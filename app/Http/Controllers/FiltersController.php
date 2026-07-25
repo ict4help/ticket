@@ -1,0 +1,128 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use App\Services\TicketFilterService;
+use App\Services\ArticleFilterService;
+use App\Services\NoteFilterService;
+use App\Models\Ticket;
+use App\Models\Filter;
+use App\Models\Article;
+use App\Models\ArticleNote;
+use App\Models\User;
+
+class FiltersController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        //
+
+    }
+
+    public function indexTicket(Request $request, TicketFilterService $ticketFilterService)
+    {
+        $ticketFilters = $ticketFilterService->tickets($request->all());
+        $owners = User::where('role', 'Agent')->orderBy('name')->get();
+        $recentActivities = Ticket::with(['assignedOwner'])->latest('updated_at')->take(10)->get();
+
+        return view('filter.ticket', compact('ticketFilters', 'owners', 'recentActivities'));
+    }
+
+    public function indexArticle(Request $request, ArticleFilterService $articleFilterService)
+    {
+        $articleFilters = $articleFilterService->articles($request->all());
+        $users = User::where('role', 'Agent')->orderBy('name')->get();
+        $articleNotes = ArticleNote::orderBy('id', 'desc')->latest('updated_at')->take(10)->get();
+
+        return view('filter.article', compact('articleFilters', 'users', 'articleNotes'));
+    }
+
+    public function indexNote(Request $request, NoteFilterService $noteFilterService)
+    {
+        $noteFilters = $noteFilterService->notes($request->all());
+        $users = User::where('role', 'Agent')->orderBy('name')->get();
+        $articleNotes = ArticleNote::orderBy('id', 'desc')->latest('updated_at')->take(10)->get();
+
+        return view('filter.note', compact('noteFilters', 'users', 'articleNotes'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        //
+        $request->validate([
+        'name' => 'required|string|max:255',
+        ]);
+
+        Filter::create([            
+            'name'       => $request->name,
+            'model'       => $request->model,
+            'filters'    => $request->except(['_token', 'name', 'model']),
+            'created_by' => auth()->id(),
+            'updated_by' => auth()->id(),
+        ]);
+
+        return redirect()->back()->with('success', 'Filter saved successfully.');
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(Filter $filter)
+    {
+        abort_unless($filter->created_by === auth()->id(), 403);
+
+        $request = new Request($filter->filters);
+
+        return match ($filter->model) {
+            'ticket' => $this->indexTicket($request, app(TicketFilterService::class)),
+            'article' => $this->indexArticle($request, app(ArticleFilterService::class)),
+            'note' => $this->indexNote($request, app(NoteFilterService::class)),
+            default => abort(404),
+        };
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(Filter $filter)
+    {
+        abort_unless($filter->created_by === auth()->id(), 403);
+
+        $filter->delete();
+
+        return redirect()->route('dashboard.index')->with('success', __('Filter deleted successfully.'));
+    }
+}

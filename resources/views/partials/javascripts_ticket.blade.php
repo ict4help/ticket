@@ -9,9 +9,9 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
         if (el.dataset.content) {
-            // We use data-content='@json(old("a_body", ""))' to avoid errors in case the user use "" but "" are seen in the blade and we do not want
-            // For better result we put the content between textarea tags - like we have in edit blade
-            // editor.setContents(el.dataset.content);
+           /* We use data-content='@json(old("a_body", ""))' to avoid errors in case the user use "" but "" are seen in the blade and we do not want
+            For better result we put the content between textarea tags - like we have in edit blade*/
+            /*editor.setContents(el.dataset.content);*/
             editor.setContents(el.value);
         }
 
@@ -56,7 +56,8 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 
 <script>
-    // We use a_toTicket as id because gets in conflict with a_to from Article Reply which is just an input
+    /*We use a_toTicket as id because gets in conflict with a_to from Article Reply which is just an input*/
+
     new TomSelect('#a_toTicket', {
         plugins: {
             remove_button: {
@@ -73,7 +74,7 @@ document.addEventListener('DOMContentLoaded', function () {
         placeholder: 'Type a customer or email. Only one email allowed...',
     });
 
-    /*new TomSelect('#a_cc', {
+    new TomSelect('#a_ccTicket', {
         plugins: ['remove_button'],
         create: true,
         createOnBlur: true,
@@ -82,11 +83,46 @@ document.addEventListener('DOMContentLoaded', function () {
         hideSelected: true,
         closeAfterSelect: true,
         placeholder: 'Add CC recipients...'
-    });*/
+    });
 
-    const recipientFields = [
-        { selector: '#a_cc', placeholder: 'Add CC recipients...' },
-        { selector: '#a_bcc', placeholder: 'Add BCC recipients...' }
+    new TomSelect('#a_bccTicket', {
+        plugins: ['remove_button'],
+        create: true,
+        createOnBlur: true,
+        persist: false,
+        maxOptions: null,
+        hideSelected: true,
+        closeAfterSelect: true,
+        placeholder: 'Add BCC recipients...'
+    });
+</script>
+
+<script>
+    new TomSelect('#a_ccArticle', {
+        plugins: ['remove_button'],
+        create: true,
+        createOnBlur: true,
+        persist: false,
+        maxOptions: null,
+        hideSelected: true,
+        closeAfterSelect: true,
+        placeholder: 'Add CC recipients...'
+    });
+
+    new TomSelect('#a_bccArticle', {
+        plugins: ['remove_button'],
+        create: true,
+        createOnBlur: true,
+        persist: false,
+        maxOptions: null,
+        hideSelected: true,
+        closeAfterSelect: true,
+        placeholder: 'Add BCC recipients...'
+    });
+
+    /*const recipientFields = [
+        { selector: '#a_ccArticle', placeholder: 'Add CC recipients...' },
+        { selector: '#a_bccArticle', placeholder: 'Add BCC recipients...' }
     ];
 
     recipientFields.forEach(field => {
@@ -100,7 +136,7 @@ document.addEventListener('DOMContentLoaded', function () {
             closeAfterSelect: true,
             placeholder: field.placeholder
         });
-    });
+    });*/
 </script>
 
 <script>

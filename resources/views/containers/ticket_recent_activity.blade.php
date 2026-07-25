@@ -25,7 +25,7 @@
                         </div>
 
                         <div>
-                            <strong>T#{{ $ticket->id }} - </strong>{{ Str::limit($ticket->title, 30, '…') }}<br>
+                            <strong>T#{{ $ticket->id }} - </strong>{{ \Illuminate\Support\Str::limit($ticket->title, 50, '…') }}<br>
                             <small class="text-muted">
                                 by {{ $ticket->assignedOwner?->name ?? 'Unassigned' }} - {{ $ticket->updated_at->diffForHumans() }}
                             </small>

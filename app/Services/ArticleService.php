@@ -47,9 +47,14 @@ class ArticleService
             : '';
     }
 
-    public static function getAttachments(Article $article)
+    public static function getArticleAttachments(Article $article)
     {
         return Attachment::where('article_id', $article->id)->orderBy('id')->get();
+    }
+
+    public static function getAllTicketAttachments(Ticket $ticket)
+    {
+        return Attachment::where('ticket_number', $ticket->ticket_number)->orderBy('id')->get();
     }
 
     public static function downloadAttachment(Attachment $attachment)
@@ -83,7 +88,7 @@ class ArticleService
 
     public static function saveNoteBody(Ticket $ticket, Article $article, string $note): string
     {
-        $folder = TicketService::getTicketFolder($ticket) . '/note/' . $article->id;
+        $folder = TicketService::getTicketFolder($ticket) .'/' . $article->id . '/note';
 
         $notecount = Storage::disk('private')->files($folder); //count existing notes in folder
 

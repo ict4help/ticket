@@ -1,19 +1,9 @@
 <div class="modal fade" id="saveFilterModal" tabindex="-1">
     <div class="modal-dialog">
-        <form method="POST" action="{{ route('ticketfilter.store') }}" id="saveFilterForm">
+        <form method="POST" action="{{ route('filter.store') }}" id="saveFilterForm">
             @csrf
 
             <div id="filterHiddenFields"></div>
-
-            <!-- @foreach(request()->except('_token') as $key => $value)
-                @if(is_array($value))
-                    @foreach($value as $item)
-                        <input type="hidden" name="{{ $key }}[]" value="{{ $item }}">
-                    @endforeach
-                @else
-                    <input type="hidden" name="{{ $key }}" value="{{ $value }}">
-                @endif
-            @endforeach -->
 
             <div class="modal-content">
                 <div class="modal-header">
@@ -25,6 +15,8 @@
                     <label class="form-label">{{ __('Filter Name') }}</label>
                     <input type="text" name="name" class="form-control" required>
                 </div>
+
+                <input type="hidden" name="model" id="filterModel">
 
                 <div class="modal-footer">
                     <button type="submit"

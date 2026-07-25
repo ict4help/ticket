@@ -67,7 +67,7 @@
             					        <td>{{ $ticket->id }}</td>
             					        <td>{{ $ticket->ticket_number }}</td>
             					        <td>{{ $ticket->status }}</td>
-                                        <td>{{ \Illuminate\Support\Str::limit($ticket->title, 50) }}</td>
+                                        <td>{{ \Illuminate\Support\Str::limit($ticket->title, 50, '…') }}</td>
                                         <td>{{ $ticket->customer }}</td>
                                         <td>{!! $ticket->assignedOwner['name'] ?? ''!!}</td>
             					        <td class="text-center">

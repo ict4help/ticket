@@ -15,7 +15,7 @@ use App\Listeners\UserLoggedOut;
 use App\Models\Setting;
 use App\Models\User;
 use App\Models\MailQueue;
-use App\Models\TicketFilter;
+use App\Models\Filter;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -71,20 +71,20 @@ class AppServiceProvider extends ServiceProvider
                 $mailQueueCount = null;
             }
 
-            // We use Composer for ticketFilters because AppServiceProvider::boot() is executed before the auth middleware authenticates the user
+            // We use Composer for fFilters because AppServiceProvider::boot() is executed before the auth middleware authenticates the user
             // For this reason we can use auth() only inside the Composer
             // View::composer('*', function ($view) {
             View::composer('layouts.navigation', function ($view) { //This way the query is only executed for navigation.blade.php, not for each view in the application.
 
-                $ticketFilters = collect();
+                $filters = collect();
 
-                if (Schema::hasTable('ticket_filters') && Auth::check()) {
-                    $ticketFilters = TicketFilter::where('created_by', Auth::id())
+                if (Schema::hasTable('filters') && Auth::check()) {
+                    $filters = Filter::where('created_by', Auth::id())
                         ->orderBy('name')
                         ->get();
                 }
 
-                $view->with('ticketFilters', $ticketFilters);
+                $view->with('filters', $filters);
             });
         }
         else {
@@ -96,7 +96,7 @@ class AppServiceProvider extends ServiceProvider
             $appSetting = null;
             $mailQueues = null;
             $mailQueueCount = null;
-            $ticketFilters = null;            
+            $filters = null;            
         }
 
         View::share('isInstalled', $isInstalled);

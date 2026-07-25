@@ -1,0 +1,139 @@
+<x-app-layout>
+
+    <x-slot:right>  
+        @include('containers.user_online')
+        @include('containers.note_recent_activity')
+    </x-slot:right>
+
+    <div class="container-fluid">
+
+        {{-- Filters --}}
+        <div class="card shadow-sm mb-3">
+            <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
+                {{ __('Note Filter') }}
+                <div>
+                    <x-header-back />
+                </div>
+            </div>
+
+            <div class="card-body">
+                <form method="GET" action="{{ route('filter.filternoteMain') }}" id="noteFilterForm">
+                    <div class="row g-3">
+
+                        <div class="col-md-2">
+                            <label class="form-label">{{ __('Date From') }}</label>
+                            <input type="date" name="date_from" value="{{ request('date_from') }}" class="form-control">
+                        </div>
+
+                        <div class="col-md-2">
+                            <label class="form-label">{{ __('Date To') }}</label>
+                            <input type="date" name="date_to" value="{{ request('date_to') }}" class="form-control">
+                        </div>
+
+                        <div class="col-md-2">
+                            <label class="form-label">{{ __('Aticle ID') }}</label>
+                            <input type="text" name="article_id" value="{{ request('article_id') }}" class="form-control">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">{{ __('Note') }}</label>
+                            <input type="text" name="a_note" value="{{ request('a_note') }}" class="form-control">
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">{{ __('Created By') }}</label>
+                            <select name="created_by" class="form-select">
+                                <option value="">{{ __('All') }}</option>
+                                @foreach($users as $user)
+                                    <option value="{{ $user->id }}"
+                                        @selected(request('created_by') == $user->id)>
+                                        {{ $user->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">{{ __('Updated By') }}</label>
+                            <select name="updated_by" class="form-select">
+                                <option value="">{{ __('All') }}</option>
+                                @foreach($users as $user)
+                                    <option value="{{ $user->id }}"
+                                        @selected(request('updated_by') == $user->id)>
+                                        {{ $user->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <input type="text" hidden name="model" value="{{ ('note') }}">
+
+                        <div class="col-md-6 d-flex align-items-end">
+                            <button class="btn btn-primary me-2">
+                                <i class="fas fa-search"></i>
+                                {{ __('Filter') }}
+                            </button>
+
+                            <button type="button" class="btn btn-success me-2" data-bs-toggle="modal" data-bs-target="#saveFilterModal" data-model="note" data-form="noteFilterForm">
+                                <i class="bi bi-bookmark-plus"></i> {{ __('Save the Filter') }}
+                            </button>
+
+                            <a href="{{ route('filter.filternoteMain') }}"
+                               class="btn btn-secondary">
+                                {{ __('Reset') }}
+                            </a>
+                        </div>
+                    </div>
+                </form>@include('filter.filter_modal')
+            </div>
+        </div>
+
+        {{-- Results --}}
+        <div class="card shadow-sm">
+            <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
+                {{ __('Filter Results') }} ({{ __('by default we show only the latest 50 records') }})
+                <div>
+                    <x-header-back />
+                </div>
+            </div>
+
+            <div class="card-body">
+                <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($noteFilters) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
+                    <thead>
+                        <tr class="text-bg-secondary">
+                            <th>{{ __('ID') }}</th>
+                            <th>{{ __('Article ID') }}</th>
+                            <th>{{ __('Note') }}</th>                      
+                            <th>{{ __('Created By') }}</th>
+                            <th>{{ __('Updated By') }}</th>
+                            <th>{{__('Options') }}</th>
+                        </tr>
+                    </thead>
+                    
+                    <tbody>
+                        @if (count($noteFilters) > 0)
+                            @foreach($noteFilters as $note)
+                                <tr>
+                                    <td>{{ $note->id }}</td>
+                                    <td><a href="{{ route('article.show', $note->article_id) }}">{{ $note->article_id }}</a></td>
+                                    <td>{{ $note->a_note }}</td>
+                                    <td>{!! $note->createdBy['name'] ?? ''!!}</td>
+                                    <td>{!! $note->updatedBy['name'] ?? ''!!}</td>
+                                    <td class="text-center">
+                                        <x-table.actions :model="$note" route="note" />
+                                    </td>
+                                </tr>
+                            @endforeach
+                        @else
+                        @endif
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    @push('scripts')
+        @include('partials.javascript_filter_modal')
+    @endpush
+
+</x-app-layout>

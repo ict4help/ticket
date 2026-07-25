@@ -30,12 +30,16 @@
                                         <td>{{ $ticket->id }}</td>
                                         <td>{{ $ticket->ticket_number }}</td>
                                         <td>{{ $ticket->status }}</td>
-                                        <td>{{ \Illuminate\Support\Str::limit($ticket->title, 50) }}</td>
+                                        <td>{{ \Illuminate\Support\Str::limit($ticket->title, 50, '…') }}</td>
                                         <td>{{ $ticket->customer }}</td>
                                         <td>{!! $ticket->assignedOwner['name'] ?? ''!!}</td>
                                         <td>{!! $ticket->createdBy['name'] ?? ''!!}</td>
                                         <td class="text-center">
+                                            @if(($ticket->status !== 'Junk' || $ticket->status !== 'Closed') && $ticket->created_by == auth()->id())
                                             <x-table.actions :model="$ticket" route="ticket" />
+                                            @else
+                                            <x-table.group.show :model="$ticket" route="ticket" />
+                                            @endif
                                         </td>
                                     </tr>
                                 @endforeach

@@ -34,7 +34,7 @@ const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstra
 </script>
 
 <script>
-    // We use datatable class for all to fetch more than 2 tables in the page - with id="example" as #example doesnt work well when the page is small - cannot be seen the arrows for the hidden columns
+    /*We use datatable class for all to fetch more than 2 tables in the page - with id="example" as #example doesnt work well when the page is small - cannot be seen the arrows for the hidden columns*/
     const table = $('.datatable').DataTable({
         autoWidth: true,
         responsive: true,

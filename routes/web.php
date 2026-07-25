@@ -53,11 +53,11 @@ Route::middleware('auth')->group(function () {
 
     //Email
     Route::post('/emails/fetch', function () {Artisan::call('tickets:fetch-emails'); return back()->with('success', 'Fetch emails executed.');})->name('emails.fetchAll');
-    Route::post('/emails/send', function () {Artisan::call('mail:process-queue'); return back()->with('success', 'Mail queue executed.');})->name('emails.sendAll');
-    Route::post('/emails/{article}/send', [App\Http\Controllers\MailQueuesController::class, 'send'])->name('mail.sendArticle');
+    Route::post('/emails/send', function () {Artisan::call('mail:process-queue'); return back()->with('success', 'Mail queue executed.');})->name('emails.sendAll');    
 
     //Mail_Queue
     Route::resource('mailqueue', 'App\Http\Controllers\MailQueuesController');
+    Route::post('/mailqueue/{article}/send', [App\Http\Controllers\MailQueuesController::class, 'send'])->name('mailqueue.sendArticle');
 
     //Mail_Flow
     Route::resource('mailflow', 'App\Http\Controllers\MailFlowsController');
@@ -79,6 +79,9 @@ Route::middleware('auth')->group(function () {
     // Save the Reply
     Route::post('/articles/{article}/reply', [App\Http\Controllers\ArticlesController::class, 'storeReply'])->name('article.storeReply');
 
+    //Note
+    Route::resource('note', 'App\Http\Controllers\ArticleNotesController');
+
     //Attachment
     Route::resource('attachment', 'App\Http\Controllers\AttachmentsController');
 
@@ -88,8 +91,13 @@ Route::middleware('auth')->group(function () {
     //Customer
     Route::resource('customer', 'App\Http\Controllers\CustomersController');
 
-    //TicketFilter
-    Route::resource('ticketfilter', 'App\Http\Controllers\TicketFiltersController');
+    //Filter
+    Route::resource('filter', 'App\Http\Controllers\FiltersController');
+    Route::get('/filterticketMain', [App\Http\Controllers\FiltersController::class, 'indexTicket'])->name('filter.filterticketMain');
+    Route::get('/filterarticleMain', [App\Http\Controllers\FiltersController::class, 'indexArticle'])->name('filter.filterarticleMain');
+    Route::get('/filternoteMain', [App\Http\Controllers\FiltersController::class, 'indexNote'])->name('filter.filternoteMain');
+    Route::get('/filter/{filter}', [App\Http\Controllers\FiltersController::class, 'show'])->name('filter.show');
+    Route::delete('/filter/{filter}', [App\Http\Controllers\FiltersController::class, 'destroy'])->name('filter.destroy');
 
     //UserAction
     Route::resource('useraction', 'App\Http\Controllers\UserActionsController');

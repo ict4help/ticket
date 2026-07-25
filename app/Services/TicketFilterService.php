@@ -11,6 +11,14 @@ class TicketFilterService
 	{
 	    $query = Ticket::query()->with(['assignedOwner', 'articles']);
 
+	    $query->when($filters['date_from'] ?? null, function ($q, $value) {
+	        $q->whereDate('created_at', '>=', $value);
+	    });
+
+	    $query->when($filters['date_to'] ?? null, function ($q, $value) {
+	        $q->whereDate('created_at', '<=', $value);
+	    });
+
 	    $query->when($filters['ticket_number'] ?? null, function ($q, $value) {
 	        $q->where('ticket_number', 'like', "%{$value}%");
 	    });
@@ -33,15 +41,7 @@ class TicketFilterService
 
 	    $query->when($filters['priority'] ?? null, function ($q, $value) {
 	        $q->where('priority', $value);
-	    });
-
-	    $query->when($filters['date_from'] ?? null, function ($q, $value) {
-	        $q->whereDate('created_at', '>=', $value);
-	    });
-
-	    $query->when($filters['date_to'] ?? null, function ($q, $value) {
-	        $q->whereDate('created_at', '<=', $value);
-	    });
+	    });	    
 
 	    $query->latest();
 

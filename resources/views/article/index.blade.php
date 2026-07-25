@@ -2,13 +2,14 @@
 
     <x-slot:right>  
         @include('containers.user_online')
+        @include('containers.note_recent_activity')
     </x-slot:right>
 
     <div class="row justify-content-center py-2 p-2">
         <div class="col-md-12">
             <div class="card shadow">
                 <div class="card-header bg-secondary text-white">
-                    {{ __("Ticket:") }} T# {{ $ticket->ticket_number }} | {{ __("Articles") }}
+                    {{ __("My Articles") }}
                 </div>
                 <div class="card-body">
                     <div class="row justify-content-center p-3">
@@ -31,7 +32,7 @@
                                     @foreach($articles as $article)
                                         <tr>
                                             <td>{{ $article->id }}</td>
-                                            <td>{{ $article->ticket_number }}</td>
+                                            <td><a href="{{ route('ticket.show', $article->ticket_id) }}">{{ $article->ticket_number }}</a></td>
                                             <td>{{ $article->status }}</td>
                                             <td>{{ $article->a_subject }}</td>
                                             <td>{{ $article->a_to }}</td>
@@ -50,6 +51,8 @@
                 </div>
             </div>
         </div>
-    </div>    
+    </div>
+
+    @include('containers.article_draft_mine')
 
 </x-app-layout>

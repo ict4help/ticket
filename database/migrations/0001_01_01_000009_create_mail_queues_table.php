@@ -19,6 +19,7 @@ return new class extends Migration
             $table->timestamp('available_at')->nullable();
             $table->timestamp('sent_at')->nullable();
             $table->text('error')->nullable();
+            $table->unsignedInteger('created_by');
             $table->timestamps();
             $table->index(['status', 'available_at']);
         });

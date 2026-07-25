@@ -21,6 +21,8 @@ class UsersController extends Controller
         //
         $users = User::get();
 
+        abort_unless(auth()->user()->isAdmin(), 403);
+
         return view('user.index', compact('users'));
     }
 
@@ -80,6 +82,8 @@ class UsersController extends Controller
         //
         $user = User::findOrFail($id);
 
+        abort_unless(auth()->user()->isAdmin(), 403);
+
         if ($user->id == 1 || $user->role == 'Admin' || $user->id == 2) {
             abort(403, 'This user cannot be viewed.');
         }
@@ -94,6 +98,8 @@ class UsersController extends Controller
     {
         //
         $user = User::findOrFail($id);
+
+        abort_unless(auth()->user()->isAdmin(), 403);
 
         if ($user->id == 1 || $user->role == 'Admin' || $user->id == 2) {
             abort(403, 'This user cannot be edited.');
@@ -163,6 +169,8 @@ class UsersController extends Controller
     {
         //
         $user = User::findOrFail($id);
+
+        abort_unless(auth()->user()->isAdmin(), 403);
 
         if ($user->id == 1 || $user->role == 'Admin' || $user->id == 2) {
             return redirect()->back()->with('error', 'The default accounts cannot be Deleted!');

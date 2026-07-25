@@ -19,7 +19,7 @@ class TicketFactory extends Factory
             ? fake()->dateTimeBetween($createdAt, 'now')
             : null;
 
-        $status = fake()->randomElement(['New', 'Open', 'Closed', 'Junk']);
+        $status = fake()->randomElement(['New', 'Open', 'Unresolved', 'Closed', 'Junk']);
 
         $customer = Customer::inRandomOrder()->first();
 

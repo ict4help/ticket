@@ -27,6 +27,12 @@ class ArticlesController extends Controller
     public function index()
     {
         //
+        $articles = Article::mine()->orderBy('id', 'desc')->get();
+
+        $myDraftArticles = Article::mine()->where('status', 'Draft')->get();
+        $articleNotes = ArticleNote::orderBy('id', 'desc')->latest('updated_at')->take(10)->get();
+
+        return view('article.index', compact('articles', 'myDraftArticles', 'articleNotes'));
     }
 
     /**
@@ -62,11 +68,13 @@ class ArticlesController extends Controller
         $customers = Customer::orderBy('email')->get();
 
         $body = ArticleService::getBodyContent($article);
-        $attachments = ArticleService::getAttachments($article);
+
+        $ticket = Ticket::findOrFail($article->ticket_id);
+        $attachments = ArticleService::getArticleAttachments($article);
 
         $articleNotes = ArticleNote::where('article_id',$article->id)->orderBy('id', 'desc')->get();
 
-        return view('article.show', compact('article', 'aFrom', 'customers', 'body', 'attachments', 'articleNotes'));
+        return view('article.show', compact('article', 'aFrom', 'customers', 'body', 'ticket', 'attachments', 'articleNotes'));
     }
 
     /**
@@ -85,16 +93,20 @@ class ArticlesController extends Controller
             return redirect()->back()->with('erroroops', __('Cannot be Edited since is sent by the Customer!'));
         }
 
+        abort_unless($article->created_by === auth()->id(), 403);
+
         $setting = Setting::first();
         $aFrom = $setting->appemail;
         $customers = Customer::orderBy('email')->get();
 
         $body = ArticleService::getBodyContent($article);
-        $attachments = ArticleService::getAttachments($article);
+
+        $ticket = Ticket::findOrFail($article->ticket_id);
+        $attachments = ArticleService::getArticleAttachments($article);
 
         $articleNotes = ArticleNote::where('article_id',$article->id)->orderBy('id', 'desc')->get();
 
-        return view('article.edit', compact('article', 'aFrom', 'customers', 'body', 'attachments', 'articleNotes'));
+        return view('article.edit', compact('article', 'aFrom', 'customers', 'body', 'ticket', 'attachments', 'articleNotes'));
     }
 
     /**
@@ -120,6 +132,26 @@ class ArticlesController extends Controller
     public function destroy(string $id)
     {
         //
+        $article = Article::findOrFail($id);
+        $emailqueue = MailQueue::where('article_id', $article->id)->first();
+
+        abort_unless($article->created_by === auth()->id(), 403);
+
+        if ($article->created_by !== auth()->id()) {
+            return redirect()->back()->with('erroroops', 'Cannot be Deleted since is not created by you!');
+        }
+
+        if ($emailqueue) {
+            return redirect()->back()->with('erroroops', __('The Article cannot be Deleted since exist in MailQueue. Delete the Queue first!'));
+        }
+
+        if ($article->status === 'Send') {
+            return redirect()->back()->with('erroroops', __('The Article cannot be Deleted since is Sent! Make it as Draft first'));
+        }
+
+        $article->delete();
+
+        return redirect()->back()->with('success', 'Article deleted successfully.');
     }
 
     public function download(Attachment $attachment)
@@ -129,6 +161,9 @@ class ArticlesController extends Controller
 
     public function reply(Article $article)
     {
+        if ($article->direction == 'Outgoing') {
+            return redirect()->back()->with('erroroops', __('Cannot Reply. The Article is created by an Agent for Outgoing!'));
+        }
         if ($article->ticket->status == 'New') {
             return redirect()->back()->with('erroroops', __('Cannot Reply. Take the Ownership by Locking the Ticket first!'));
         }
@@ -143,7 +178,7 @@ class ArticlesController extends Controller
         $aFrom = $setting->appemail;
         $customers = Customer::orderBy('email')->get();
         $body = ArticleService::getBodyContent($article);
-        $attachments = ArticleService::getAttachments($article);
+        $attachments = ArticleService::getArticleAttachments($article);
 
         $articleNotes = ArticleNote::whereHas('article', function ($query) use ($article) {$query->where('id', $article);})->orderByDesc('id')->get();
 
@@ -199,8 +234,9 @@ class ArticlesController extends Controller
                     'status'       => 'Pending',
                     'attempts'     => 0,
                     'available_at' => now(),
-                    'sent_at' => now(),
-                    'error' => '',
+                    'sent_at'      => now(),
+                    'error'        => '',
+                    'created_by'   => Auth::id(),
                 ]);
             }
         });

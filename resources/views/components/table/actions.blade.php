@@ -1,6 +1,6 @@
 <div class="flex items-center justify-center gap-2">
 
-    <x-table.group.view 
+    <x-table.group.show 
         :model="$model" 
         :route="$route"
         :showModal="$showModal"  />

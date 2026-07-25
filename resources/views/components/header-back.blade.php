@@ -1,1 +1,1 @@
-<a href="{{url()->previous()}}" class="bi bi-arrow-left-square-fill ms-4 fs-5" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('Back')}}"></a>
+<a href="{{url()->previous()}}" class="bi bi-arrow-left-square-fill ms-2 fs-5" data-bs-toggle="tooltip" data-bs-placement="center" data-bs-title="{{__('Back')}}"></a>

@@ -6,13 +6,13 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Auth;
 
-class TicketFilter extends Model
+class Filter extends Model
 {
     //
     use HasFactory;
 
-    protected $table = 'ticket_filters';
-    protected $fillable = ['name', 'filters', 'created_by', 'updated_by'];
+    protected $table = 'filters';
+    protected $fillable = ['name', 'model', 'filters', 'created_by', 'updated_by'];
 
     protected static function booted(): void
     {

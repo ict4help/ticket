@@ -25,7 +25,7 @@
                         </div>
 
                         <div>
-                            <strong>T#{{ $ticket->id }} - </strong>{{ Str::limit($ticket->title, 30, '…') }}<br>
+                            <strong>T#{{ $ticket->id }} - </strong>{{ \Illuminate\Support\Str::limit($ticket->title, 30, '…') }}<br>
                             <small class="text-muted">
                                 by {{ $ticket->customerName?->name ?? 'Unknown' }} - {{ $ticket->created_at->diffForHumans() }}
                             </small>

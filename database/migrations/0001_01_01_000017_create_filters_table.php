@@ -11,9 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('ticket_filters', function (Blueprint $table) {
+        Schema::create('filters', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->string('name', 45);
+            $table->string('model', 45);
             $table->json('filters');
             $table->unsignedInteger('created_by');
             $table->unsignedInteger('updated_by');
@@ -26,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('ticket_filters');
+        Schema::dropIfExists('filters');
     }
 };

@@ -17,7 +17,7 @@
             </div>
 
             <div class="card-body">
-                <form method="GET" action="{{ route('ticketfilter.index') }}" id="ticketFilterForm">
+                <form method="GET" action="{{ route('filter.filterticketMain') }}" id="ticketFilterForm">
                     <div class="row g-3">
 
                         <div class="col-md-2">
@@ -90,24 +90,24 @@
                                 {{ __('Filter') }}
                             </button>
 
-                            <button type="button" class="btn btn-success me-2" data-bs-toggle="modal" data-bs-target="#saveFilterModal">
+                            <button type="button" class="btn btn-success me-2" data-bs-toggle="modal" data-bs-target="#saveFilterModal" data-model="ticket" data-form="ticketFilterForm">
                                 <i class="bi bi-bookmark-plus"></i> {{ __('Save the Filter') }}
                             </button>
 
-                            <a href="{{ route('ticketfilter.index') }}"
+                            <a href="{{ route('filter.filterticketMain') }}"
                                class="btn btn-secondary">
                                 {{ __('Reset') }}
                             </a>
                         </div>
                     </div>
-                </form>@include('ticketfilter.filter_modal')
+                </form>@include('filter.filter_modal')
             </div>
         </div>
 
         {{-- Results --}}
         <div class="card shadow-sm">
             <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
-                {{ __('Report Results') }} ({{ __('by default we show only the latest 50 records') }})
+                {{ __('Filter Results') }} ({{ __('by default we show only the latest 50 records') }})
                 <div>
                     <x-header-back />
                 </div>
@@ -117,7 +117,7 @@
                 <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($ticketFilters) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
                     <thead>
                         <tr>
-                            <th>{{ __('Ticket') }}</th>
+                            <th>{{ __('Ticket #') }}</th>
                             <th>{{ __('Title') }}</th>
                             <th>{{ __('Customer') }}</th>
                             <th>{{ __('Owner') }}</th>
@@ -132,7 +132,7 @@
                         @if (count($ticketFilters) > 0)
                             @foreach($ticketFilters as $ticket)
                                 <tr>
-                                    <td>{{ $ticket->ticket_number }}</td>
+                                    <td><a href="{{ route('ticket.show', $ticket->id) }}">{{ $ticket->ticket_number }}</a></td>
                                     <td>{{ Str::limit($ticket->title,60) }}</td>
                                     <td>{{ $ticket->customer }}</td>
                                     <td>{{ $ticket->assignedOwner?->name }}</td>
@@ -155,26 +155,7 @@
     </div>
 
     @push('scripts')
-        <script>
-            document.getElementById('saveFilterModal').addEventListener('show.bs.modal', function () {
-
-                const source = document.getElementById('ticketFilterForm');
-                const target = document.getElementById('filterHiddenFields');
-
-                target.innerHTML = '';
-                source.querySelectorAll('input, select').forEach(function(field) {
-
-                    if (!field.name || field.value === '') {
-                        return;
-                    }
-
-                    target.insertAdjacentHTML(
-                        'beforeend',
-                        `<input type="hidden" name="${field.name}" value="${field.value}">`
-                    );
-                });
-            });
-        </script>
+        @include('partials.javascript_filter_modal')
     @endpush
 
 </x-app-layout>
