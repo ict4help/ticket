@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Setting;
@@ -17,7 +18,13 @@ class MaintenanceMode
             return $next($request);
         }
 
-        $appStatus = Setting::first()->appstatus ?? 'Active';
+        // Default to Disabled if table doesn't exist yet
+
+        if (Schema::hasTable('settings')) {
+            $appStatus = Setting::first()->appstatus ?? 'Inactive';
+        }else{
+            $appStatus = 'Inactive';
+        }
 
         $exceptRoutes = ['login', 'logout', 'password/*'];
 

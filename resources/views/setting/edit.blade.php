@@ -49,10 +49,10 @@
                         @endif
                     </a>
 
-                    <a href="#" class="list-group-item list-group-item-action"
+                    <!-- <a href="#" class="list-group-item list-group-item-action"
                        data-target="notifications">
                         <i class="bi bi-bell me-2"></i> {{ __('Notifications') }}
-                    </a>                    
+                    </a> -->                    
 
                     <a href="#" class="list-group-item list-group-item-action"
                        data-target="maintenance">
@@ -102,10 +102,10 @@
                             @include('setting.update')
                         </div>
 
-                        {{-- NOTIFICATIONS --}}
+                        <!-- {{-- NOTIFICATIONS --}}
                         <div class="settings-page d-none" id="notifications">
                             <h4 class="mb-4">{{ __('Notifications') }}</h4>
-                        </div>
+                        </div> -->
 
                         {{-- MAINTENANCE --}}
                         <div class="settings-page d-none" id="maintenance">

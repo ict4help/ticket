@@ -44,4 +44,16 @@
         </div>
     </div>
 
+    @push('scripts')
+        <script>
+          ['email', 'update_password_password', 'update_password_password_confirmation'].forEach(function(id) {
+            document.getElementById(id).addEventListener('keypress', function(e) {
+              if (e.key === ' ') {
+                e.preventDefault();
+              }
+            });
+          });
+        </script>
+    @endpush
+
 </x-app-layout>

@@ -58,7 +58,15 @@ document.addEventListener('DOMContentLoaded', function () {
 <script>
     /*We use a_toTicket as id because gets in conflict with a_to from Article Reply which is just an input*/
 
-    new TomSelect('#a_toTicket', {
+    function initTomSelect(selector, options = {}) {
+        const element = document.querySelector(selector);
+
+        if (element && !element.tomselect) {
+            new TomSelect(element, options);
+        }
+    }
+
+    initTomSelect('#a_toTicket', {
         plugins: {
             remove_button: {
                 title: 'Remove',
@@ -74,7 +82,7 @@ document.addEventListener('DOMContentLoaded', function () {
         placeholder: 'Type a customer or email. Only one email allowed...',
     });
 
-    new TomSelect('#a_ccTicket', {
+    initTomSelect('#a_ccTicket', {
         plugins: ['remove_button'],
         create: true,
         createOnBlur: true,
@@ -85,7 +93,22 @@ document.addEventListener('DOMContentLoaded', function () {
         placeholder: 'Add CC recipients...'
     });
 
-    new TomSelect('#a_bccTicket', {
+    /*This is for the User when is logged, so no selection, just input*/
+    initTomSelect('#a_ccTicketUser', {
+        plugins: ['remove_button'],
+        create: true,
+        persist: false,
+        createOnBlur: true,
+        delimiter: ',',
+        maxItems: null,
+        render: {
+            option_create: function(data, escape) {
+                return '<div class="create">Add <strong>' + escape(data.input) + '</strong>&hellip;</div>';
+            }
+        }
+    });
+
+    initTomSelect('#a_bccTicket', {
         plugins: ['remove_button'],
         create: true,
         createOnBlur: true,
@@ -94,11 +117,26 @@ document.addEventListener('DOMContentLoaded', function () {
         hideSelected: true,
         closeAfterSelect: true,
         placeholder: 'Add BCC recipients...'
+    });
+    
+    /*This is for the User when is logged, so no selection, just input*/
+    initTomSelect('#a_bccTicketUser', {
+        plugins: ['remove_button'],
+        create: true,
+        persist: false,
+        createOnBlur: true,
+        delimiter: ',',
+        maxItems: null,
+        render: {
+            option_create: function(data, escape) {
+                return '<div class="create">Add <strong>' + escape(data.input) + '</strong>&hellip;</div>';
+            }
+        }
     });
 </script>
 
 <script>
-    new TomSelect('#a_ccArticle', {
+    initTomSelect('#a_ccArticle', {
         plugins: ['remove_button'],
         create: true,
         createOnBlur: true,
@@ -109,7 +147,7 @@ document.addEventListener('DOMContentLoaded', function () {
         placeholder: 'Add CC recipients...'
     });
 
-    new TomSelect('#a_bccArticle', {
+    initTomSelect('#a_bccArticle', {
         plugins: ['remove_button'],
         create: true,
         createOnBlur: true,
@@ -119,24 +157,6 @@ document.addEventListener('DOMContentLoaded', function () {
         closeAfterSelect: true,
         placeholder: 'Add BCC recipients...'
     });
-
-    /*const recipientFields = [
-        { selector: '#a_ccArticle', placeholder: 'Add CC recipients...' },
-        { selector: '#a_bccArticle', placeholder: 'Add BCC recipients...' }
-    ];
-
-    recipientFields.forEach(field => {
-        new TomSelect(field.selector, {
-            plugins: ['remove_button'],
-            create: true,
-            createOnBlur: true,
-            persist: false,
-            maxOptions: null,
-            hideSelected: true,
-            closeAfterSelect: true,
-            placeholder: field.placeholder
-        });
-    });*/
 </script>
 
 <script>

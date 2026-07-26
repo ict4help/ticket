@@ -15,6 +15,9 @@
                 name="name"
                 class="form-control @error('name') is-invalid @enderror"
                 value="{{ old('name') }}"
+                maxlength="45" pattern="^[a-zA-Z\s]+$" 
+                oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')" 
+                placeholder="{{ __('No numbers or special char...') }}" 
                 required
                 autofocus
                 autocomplete="name">
@@ -38,6 +41,7 @@
                 name="email"
                 class="form-control @error('email') is-invalid @enderror"
                 value="{{ old('email') }}"
+                oninput="this.value = this.value.toLowerCase().replace(/\s/g, '')"
                 required
                 autocomplete="username">
 
@@ -59,6 +63,8 @@
                 type="password"
                 name="password"
                 class="form-control @error('password') is-invalid @enderror"
+                minlength="6" maxlength="20" pattern="^\S+$"
+                placeholder="{{ __('6 to 20 char only...') }}"
                 required
                 autocomplete="new-password">
 
@@ -80,6 +86,7 @@
                 type="password"
                 name="password_confirmation"
                 class="form-control @error('password_confirmation') is-invalid @enderror"
+                minlength="6" maxlength="20" pattern="^\S+$"
                 required
                 autocomplete="new-password">
 

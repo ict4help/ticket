@@ -185,6 +185,14 @@
 
                         <li><hr class="dropdown-divider"></li>
                         <li>
+                            <a class="dropdown-item"
+                               href="{{ url('documentation') }}">
+                                {{ __('Documentation') }}
+                            </a>
+                        </li>
+
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
                             <form action="{{ route('logout') }}" method="POST">
                                 @csrf
 

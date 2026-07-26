@@ -64,30 +64,35 @@
                                 </div>
 
                                 <div class="col-md-10">
-                                    <div class="d-flex align-items-center gap-2">
+                                    <div class="d-flex align-items-center gap-2">                                        
                                         @php
                                             $selectedTo = old('a_to', []);
                                         @endphp
 
-                                        <select id="a_toTicket" name="a_to[]" multiple class="w-100">
-                                            <!-- <option value="">{{ __('Select customer...') }}</option> -->
+                                        @if(auth()->user()->role === 'Admin' || auth()->user()->role === 'Agent')
 
-                                            {{-- Existing customers --}}
-                                            @foreach($customers as $customer)
-                                                <option value="{{ $customer->email }}" @selected($customer->email === $selectedTo)>
-                                                    {{ $customer->email }}
-                                                </option>
+                                            <select id="a_toTicket" name="a_to[]" multiple class="w-100">
+                                                <!-- <option value="">{{ __('Select customer...') }}</option> -->
+
+                                                {{-- Existing customers --}}
+                                                @foreach($customers as $customer)
+                                                    <option value="{{ $customer->email }}" @selected($customer->email === $selectedTo)>
+                                                        {{ $customer->email }}
+                                                    </option>
+                                                @endforeach
+
+                                                {{-- Email entered manually which is not yet a customer --}}
+                                                @foreach($selectedTo as $email)
+                                                @unless($customers->contains('email', $email))
+                                                    <option value="{{ $email }}" selected>
+                                                        {{ $email }}
+                                                    </option>
+                                                @endunless
                                             @endforeach
-
-                                            {{-- Email entered manually which is not yet a customer --}}
-                                            @foreach($selectedTo as $email)
-                                            @unless($customers->contains('email', $email))
-                                                <option value="{{ $email }}" selected>
-                                                    {{ $email }}
-                                                </option>
-                                            @endunless
-                                        @endforeach
-                                        </select>
+                                            </select>
+                                        @else
+                                            <input type="text" class="form-control" name="a_to[]" value="{{ $appSetting->appemail }}" readonly>
+                                        @endif
                                         <button type="button" class="btn btn-sm btn-light" id="showCC">{{ __('CC') }}</button>
                                         <button type="button" class="btn btn-sm btn-light" id="showBCC">{{ __('BCC') }}</button>
                                     </div>
@@ -104,23 +109,30 @@
                                         $selectedCc = old('a_cc', []);
                                     @endphp
 
-                                    <select id="a_ccTicket" name="a_cc[]" multiple>
-                                        {{-- Existing customers --}}
-                                        @foreach($customers as $customer)
-                                            <option value="{{ $customer->email }}" @selected(in_array($customer->email, $selectedCc))>
-                                                {{ $customer->email }}
-                                            </option>
-                                        @endforeach
+                                    @if(auth()->user()->role === 'Admin' || auth()->user()->role === 'Agent')
 
-                                        {{-- Emails entered manually which are not yet customers --}}
-                                        @foreach($selectedCc as $email)
-                                            @unless($customers->contains('email', $email))
-                                                <option value="{{ $email }}" selected>
-                                                    {{ $email }}
+                                        <select id="a_ccTicket" name="a_cc[]" multiple>
+                                            {{-- Existing customers --}}
+                                            @foreach($customers as $customer)
+                                                <option value="{{ $customer->email }}"
+                                                    @selected(in_array($customer->email, $selectedCc))>
+                                                    {{ $customer->email }}
                                                 </option>
-                                            @endunless
-                                        @endforeach
-                                    </select>
+                                            @endforeach
+
+                                            {{-- Manually entered emails --}}
+                                            @foreach($selectedCc as $email)
+                                                @unless($customers->contains('email', $email))
+                                                    <option value="{{ $email }}" selected>
+                                                        {{ $email }}
+                                                    </option>
+                                                @endunless
+                                            @endforeach
+                                        </select>
+
+                                    @else
+                                        <input id="a_ccTicketUser" name="a_cc[]" class="form-control" value="{{ implode(',', $selectedCc) }}">
+                                    @endif
                                 </div>
                             </div>
 
@@ -134,23 +146,28 @@
                                         $selectedBcc = old('a_bcc', []);
                                     @endphp
 
-                                    <select id="a_bccTicket" name="a_bcc[]" multiple>
-                                        {{-- Existing customers --}}
-                                        @foreach($customers as $customer)
-                                            <option value="{{ $customer->email }}" @selected(in_array($customer->email, $selectedBcc))>
-                                                {{ $customer->email }}
-                                            </option>
-                                        @endforeach
+                                    @if(auth()->user()->role === 'Admin' || auth()->user()->role === 'Agent')
 
-                                        {{-- Emails entered manually which are not yet customers --}}
-                                        @foreach($selectedBcc as $email)
-                                            @unless($customers->contains('email', $email))
-                                                <option value="{{ $email }}" selected>
-                                                    {{ $email }}
+                                        <select id="a_bccTicket" name="a_bcc[]" multiple>
+                                            {{-- Existing customers --}}
+                                            @foreach($customers as $customer)
+                                                <option value="{{ $customer->email }}" @selected(in_array($customer->email, $selectedBcc))>
+                                                    {{ $customer->email }}
                                                 </option>
-                                            @endunless
-                                        @endforeach
-                                    </select>
+                                            @endforeach
+
+                                            {{-- Emails entered manually which are not yet customers --}}
+                                            @foreach($selectedBcc as $email)
+                                                @unless($customers->contains('email', $email))
+                                                    <option value="{{ $email }}" selected>
+                                                        {{ $email }}
+                                                    </option>
+                                                @endunless
+                                            @endforeach
+                                        </select>
+                                    @else
+                                        <input id="a_bccTicketUser" name="a_bcc[]" class="form-control" value="{{ implode(',', $selectedBcc) }}">
+                                    @endif
                                 </div>
                             </div>
 

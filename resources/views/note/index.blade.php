@@ -21,7 +21,7 @@
                                     <tr class="text-bg-secondary">
                                         <th>{{ __('ID') }}</th>
                                         <th>{{ __('Article ID') }}</th>
-                                        <th>{{ __('Note') }}</th>                      
+                                        <th>{{ __('Path') }}</th>                      
                                         <th>{{ __('Created By') }}</th>
                                         <th>{{ __('Updated By') }}</th>
                                         <th>{{__('Options') }}</th>

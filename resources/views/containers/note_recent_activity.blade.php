@@ -11,15 +11,15 @@ use App\Services\ArticleService;
                         <small class="text-muted">{{ __('Users activity notes') }}</small>
                     </div>
 
-                    <i class="bi bi-broadcast fs-3 text-success"></i>
+                    <i class="bi bi-card-list fs-3 text-success"></i>
                 </div>
                 @foreach($articleNotes as $note)
                     <div class="d-flex mb-3">
-                        <div class="me-2">
-                            <i class="bi bi-plus-circle text-primary"> {{ __('Note ID:') }} {{ $note->id }} </i>
-                        </div>
+                        <div class="me-3" style="width:15%;">
+                            <a href="" data-bs-toggle="modal" data-bs-target="#noteShowModal"><i class="bi bi-plus-circle text-primary"> {{ __('Note ID:') }} {{ $note->id }} </i></a>
+                        </div>@include('note.show')
 
-                        <div>
+                        <div style="width:85%;">
                             @php
                                 $content = ArticleService::getNoteContent($note);
                             @endphp
