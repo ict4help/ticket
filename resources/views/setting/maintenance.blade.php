@@ -66,12 +66,12 @@
                         <hr>
                             {{ __('OR one by one') }}
                         <hr>
-                        <b>{{ __('Fetch Emails') }}</b> - tickets:fetch-emails runs automatically every minute and stops when empty.
-                        <input type="text" class="form-control" value="{{ __('* * * * * cd /home2/USER/tms.yourdomain.com && /usr/local/bin/ea-php82 tickets:fetch-emails --stop-when-empty >> /home2/allinsid/tmp/fetchEmails.log 2>&1') }}" disabled>
-                        <b>{{ __('Queue') }}</b> - mail:process-queue runs automatically every minute and stops when empty.
-                        <input type="text" class="form-control" value="{{ __('* * * * * cd /home2/USER/tms.yourdomain.com && /usr/local/bin/ea-php82 mail:process-queue --stop-when-empty >> /home2/allinsid/tmp/ticketQueue.log 2>&1') }}" disabled>
-                        <b>{{ __('UserOnline') }}</b> - users:offline runs automatically every minute.
-                        <input type="text" class="form-control" value="{{ __('* * * * * cd /home2/USER/tms.yourdomain.com && /usr/local/bin/ea-php82 artisan users:offline >> /home2/allinsid/tmp/userOnline.log 2>&1') }}" disabled>
+                        <b>{{ __('Fetch Emails') }}</b> - tickets:fetch-emails runs automatically every minute and stops when empty (replace ea-php82 with the PHP version assigned to your domain where the app is installed).
+                        <input type="text" class="form-control" value="{{ __('cd /home2/USER/tms.yourdomain.com && /usr/local/bin/ea-php82 tickets:fetch-emails >> /home2/allinsid/tmp/fetchEmails.log 2>&1') }}" disabled>
+                        <b>{{ __('Queue') }}</b> - mail:process-queue runs automatically every minute and stops when empty (replace ea-php82 with the PHP version assigned to your domain where the app is installed).
+                        <input type="text" class="form-control" value="{{ __('cd /home2/USER/tms.yourdomain.com && /usr/local/bin/ea-php82 mail:process-queue >> /home2/allinsid/tmp/ticketQueue.log 2>&1') }}" disabled>
+                        <b>{{ __('UserOnline') }}</b> - users:offline runs automatically every minute (replace ea-php82 with the PHP version assigned to your domain where the app is installed).
+                        <input type="text" class="form-control" value="{{ __('cd /home2/USER/tms.yourdomain.com && /usr/local/bin/ea-php82 artisan users:offline >> /home2/allinsid/tmp/userOnline.log 2>&1') }}" disabled>
                     </div>
                 </div>
             </div>

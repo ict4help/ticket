@@ -41,7 +41,7 @@ return new class extends Migration
                 'appname' => 'Ticket Management System',
                 'appstatus' => 'Active',
                 'license' => '0',
-                'licenseserverpath' => 'http://pms.allinsidemarket.eu',
+                'licenseserverpath' => 'https://pms.allinsidemarket.eu',
                 'logoheight' => 40,
                 'logowidth' => 40,
                 'appemail' => 'tms@localhost.com',

@@ -41,7 +41,7 @@ class ImapService
 
             return [
                 'success' => false,
-                'message' => $e->getMessage(),
+                'message' => 'IMAP connection failed. Check the credentials.' .$e->getMessage(),
                 'folders' => [],
             ];
 
