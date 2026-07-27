@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Log;
 use Webklex\PHPIMAP\ClientManager;
 use Illuminate\Support\Str;
 use App\Services\TicketService;
+use App\Helpers\AppSettingHelper;
 use App\Models\Ticket;
 use App\Models\Article;
 use App\Models\Attachment;
@@ -15,27 +16,145 @@ use App\Models\Customer;
 
 class ImapService
 {
+    public function testConnection(): array
+    {
+        try {
+
+            $client = $this->connect();
+
+            $folders = [];
+
+            foreach ($client->getFolders() as $folder) {
+                $folders[] = [
+                    'name' => $folder->name,
+                    'path' => $folder->path,
+                ];
+            }
+
+            return [
+                'success' => true,
+                'message' => 'IMAP connection successful.',
+                'folders' => $folders,
+            ];
+
+        } catch (\Throwable $e) {
+
+            return [
+                'success' => false,
+                'message' => $e->getMessage(),
+                'folders' => [],
+            ];
+
+        }
+    }
+
+    private function connect()
+    {
+        try {
+            $client = (new ClientManager())->make([
+                'host'          => env('IMAP_HOST'),
+                'port'          => env('IMAP_PORT'),
+                'encryption'    => env('IMAP_ENCRYPTION'),
+                'validate_cert' => env('IMAP_VALIDATE_CERT'),
+                'username'      => env('IMAP_USERNAME'),
+                'password'      => env('IMAP_PASSWORD'),
+                'protocol'      => 'imap',
+            ]);
+
+            $client->connect();
+
+            return $client;
+
+        } catch (\Throwable $e) {
+             Log::warning('IMAP connection failed: '. $e->getMessage());
+            return null;
+        }
+    }
+
+    public function getFoldersPath(): array
+    {
+        $client = $this->connect();
+
+        if (!$client) {
+            return [];
+        }
+
+        $imapFolders = $client->getFolders();
+
+        $folders = [];
+
+        foreach ($imapFolders as $folder) {
+
+            $folders[] = [
+                'name'      => $folder->name,
+                'path'      => $folder->path,
+                'delimiter' => $folder->delimiter,
+            ];
+
+        }
+
+        return $folders;
+    }
+
     public function fetch(): void
     {
-        $client = (new ClientManager())->make([
-            'host'          => env('IMAP_HOST'),
-            'port'          => env('IMAP_PORT'),
-            'encryption'    => env('IMAP_ENCRYPTION'),
-            'validate_cert' => env('IMAP_VALIDATE_CERT'),
-            'username'      => env('IMAP_USERNAME'),
-            'password'      => env('IMAP_PASSWORD'),
-            'protocol'      => 'imap',
-        ]);
+        // We make a Benchmark in Logs to follow the email IMAP servers timeout
+        $start = microtime(true);
 
-        $client->connect();
+        $client = $this->connect();
 
-        $folder = $client->getFolder('INBOX');
+        $appSettingHelper = AppSettingHelper::get();
 
-        $messages = $folder->messages()->all()->limit(10)->get();
+        // Log::info('Before getFolder');
+
+        $folderName = $appSettingHelper?->email_fetch_folder ?? 'INBOX';
+        $folder = $client->getFolder($folderName);
+
+        // Log::info('After getFolder');
+
+        // Log::info('Before get messages');
+
+        $messages = $folder->messages()->all()->limit($appSettingHelper->email_fetch_limit)->get();
+
+        // Log::info('After get messages');
 
         foreach ($messages as $message) {
-            $this->processMessage($message);
+
+            // If one email is corrupted, the others are still processed.
+            try {
+
+                $this->processMessage($message);
+
+                // Mark as read
+                // $message->setFlag('Seen');
+
+                // Optional move to a folder
+                // $message->move('Processed');
+                // $message->move('INBOX.Processed');
+
+                //Mark as read and/or move to a folder in emailbox
+                if ($appSettingHelper?->email_mark_seen === 'Enabled') {
+                    $message->setFlag('Seen');
+                    Log::info("Email Marked: Seen");
+                }
+
+                if (
+                    $appSettingHelper?->email_move_processed === 'Enabled' &&
+                    !empty($appSettingHelper?->email_processed_folder)
+                ) {
+                    $message->move($appSettingHelper?->email_processed_folder);
+                    Log::info("Email: Moved");
+                    Log::info("_______________________________");
+                }
+
+            } catch (\Throwable $e) {
+
+                Log::error($e);
+
+            }
         }
+        Log::info('Fetch finished in ' . round(microtime(true) - $start, 2) . ' sec');
+        Log::info("_______________________________");
     }
 
     private function addressList($attribute): string
@@ -55,7 +174,11 @@ class ImapService
 
             if (Article::where('message_id', $messageId)->exists()) {
                 dump("Skipped: {$messageId}");
-                return;
+                // return;
+
+                Log::info("_______________________________");
+                Log::info("Skipped: {$messageId}");
+                return false;
             }
 
             $subject = (string) $message->getSubject();
@@ -89,6 +212,7 @@ class ImapService
                 $ticket = $this->createTicket($message);
 
                 // dump("Created ticket: {$ticket->ticket_number}");
+                Log::info("_______________________________");
                 Log::info("Created ticket {$ticket->ticket_number}");
 
             } else {
@@ -141,13 +265,11 @@ class ImapService
                 $message
             );
 
-            dump("Article {$article->id} created");
+            dump("Article {$article->id} created");            
+            Log::info("Article {$article->id} created");
+            // Log::info("_______________________________");
 
-        });
-
-        //Mark email as read
-        $message->setFlag('Seen');
-        $message->setFlag('Flagged');
+        });        
     }
 
     private function findTicket(string $subject): ?Ticket

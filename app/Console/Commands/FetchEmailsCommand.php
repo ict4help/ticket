@@ -13,6 +13,8 @@ class FetchEmailsCommand extends Command
 {
     public function handle(ImapService $imap): int
     {
+        set_time_limit(230); // or 0 unlimited, but not adviced to use it
+
         $imap->fetch();
 
         return self::SUCCESS;

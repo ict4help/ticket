@@ -54,6 +54,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/run-artisan-commands', [App\Http\Controllers\SettingsController::class, 'runArtisanCommands'])->name('run.runArtisanCommands');
     Route::post('/run-all-cleanup-commands', [App\Http\Controllers\SettingsController::class, 'runAllCleanupCommands'])->name('run.runAllCleanupCommands');
     Route::get('/update/download', [App\Http\Controllers\SettingsController::class, 'downloadZip'])->name('update.download');
+    Route::post('/setting/imapTest', [App\Http\Controllers\SettingsController::class, 'testImapConnection'])->name('setting.imapTest');
+    Route::post('/setting/smtpTest', [App\Http\Controllers\SettingsController::class, 'testSmtpConnection'])->name('setting.smtpTest');
 
     //Email
     Route::post('/emails/fetch', function () {Artisan::call('tickets:fetch-emails'); return back()->with('success', 'Fetch emails executed.');})->name('emails.fetchAll');

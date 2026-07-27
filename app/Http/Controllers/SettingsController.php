@@ -11,6 +11,8 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Carbon;
 use App\Helpers\AppVersionHelper;
 use App\Helpers\LicenseHelper;
+use App\Services\ImapService;
+use App\Services\SmtpService;
 use ZipArchive;
 use App\Models\Setting;
 use App\Models\Timezone;
@@ -58,7 +60,7 @@ class SettingsController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(ImapService $imapService, string $id)
     {
         //
         $setting = Setting::findOrFail($id);
@@ -79,7 +81,7 @@ class SettingsController extends Controller
     public function update(Request $request, Setting $setting)
     {
         //
-        $data = $request->only(['appname', 'appstatus', 'license', 'licenseserverpath', 'appemail', 'timezone', 'cronjobstatus', 'logoheight', 'logowidth', 'appversion', 'mfastatus', 'useraction_status', 'updated_by' => Auth::user()->id]);
+        $data = $request->only(['appname', 'appstatus', 'license', 'licenseserverpath', 'logoheight', 'logowidth', 'appemail', 'timezone', 'appversion', 'email_fetch_limit', 'email_fetch_folder', 'email_processed_folder', 'email_mark_seen', 'email_move_processed', 'mfastatus', 'cronjobstatus', 'useraction_status', 'updated_by' => Auth::user()->id]);
 
         foreach ($data as $key => $value) {
             if ($setting->$key != $value) {
@@ -495,5 +497,19 @@ class SettingsController extends Controller
         Artisan::call('run:artisancommands');
 
         return back()->with('success', '✅ Cleanup completed successfully.');
+    }
+
+    public function testImapConnection(ImapService $imapService)
+    {
+        return response()->json(
+            $imapService->testConnection()
+        );
+    }
+
+    public function testSmtpConnection(SmtpService $smtpService)
+    {
+        return response()->json(
+            $smtpService->testConnection()
+        );
     }
 }
