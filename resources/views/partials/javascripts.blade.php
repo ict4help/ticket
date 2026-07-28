@@ -6,7 +6,7 @@
 
 <script type="text/javascript" src="{{ asset('quickadmin/js') }}/2.9.2-semantic.min.js"></script>
 <script type="text/javascript" src="{{ asset('quickadmin/js') }}/2.0.8-js-dataTables.js"></script>
-<script type="text/javascript" src="{{ asset('quickadmin/js') }}/2.0.8-js-dataTables.semanticui.js"></script>
+<script type="text/javascript" src="{{ asset('quickadmin/js') }}/2.0.8-js-dataTables.semanticui.js"></script> <!-- Handle the Search design -->
 <script type="text/javascript" src="{{ asset('quickadmin/js') }}/3.0.2-js-dataTables.buttons.js"></script>
 <script type="text/javascript" src="{{ asset('quickadmin/js') }}/3.0.2-js-buttons.semanticui.js"></script>
 <script type="text/javascript" src="{{ asset('quickadmin/js') }}/3.10.1-jszip.min.js"></script>
@@ -124,7 +124,7 @@ const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstra
         responsive: true,
         width: '100%',
         scrollX: true,
-        pageLength: 20,
+        pageLength: 25,
         lengthMenu: [[10, 25, 50, -1], [10, 25, 50, 100, "All"]],
         order: [[1, 'desc']],
         layout: {

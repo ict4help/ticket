@@ -41,6 +41,7 @@ Route::middleware('auth')->group(function () {
 
     //User
     Route::resource('user', 'App\Http\Controllers\UsersController');
+    Route::post('/user/massDestroy', [App\Http\Controllers\UsersController::class, 'massDestroy'])->name('user.massDestroy');
     Route::get('/users', [App\Http\Controllers\UsersController::class, 'list'])->name('users.list');
 
     //Setting
@@ -88,15 +89,18 @@ Route::middleware('auth')->group(function () {
 
     //Note
     Route::resource('note', 'App\Http\Controllers\ArticleNotesController');
+    Route::post('/note/massDestroy', [App\Http\Controllers\ArticleNotesController::class, 'massDestroy'])->name('note.massDestroy');
 
     //Attachment
     Route::resource('attachment', 'App\Http\Controllers\AttachmentsController');
 
     //Company
     Route::resource('company', 'App\Http\Controllers\CompaniesController');
+    Route::post('/company/massDestroy', [App\Http\Controllers\CompaniesController::class, 'massDestroy'])->name('company.massDestroy');
 
     //Customer
     Route::resource('customer', 'App\Http\Controllers\CustomersController');
+    Route::post('/customer/massDestroy', [App\Http\Controllers\CustomersController::class, 'massDestroy'])->name('customer.massDestroy');
 
     //Filter
     Route::resource('filter', 'App\Http\Controllers\FiltersController');
@@ -108,6 +112,7 @@ Route::middleware('auth')->group(function () {
 
     //UserAction
     Route::resource('useraction', 'App\Http\Controllers\UserActionsController');
+    Route::post('/useraction/massDestroy', [App\Http\Controllers\UserActionsController::class, 'massDestroy'])->name('useraction.massDestroy');
     Route::post('useraction_mass_destroy', ['uses' => 'App\Http\Controllers\UserActionsController@massDestroy', 'as' => 'useraction.mass_destroy']);
     Route::get('useraction_deleteall', [App\Http\Controllers\UserActionsController::class, 'DeleteAll'])->name('useraction.DeleteAll');
     Route::get('/useraction/{userAction}/changes', [App\Http\Controllers\UserActionsController::class, 'changes'])->name('useraction.changes');

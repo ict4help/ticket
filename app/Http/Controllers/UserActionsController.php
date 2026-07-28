@@ -95,6 +95,22 @@ class UserActionsController extends Controller
         }        
     }
 
+    /**
+     * Delete all selected at once.
+     *
+     * @param Request $request
+     */
+    public function massDestroy(Request $request)
+    {
+        if ($request->input('ids')) {
+            $entries = UserAction::whereIn('id', $request->input('ids'))->get();
+
+            foreach ($entries as $entry) {
+                $entry->delete();
+            }
+        }
+    }
+
     public function changes(UserAction $userAction)
     {
         if (!$userAction->changes) {

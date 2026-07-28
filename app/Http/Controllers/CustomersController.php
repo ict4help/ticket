@@ -103,4 +103,20 @@ class CustomersController extends Controller
 
         return redirect()->route('ticket.index')->with('success', 'Record deleted!');
     }
+
+    /**
+     * Delete all selected at once.
+     *
+     * @param Request $request
+     */
+    public function massDestroy(Request $request)
+    {
+        if ($request->input('ids')) {
+            $entries = Customer::whereIn('id', $request->input('ids'))->get();
+
+            foreach ($entries as $entry) {
+                $entry->delete();
+            }
+        }
+    }
 }

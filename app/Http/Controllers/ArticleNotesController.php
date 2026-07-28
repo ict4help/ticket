@@ -84,4 +84,20 @@ class ArticleNotesController extends Controller
     {
         //
     }
+
+    /**
+     * Delete all selected at once.
+     *
+     * @param Request $request
+     */
+    public function massDestroy(Request $request)
+    {
+        if ($request->input('ids')) {
+            $entries = ArticleNote::whereIn('id', $request->input('ids'))->get();
+
+            foreach ($entries as $entry) {
+                $entry->delete();
+            }
+        }
+    }
 }

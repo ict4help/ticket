@@ -28,6 +28,7 @@
                             <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($customers) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
                                 <thead>
                                     <tr class="text-bg-secondary">
+                                        <th class="text-center"><input type="checkbox" id="select-all"></th>
                                         <th>{{ __('ID') }}</th>
                                         <th>{{ __('Name') }}</th>
                                         <th>{{ __('Email') }}</th>
@@ -48,6 +49,7 @@
                                                 data-company="{{ $customer->company_id }}"
                                                 data-update="{{ route('customer.update', $customer) }}"
                                                 >
+                                                <td class="text-center"><input type="checkbox" class="row-checkbox" value="{{ $customer->id }}"></td>
                                                 <td>{{ $customer->id }}</td>
                                                 <td>{{ $customer->name }}</td>
                                                 <td>{{ $customer->email }}</td>
@@ -72,6 +74,12 @@
     @include('customer.create')
     @include('customer.edit')
     @include('customer.show')
+
+    @push('scripts')
+        <script>
+            window.route_mass_crud_entries_destroy = "{{ route('customer.massDestroy') }}";
+        </script>
+    @endpush
 
     @push('scripts')
         <script>

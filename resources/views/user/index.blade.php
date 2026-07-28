@@ -35,6 +35,7 @@
                             <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($users) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
                                 <thead>
                                     <tr class="text-bg-secondary">
+                                        <th class="text-center"><input type="checkbox" id="select-all"></th>
                                         <th>{{ __('ID') }}</th>
                                         <th>{{ __('Name') }}</th>
                                         <th>{{ __('Status') }}</th>
@@ -58,6 +59,7 @@
                                                 data-password="{{ $user->password }}"
                                                 data-update="{{ route('user.update', $user) }}"
                                                 >
+                                                <td class="text-center"><input type="checkbox" class="row-checkbox" value="{{ $user->id }}"></td>
                                                 <td>{{ $user->id }}</td>
                                                 <td>{{ $user->name }}</td>
                                                 <td>{{ $user->status }}</td>
@@ -85,6 +87,12 @@
     @include('user.create')
     @include('user.edit')
     @include('user.show')
+
+    @push('scripts')
+        <script>
+            window.route_mass_crud_entries_destroy = "{{ route('user.massDestroy') }}";
+        </script>
+    @endpush
 
     @push('scripts')
         <script>

@@ -297,7 +297,7 @@ class TicketsController extends Controller
     }
 
     /**
-     * Delete all selected Assets at once.
+     * Delete all selected at once.
      *
      * @param Request $request
      */

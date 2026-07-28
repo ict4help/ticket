@@ -19,7 +19,7 @@
                             <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($useractions) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
                                 <thead>
                                     <tr>
-                                        <!-- <th style="text-align:center;"><input type="checkbox" id="select-all" /></th> -->
+                                        <th class="text-center"><input type="checkbox" id="select-all"></th>
                                         <th>{{ __('ID') }}</th>
                                         <th>{{ __('User') }}</th>
                                         <th>{{ __('Action') }}</th>
@@ -36,6 +36,7 @@
                                     @if (count($useractions) > 0)
                                         @foreach ($useractions as $useraction)
                                             <tr data-entry-id="{{ $useraction->id }}">
+                                                <td class="text-center"><input type="checkbox" class="row-checkbox" value="{{ $useraction->id }}"></td>
                                                 <td>{{ $useraction->id }}</td>
                                                 <td>{!! $useraction->user['name'] ?? ''!!}</td>
                                                 <td>{{ $useraction->action }}</td>
@@ -74,6 +75,12 @@
         </div>@include('useraction.modal')
     @else
     @endif
+
+    @push('scripts')
+        <script>
+            window.route_mass_crud_entries_destroy = "{{ route('useraction.massDestroy') }}";
+        </script>
+    @endpush
 
     @push('scripts')
         <script>
