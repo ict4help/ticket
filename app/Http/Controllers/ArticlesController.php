@@ -30,7 +30,12 @@ class ArticlesController extends Controller
         $articles = Article::mine()->orderBy('id', 'desc')->get();
 
         $myDraftArticles = Article::mine()->where('status', 'Draft')->get();
-        $articleNotes = ArticleNote::orderBy('id', 'desc')->latest('updated_at')->take(10)->get();
+
+        if (auth()->user()->isAdmin() || auth()->user()->isAdmin()) {
+            $articleNotes = ArticleNote::orderBy('id', 'desc')->latest('updated_at')->take(10)->get();
+        }
+
+        $articleNotes = ArticleNote::mine()->orderBy('id', 'desc')->latest('updated_at')->take(10)->get();
 
         return view('article.index', compact('articles', 'myDraftArticles', 'articleNotes'));
     }
