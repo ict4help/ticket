@@ -169,7 +169,7 @@ class ArticlesController extends Controller
         if ($article->direction == 'Outgoing') {
             return redirect()->back()->with('erroroops', __('Cannot Reply. The Article is created by an Agent for Outgoing!'));
         }
-        if ($article->ticket->status == 'New') {
+        elseif ($article->ticket->status == 'New') {
             return redirect()->back()->with('erroroops', __('Cannot Reply. Take the Ownership by Locking the Ticket first!'));
         }
         elseif ($article->ticket->status == 'Closed') {

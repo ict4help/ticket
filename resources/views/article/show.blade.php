@@ -27,7 +27,7 @@
                                 </span>
                                 <b>{{ __('Note') }}</b>
                             </a>                
-                            @if($article->direction === 'Incoming')
+                            @if($article->direction === 'Incoming' && $article->ticket->status !== 'Closed')
                                 <a href="{{ route('articles.reply', $article->id) }}" class="btn btn-sm btn-success text-white">
                                     <span class="badge">
                                         <i class="bi bi-arrow-right-square"></i>

@@ -34,7 +34,7 @@ const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstra
 </script>
 
 <!-- <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> -->
-<script src="{{ asset('quickadmin/js/sweetalert2.min.js') }}"></script>
+<script src="{{ asset('quickadmin/js/sweetalert2_11.js') }}"></script>
 <script>
     // Select All
     $(document).on('change', '#select-all', function () {
