@@ -6,7 +6,9 @@
     @endpush
 
 <x-slot:right>
-    @include('containers.user_online')
+    @if(auth()->user()->isAdmin() || auth()->user()->isAgent()) 
+        @include('containers.user_online')
+    @endif
     @include('containers.ticket_details')
     @include('containers.note_recent_activity')
 </x-slot:right>

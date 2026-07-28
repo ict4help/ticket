@@ -1,7 +1,9 @@
 <x-app-layout>
     
     <x-slot:right>  
-        @include('containers.user_online')
+        @if(auth()->user()->isAdmin() || auth()->user()->isAgent()) 
+            @include('containers.user_online')
+        @endif
     </x-slot:right>
 
     <div class="row justify-content-center py-2 p-2">

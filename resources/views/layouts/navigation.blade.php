@@ -43,7 +43,7 @@
                     </a>
                 </li>
 
-                @if(Auth::user()->role == 'Admin' OR Auth::user()->role == 'Agent')
+                @if(auth()->user()->isAdmin() || auth()->user()->isAgent())
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('mailqueue.*') ? 'active fw-semibold' : '' }}" href="{{ route('mailqueue.index') }}">
                              {{ __('Mail Queue') }}

@@ -10,15 +10,17 @@
         </div>
     </div> -->
 
-    @if(Auth::user()->role == 'Admin' OR Auth::user()->role == 'Agent')
+    @if(auth()->user()->isAdmin() || auth()->user()->isAgent())
         @include('containers.ticket_chart_agent')        
     @else
         @include('containers.ticket_chart_user') 
     @endif    
 
     <x-slot:right>
-        @include('containers.user_online')
-    @if(Auth::user()->role == 'Admin' OR Auth::user()->role == 'Agent')
+        @if(auth()->user()->isAdmin() || auth()->user()->isAgent()) 
+            @include('containers.user_online')
+        @endif
+    @if(auth()->user()->isAdmin() || auth()->user()->isAgent())
         @include('containers.user_status_count')
         @include('containers.ticket_status_agent_count')
         @include('containers.ticket_recent_activity')
@@ -31,7 +33,7 @@
 
 </x-app-layout>
 
-@if(Auth::user()->role == 'Admin' OR Auth::user()->role == 'Agent')
+@if(auth()->user()->isAdmin() || auth()->user()->isAgent())
     @include('containers.dashboard_chart_agent')
 @else
     @include('containers.dashboard_chart_user')

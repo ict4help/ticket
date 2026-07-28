@@ -1,10 +1,12 @@
 <x-app-layout>
 
     <x-slot:right>  
-        @include('containers.user_online')
+        @if(auth()->user()->isAdmin() || auth()->user()->isAgent()) 
+            @include('containers.user_online')
+        @endif
     </x-slot:right>
     
-    @if(Auth::user()->role == 'Admin' OR Auth::user()->role == 'Agent') 
+    @if(auth()->user()->isAdmin() || auth()->user()->isAgent()) 
         <div class="row justify-content-center py-2 p-2">
             <div class="col-md-12">
                 <div class="card shadow">

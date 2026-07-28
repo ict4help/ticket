@@ -1,11 +1,13 @@
 <x-app-layout>
 
     <x-slot:right>  
-        @include('containers.user_online')
+        @if(auth()->user()->isAdmin() || auth()->user()->isAgent()) 
+            @include('containers.user_online')
+        @endif
         @include('containers.ticket_recent_activity')
     </x-slot:right>
     
-    @if(Auth::user()->role == 'Admin' OR Auth::user()->role == 'Agent')
+    @if(auth()->user()->isAdmin() || auth()->user()->isAgent())
         @include('containers.ticket_new')
         @include('containers.ticket_open_mine')
     @elseif(Auth::user()->role == 'User')

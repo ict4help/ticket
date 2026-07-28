@@ -49,7 +49,9 @@
     </div>
 
     <x-slot:right>  
-        @include('containers.user_online')
+        @if(auth()->user()->isAdmin() || auth()->user()->isAgent()) 
+            @include('containers.user_online')
+        @endif
     </x-slot:right>
 
 </x-app-layout>

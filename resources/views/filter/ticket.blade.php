@@ -1,7 +1,9 @@
 <x-app-layout>
 
     <x-slot:right>  
-        @include('containers.user_online')
+        @if(auth()->user()->isAdmin() || auth()->user()->isAgent()) 
+            @include('containers.user_online')
+        @endif
         @include('containers.ticket_recent_activity')
     </x-slot:right>
 

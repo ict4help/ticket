@@ -1,8 +1,9 @@
 <x-app-layout>
 
-    <x-slot:right>  
-        <!-- @include('containers.user_online') -->
-        @include('containers.user_online')
+    <x-slot:right>
+        @if(auth()->user()->isAdmin() || auth()->user()->isAgent()) 
+            @include('containers.user_online')
+        @endif
         @include('containers.ticket_details')
         @include('containers.ticket_attachments')
         @include('containers.note_recent_activity') 

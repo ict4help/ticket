@@ -24,8 +24,8 @@ class ArticleNoteFactory extends Factory
         return [
             'article_id'    => $article?->id ?? 1,
             'a_note'        => $notePath,
-            'created_by'    => fake()->randomElement([3, 4]),
-            'updated_by'    => fake()->randomElement([3, 4]),
+            'created_by'    => 3,
+            'updated_by'    => 3,
         ];
     }
 }

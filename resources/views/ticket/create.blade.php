@@ -1,7 +1,9 @@
 <x-app-layout>
 
     @push('styles')
-        @include('partials.stylesheets_ticket')
+        @if(auth()->user()->isAdmin() || auth()->user()->isAgent()) 
+            @include('containers.user_online')
+        @endif
         @include('partials.stylesheets_suneditor')  
     @endpush
 
