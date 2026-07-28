@@ -70,6 +70,7 @@ Route::middleware('auth')->group(function () {
 
     //Ticket
     Route::resource('ticket', 'App\Http\Controllers\TicketsController');
+    Route::post('/ticket/massDestroy', [App\Http\Controllers\TicketsController::class, 'massDestroy'])->name('ticket.massDestroy');
     Route::patch('/ticket/{ticket}/restore', [App\Http\Controllers\TicketsController::class, 'restore'])->name('ticket.restore');
     Route::get('/tickets', [App\Http\Controllers\TicketsController::class, 'list'])->name('tickets.list');
     Route::get('/ticket/{ticket}/lock', [App\Http\Controllers\TicketsController::class, 'openTicket'])->name('ticket.lock');

@@ -82,9 +82,9 @@
                 </div>
             </footer>
         </div>
-        @include('partials.javascripts')
-
         <!-- Page-specific JS -->
         @stack('scripts')
+
+        @include('partials.javascripts')        
     </body>
 </html>

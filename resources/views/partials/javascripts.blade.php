@@ -33,7 +33,116 @@ const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstra
     });
 </script>
 
+<!-- <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> -->
+<script src="{{ asset('quickadmin/js/sweetalert2.min.js') }}"></script>
 <script>
+    // Select All
+    $(document).on('change', '#select-all', function () {
+        $('#example tbody .row-checkbox').prop('checked', this.checked);
+    });
+
+    // Actualize Select All
+    $(document).on('change', '#example .row-checkbox', function () {
+        $('#select-all').prop(
+            'checked',
+            $('#example .row-checkbox').length ===
+            $('#example .row-checkbox:checked').length
+        );
+    });
+
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
+</script>
+<script>
+    /* We use datatable class for all tables */    
+
+    let buttons = ['copy', 'csv', 'excel', 'print', 'pageLength'];
+
+    // console.log(buttons);
+
+    // Add Mass Delete button only if the page defines a route
+    if (window.route_mass_crud_entries_destroy) {
+
+        buttons.push({
+            text: '<i class="fa-solid fa-trash"></i> Delete Selected',
+            className: 'btn btn-danger',
+
+            action: function () {
+
+                let ids = $('.row-checkbox:checked').map(function () {
+                    return this.value;
+                }).get();
+
+                if (ids.length === 0) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'No records selected',
+                        text: 'Please select at least one record.'
+                    });
+                    return;
+                }
+
+                Swal.fire({
+                    title: 'Delete selected records?',
+                    html: `You are about to delete <b>${ids.length}</b> record(s).<br>This action cannot be undone.`,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'Delete',
+                    cancelButtonText: 'Cancel'
+                }).then((result) => {
+
+                    if (!result.isConfirmed) {
+                        return;
+                    }
+
+                    $.post(window.route_mass_crud_entries_destroy, {
+                        ids: ids
+                    }, function () {
+                        location.reload();
+                    }).fail(function () {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: 'Unable to delete the selected records.'
+                        });
+                    });
+
+                });
+
+            }
+        });
+
+    }
+
+    const table = $('.datatable').DataTable({
+        autoWidth: true,
+        responsive: true,
+        width: '100%',
+        scrollX: true,
+        pageLength: 20,
+        lengthMenu: [[10, 25, 50, -1], [10, 25, 50, 100, "All"]],
+        order: [[1, 'desc']],
+        layout: {
+            topStart: {
+                buttons: buttons
+            }
+        },
+        columnDefs: [
+            {
+                targets: 0,
+                orderable: false,
+                searchable: false
+            }
+        ],
+    });
+</script>
+
+<!-- <script>
     /*We use datatable class for all to fetch more than 2 tables in the page - with id="example" as #example doesnt work well when the page is small - cannot be seen the arrows for the hidden columns*/
     const table = $('.datatable').DataTable({
         autoWidth: true,
@@ -49,7 +158,7 @@ const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstra
             }
         }
     });
-</script>
+</script> -->
 
 <script>
     const timezone = @json($appSetting->timezone ?? 'UTC');

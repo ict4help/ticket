@@ -51,6 +51,7 @@
                         <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($newTickets) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
                             <thead>
                                 <tr class="text-bg-secondary">
+                                    <th class="text-center"><input type="checkbox" id="select-all"></th>
                                     <th>{{ __('ID') }}</th>
                                     <th>{{ __('T#') }}</th>
                                     <th>{{ __('Status') }}</th>
@@ -66,6 +67,7 @@
                                 @if (count($newTickets) > 0)
                                     @foreach($newTickets as $ticket)
                                         <tr>
+                                            <td class="text-center"><input type="checkbox" class="row-checkbox" value="{{ $ticket->id }}"></td>
                                             <td>{{ $ticket->id }}</td>
                                             <td>{{ $ticket->ticket_number }}</td>
                                             <td>{{ $ticket->status }}</td>
@@ -92,3 +94,9 @@
         </div>
     </div>
 </div>
+
+@push('scripts')
+<script>
+    window.route_mass_crud_entries_destroy = "{{ route('ticket.massDestroy') }}";
+</script>
+@endpush

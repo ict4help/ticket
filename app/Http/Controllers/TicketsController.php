@@ -296,6 +296,22 @@ class TicketsController extends Controller
         return redirect()->route('ticket.index')->with('success', 'Record updated to status Junk!');
     }
 
+    /**
+     * Delete all selected Assets at once.
+     *
+     * @param Request $request
+     */
+    public function massDestroy(Request $request)
+    {
+        if ($request->input('ids')) {
+            $entries = Ticket::whereIn('id', $request->input('ids'))->get();
+
+            foreach ($entries as $entry) {
+                $entry->delete();
+            }
+        }
+    }
+
     public function restore(Ticket $ticket)
     {
         $ticket->update([
