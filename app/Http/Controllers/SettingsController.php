@@ -115,24 +115,37 @@ class SettingsController extends Controller
         $envPath = base_path('.env');
         $envContent = File::get($envPath);
 
-        // IMAP
-        $envContent = preg_replace('/IMAP_HOST=.*/', 'IMAP_HOST=' . $request->imap_host, $envContent);
+        /*IMAP*/
+        // IMAP Host
+        if ($request->filled('imap_host')) {
+            $envContent = preg_replace('/^IMAP_HOST=.*/m', 'IMAP_HOST=' . $request->imap_host, $envContent);
+        }
         $envContent = preg_replace('/IMAP_PORT=.*/', 'IMAP_PORT=' . $request->imap_port, $envContent);
         $envContent = preg_replace('/IMAP_ENCRYPTION=.*/', 'IMAP_ENCRYPTION=' . $request->imap_encryption, $envContent);
         $envContent = preg_replace('/IMAP_VALIDATE_CERT=.*/', 'IMAP_VALIDATE_CERT=' . $request->imap_validate_cert, $envContent);
-        $envContent = preg_replace('/IMAP_USERNAME=.*/', 'IMAP_USERNAME=' . $request->imap_username, $envContent);
+        // $envContent = preg_replace('/IMAP_USERNAME=.*/', 'IMAP_USERNAME=' . $request->imap_username, $envContent);
+        // IMAP Username
+        if ($request->filled('imap_username')) {
+            $envContent = preg_replace('/^IMAP_USERNAME=.*/m', 'IMAP_USERNAME=' . $request->imap_username, $envContent);
+        }
         // IMAP Password
         if ($request->filled('imap_password')) {
             $envContent = preg_replace('/^IMAP_PASSWORD=.*/m', 'IMAP_PASSWORD=' . $request->imap_password, $envContent);
         }
         $envContent = preg_replace('/IMAP_PROTOCOL=.*/', 'IMAP_PROTOCOL=' . $request->imap_protocol, $envContent);
 
-        // SMTP
+        /*SMTP*/
         $envContent = preg_replace('/MAIL_MAILER=.*/', 'MAIL_MAILER=' . $request->smtp_driver, $envContent);
-        $envContent = preg_replace('/MAIL_HOST=.*/', 'MAIL_HOST=' . $request->smtp_host, $envContent);
+        // SMTP Host
+        if ($request->filled('smtp_password')) {
+            $envContent = preg_replace('/^MAIL_HOST=.*/m', 'MAIL_HOST=' . $request->smtp_host, $envContent);
+        }
         $envContent = preg_replace('/MAIL_PORT=.*/', 'MAIL_PORT=' . $request->smtp_port, $envContent);
-        $envContent = preg_replace('/MAIL_USERNAME=.*/', 'MAIL_USERNAME=' . $request->smtp_username, $envContent);
-                // SMTP Password
+        // SMTP Username
+        if ($request->filled('smtp_password')) {
+            $envContent = preg_replace('/^MAIL_USERNAME=.*/m', 'MAIL_USERNAME=' . $request->smtp_username, $envContent);
+        }
+        // SMTP Password
         if ($request->filled('smtp_password')) {
             $envContent = preg_replace('/^MAIL_PASSWORD=.*/m', 'MAIL_PASSWORD=' . $request->smtp_password, $envContent);
         }
@@ -143,16 +156,17 @@ class SettingsController extends Controller
 
         // Also update runtime config immediately
         config([
-            'imap.accounts.default.host' => $request->db_connection,
+            // 'imap.accounts.default.host' => $request->db_connection,
+            'imap.accounts.default.username' => $request->filled('imap_host') ? $request->imap_host : config('imap.accounts.default.imap_host'),
             'imap.accounts.default.port' => $request->imap_port,
             'imap.accounts.default.encryption' => $request->imap_encryption,
             'imap.accounts.default.validate_cert' => $request->imap_validate_cert,
-            'imap.accounts.default.username' => $request->imap_username,
+            'imap.accounts.default.username' => $request->filled('imap_username') ? $request->imap_username : config('imap.accounts.default.username'),
             'imap.accounts.default.password' => $request->filled('imap_password') ? $request->imap_password : config('imap.accounts.default.password'),
             'imap.accounts.default.protocol' => $request->imap_protocol,
 
             'mail.mailers.smtp.transport' => $request->smtp_driver,
-            'mail.mailers.smtp.host' => $request->smtp_host,
+            'mail.mailers.smtp.host' => $request->filled('smtp_host') ? $request->smtp_host : config('imap.accounts.default.smtp_host'),
             'mail.mailers.smtp.port' => $request->smtp_port,
             'mail.mailers.smtp.username' => $request->smtp_username,
             'mail.mailers.smtp.password' => $request->filled('smtp_password') ? $request->smtp_password : config('mail.mailers.smtp.password'),

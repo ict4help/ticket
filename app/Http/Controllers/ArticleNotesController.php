@@ -74,7 +74,22 @@ class ArticleNotesController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $request->validate([
+            'a_note' => 'required|string',
+        ]);
+
+        $note = ArticleNote::findOrFail($id);
+
+        $article = $note->article;
+        $ticket = $article->ticket;
+
+        // Salvează conținutul în Storage
+        $path = ArticleService::saveNoteBody($ticket, $article, $request->a_note);
+
+        // Actualizează calea în baza de date
+        $note->update(['a_note' => $path, 'updated_by' => auth()->id(),]);
+
+        return back()->with('success', 'Note updated successfully.');
     }
 
     /**
@@ -92,12 +107,12 @@ class ArticleNotesController extends Controller
      */
     public function massDestroy(Request $request)
     {
-        if ($request->input('ids')) {
+        /*if ($request->input('ids')) {
             $entries = ArticleNote::whereIn('id', $request->input('ids'))->get();
 
             foreach ($entries as $entry) {
                 $entry->delete();
             }
-        }
+        }*/
     }
 }

@@ -1,21 +1,15 @@
-@php
-	use App\Services\ArticleService;
-@endphp
 <!-- Modal -->
 <div class="modal fade" id="noteShowModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="noteShowModalLabel" aria-hidden="true">
 	<div class="modal-dialog">
 		<div class="modal-content">
 			<div class="modal-header">
-				<h1 class="modal-title fs-5" id="noteShowModalLabel">{{ __('Note') }} for {{ __('Article ID:') }} {{ $note->article_id }}</h1>
+				<h1 class="modal-title fs-5" id="noteShowModalLabel">{{ __(' | Show | ') }} {{ __('Article ID: ') }}<span id="noteShowArticleId"></span>{{ __(' - Note ID: ') }}<span id="noteShowId"></span></h1>
 				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			</div>
 			<div class="modal-body">
 				<div class="mb-3">
-		            <label for="noteCreateName" class="form-label">{{ __('Message') }}</label>
-		            @php
-                        $content = ArticleService::getNoteContent($note);
-                    @endphp
-		            <textarea class="form-control" name="a_note" id="noteShowBody" rows="4" disabled>{{ $content }}</textarea>
+		            <label for="noteShowBody" class="form-label">{{ __('Message') }}</label>
+		            <textarea class="form-control" name="a_note" id="noteShowBody" rows="4" readonly></textarea>
 		         </div>
 			</div>
 

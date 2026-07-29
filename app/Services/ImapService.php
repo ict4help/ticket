@@ -20,28 +20,19 @@ class ImapService
     {
         try {
 
-            $client = $this->connect();
-
-            $folders = [];
-
-            foreach ($client->getFolders() as $folder) {
-                $folders[] = [
-                    'name' => $folder->name,
-                    'path' => $folder->path,
-                ];
-            }
+            $this->connect();
 
             return [
                 'success' => true,
                 'message' => 'IMAP connection successful.',
-                'folders' => $folders,
+                'folders' => $this->getFoldersPath(),
             ];
 
         } catch (\Throwable $e) {
 
             return [
                 'success' => false,
-                'message' => 'IMAP connection failed. Check the credentials.' .$e->getMessage(),
+                'message' => 'IMAP connection failed. Check the credentials. ' . $e->getMessage(),
                 'folders' => [],
             ];
 
@@ -71,7 +62,19 @@ class ImapService
         }
     }
 
-    public function getFoldersPath(): array
+    private function flattenFolders($folders, array &$list = []): void
+    {
+        foreach ($folders as $folder) {
+
+            $list[] = $folder->path;
+
+            if ($folder->hasChildren()) {
+                $this->flattenFolders($folder->children, $list);
+            }
+        }
+    }
+
+    /*public function getFoldersPath(): array
     {
         $client = $this->connect();
 
@@ -92,6 +95,27 @@ class ImapService
             ];
 
         }
+
+        return $folders;
+    }*/
+
+    public function getFoldersPath(): array
+    {
+        $client = $this->connect();
+
+        if (!$client) {
+            return [];
+        }
+
+        $imapFolders = $client->getFolders();
+
+        // dd($imapFolders->first());
+
+        $folders = [];
+
+        $this->flattenFolders($imapFolders, $folders);
+
+        sort($folders, SORT_NATURAL | SORT_FLAG_CASE);
 
         return $folders;
     }

@@ -3,7 +3,7 @@
 	<div class="modal-dialog">
 		<div class="modal-content">
 			<div class="modal-header">
-				<h1 class="modal-title fs-5" id="noteCreateModalLabel">{{ __('Note') }} for {{ __('Article ID:') }} {{ $article->id }}</h1>
+				<h1 class="modal-title fs-5" id="noteCreateModalLabel">{{ __('Note | Create') }} for {{ __('Article ID:') }} {{ $article->id }}</h1>
 				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			</div>
 			<form action="{{ route('note.store') }}" method="POST" enctype="multipart/form-data">

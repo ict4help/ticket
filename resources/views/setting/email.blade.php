@@ -59,17 +59,17 @@
 
                     <div class="mb-3">
                         <label class="form-label">{{ __('FETCH FOLDER') }}</label>
-                        <input type="text" class="form-control" id="fetchFolder" name="email_fetch_folder" value="{{ old('email_fetch_folder', $setting?->email_fetch_folder) }}" placeholder="click on Test then select the folders for Fetch...">
+                        <input type="text" class="form-control" id="fetchFolder" name="email_fetch_folder" value="{{ old('email_fetch_folder', $setting?->email_fetch_folder) }}" placeholder="Click on Test then select the folders...">
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label">{{ __('PROCESSED FOLDER') }}</label>
-                        <input type="text" class="form-control" id="processedFolder" name="email_processed_folder" value="{{ old('email_processed_folder', $setting?->email_processed_folder) }}" placeholder="click on Test then select the folders for Processed/Move">
+                        <input type="text" class="form-control" id="processedFolder" name="email_processed_folder" value="{{ old('email_processed_folder', $setting?->email_processed_folder) }}" placeholder="Click on Test then select the folders...">
                     </div>                    
 
                     <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="imapHost">{{ __('IMAP HOST') }}</label>
-                        <input type="text" name="imap_host" value="{{ old('imap_host', config('imap.accounts.default.host')) }}" id="imapHost" class="form-control" aria-label="imapHost" placeholder="imap.server.com, mail.server.com...">
+                        <input type="text" name="imap_host" id="imapHost" class="form-control" aria-label="imapHost" placeholder="Type only if you want to update it...">
                     </div>
                     <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="imapPort">{{ __('IMAP PORT') }}</label>
@@ -85,11 +85,11 @@
                     </div>
                     <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="imapUsername">{{ __('IMAP USERNAME') }}</label>
-                        <input type="text" name="imap_username" value="{{ old('imap_username', config('imap.accounts.default.username')) }}" id="imapUsername" class="form-control" aria-label="imapUsername">
+                        <input type="text" name="imap_username" id="imapUsername" class="form-control" aria-label="imapUsername" placeholder="Type only if you want to update it...">
                     </div>
                     <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="imapPassword">{{ __('IMAP PASSWORD') }}</label>
-                        <input type="text" name="imap_password" id="imapPassword" class="form-control" aria-label="imapPassword">
+                        <input type="text" name="imap_password" id="imapPassword" class="form-control" aria-label="imapPassword" placeholder="Type only if you want to update it...">
                     </div>
                     <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="imapProtocol">{{ __('IMAP PROTOCOL') }}</label>
@@ -108,7 +108,7 @@
                     </div>
                     <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="smtpHost">{{ __('SMTP MAIL HOST') }}</label>
-                        <input type="text" name="smtp_host" value="{{ old('smtp_host', config('mail.mailers.smtp.host')) }}" id="smtpHost" class="form-control" aria-label="smtpHost" placeholder="smtp.server.com, 127.0.0.1...">
+                        <input type="text" name="smtp_host" id="smtpHost" class="form-control" aria-label="smtpHost" placeholder="Type only if you want to update it...">
                     </div>
                     <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="smtpPort">{{ __('SMTP MAIL PORT') }}</label>
@@ -116,11 +116,11 @@
                     </div>
                     <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="smtpUsername">{{ __('SMTP MAIL USERNAME') }}</label>
-                        <input type="text" name="smtp_username" value="{{ old('smtp_username', config('mail.mailers.smtp.username')) }}" id="smtpUsername" class="form-control" aria-label="smtpUsername" placeholder="username@server.com...">
+                        <input type="text" name="smtp_username" id="smtpUsername" class="form-control" aria-label="smtpUsername" placeholder="Type only if you want to update it...">
                     </div>
                     <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="smtpPassword">{{ __('SMTP MAIL PASSWORD') }}</label>
-                        <input type="text" name="smtp_password" id="smtpPassword" class="form-control" aria-label="smtpPassword">
+                        <input type="text" name="smtp_password" id="smtpPassword" class="form-control" aria-label="smtpPassword" placeholder="Type only if you want to update it...">
                     </div>
                     <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="smtpEncryption">{{ __('SMTP ENCRYPTION') }}</label>
@@ -167,8 +167,8 @@
                 const fetchValue = document.getElementById('fetchFolder').value;
                 const processedValue = document.getElementById('processedFolder').value;
 
-                const options = data.folders.map(f =>
-                    `<option value="${f.path}">${f.path}</option>`
+                const options = data.folders.map(folder =>
+                    `<option value="${folder}">${folder}</option>`
                 ).join('');
 
                 document.getElementById('fetchFolder').outerHTML = `
