@@ -158,10 +158,21 @@
                                         <span class="timeline-dot"></span>
 
                                         Read the
-                                        <a href="https://allinside.eu/ticket-system/ticket-system-installation-guide"
+                                        <a href="https://tmsdemo.allinsidemarket.eu/documentation"
                                            target="_blank"
                                            class="link-danger fw-semibold ms-1">
                                             Documentation →
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <span class="timeline-dot"></span>
+
+                                        Read the
+                                        <a href="https://allinside.eu/ticket-system/ticket-system-installation-guide"
+                                           target="_blank"
+                                           class="link-danger fw-semibold ms-1">
+                                            Installation →
                                         </a>
                                     </li>
 

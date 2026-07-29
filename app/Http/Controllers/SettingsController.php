@@ -75,7 +75,16 @@ class SettingsController extends Controller
             $updatelogs = array_reverse(array_filter(array_slice(file($updateLogFile), -100)));
         }
 
-        return view('setting.edit', compact('setting', 'timezones', 'updatelogs'));
+        $appLogFile = storage_path('logs/laravel.log');        
+
+        if (!file_exists($appLogFile)) {
+            $appLogs = ['N/A'];
+        } else {
+            // Read last 100 lines for performance
+            $appLogs = array_reverse(array_filter(array_slice(file($appLogFile), -100)));
+        }
+
+        return view('setting.edit', compact('setting', 'timezones', 'updatelogs', 'appLogs'));
     }
 
     public function update(Request $request, Setting $setting)

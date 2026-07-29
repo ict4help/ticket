@@ -5,14 +5,14 @@
                 <form action="{{ route('run.updateCleanup') }}" method="POST" onsubmit="return confirm('Are you sure you want to run cleanup?');">
                     @csrf
                     <button type="submit" class="btn btn-sm btn-success">
-                        {{ __('Run Update Cleanup Logs') }}
+                        {{ __('Clean Update Logs') }}
                     </button>
                 </form>
 
                 <form action="{{ route('run.laravelLogs') }}" method="POST" onsubmit="return confirm('Are you sure you want to run cleanup?');">
                     @csrf
                     <button type="submit" class="btn btn-sm btn-success">
-                        {{ __('Run Apllication Logs') }}
+                        {{ __('Clean Apllication Logs') }}
                     </button>
                 </form>
 
@@ -62,16 +62,16 @@
                     </div>
                     <div class="card-body">
                         <b>{{ __('Scheduler') }}</b> - schedule:run executes all tasks scheduled in the scheduler founded in route/console.php
-                        <input type="text" class="form-control" value="{{ __('* * * * *cd /home2/USER/tms.yourdomain.com && /usr/local/bin/ea-php82 schedule:run >> /home2/allinsid/tmp/ticketScheduler.log 2>&1') }}" disabled>
+                        <input type="text" class="form-control" value="{{ __('cd /home2/USER/yourdomain.com && /usr/local/bin/ea-php82 schedule:run >> /home2/USER/tmp/ticketScheduler.log 2>&1') }}" disabled>
                         <hr>
                             {{ __('OR one by one') }}
                         <hr>
                         <b>{{ __('Fetch Emails') }}</b> - tickets:fetch-emails runs automatically every minute and stops when empty (replace ea-php82 with the PHP version assigned to your domain where the app is installed).
-                        <input type="text" class="form-control" value="{{ __('cd /home2/USER/tms.yourdomain.com && /usr/local/bin/ea-php82 tickets:fetch-emails >> /home2/allinsid/tmp/fetchEmails.log 2>&1') }}" disabled>
+                        <input type="text" class="form-control" value="{{ __('cd /home2/USER/yourdomain.com && /usr/local/bin/ea-php82 tickets:fetch-emails >> /home2/USER/tmp/fetchEmails.log 2>&1') }}" disabled>
                         <b>{{ __('Queue') }}</b> - mail:process-queue runs automatically every minute and stops when empty (replace ea-php82 with the PHP version assigned to your domain where the app is installed).
-                        <input type="text" class="form-control" value="{{ __('cd /home2/USER/tms.yourdomain.com && /usr/local/bin/ea-php82 mail:process-queue >> /home2/allinsid/tmp/ticketQueue.log 2>&1') }}" disabled>
+                        <input type="text" class="form-control" value="{{ __('cd /home2/USER/yourdomain.com && /usr/local/bin/ea-php82 mail:process-queue >> /home2/USER/tmp/ticketQueue.log 2>&1') }}" disabled>
                         <b>{{ __('UserOnline') }}</b> - users:offline runs automatically every minute (replace ea-php82 with the PHP version assigned to your domain where the app is installed).
-                        <input type="text" class="form-control" value="{{ __('cd /home2/USER/tms.yourdomain.com && /usr/local/bin/ea-php82 artisan users:offline >> /home2/allinsid/tmp/userOnline.log 2>&1') }}" disabled>
+                        <input type="text" class="form-control" value="{{ __('cd /home2/USER/yourdomain.com && /usr/local/bin/ea-php82 artisan users:offline >> /home2/USER/tmp/userOnline.log 2>&1') }}" disabled>
                     </div>
                 </div>
             </div>

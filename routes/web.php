@@ -51,7 +51,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/update/import', [App\Http\Controllers\SettingsController::class, 'importUpdate'])->name('update.import');
     Route::get('/update/logs', [App\Http\Controllers\SettingsController::class, 'showUpdateLogs'])->name('update.logs');
     Route::post('/run-update-cleanup', [App\Http\Controllers\SettingsController::class, 'runUpdateCleanup'])->name('run.updateCleanup');
-    Route::post('/run-larave-logs', [App\Http\Controllers\SettingsController::class, 'laravelLogs'])->name('run.laravelLogs');
+    Route::post('/run-larave-logs', [App\Http\Controllers\SettingsController::class, 'runLaravelLogs'])->name('run.laravelLogs');
     Route::post('/run-artisan-commands', [App\Http\Controllers\SettingsController::class, 'runArtisanCommands'])->name('run.runArtisanCommands');
     Route::post('/run-all-cleanup-commands', [App\Http\Controllers\SettingsController::class, 'runAllCleanupCommands'])->name('run.runAllCleanupCommands');
     Route::get('/update/download', [App\Http\Controllers\SettingsController::class, 'downloadZip'])->name('update.download');

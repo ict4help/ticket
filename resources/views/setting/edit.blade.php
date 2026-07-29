@@ -62,6 +62,11 @@
                     </a>
 
                     <a href="#" class="list-group-item list-group-item-action"
+                       data-target="applog">
+                        <i class="bi bi-tools me-2"></i> {{ __('App Logs') }}
+                    </a>
+
+                    <a href="#" class="list-group-item list-group-item-action"
                        data-target="about">
                         <i class="bi bi-info-circle me-2"></i> {{ __('About') }}
                     </a>
@@ -113,6 +118,12 @@
                         <div class="settings-page d-none" id="maintenance">
                             <h4 class="mb-4">{{ __('Maintenance') }}</h4><hr>
                             @include('setting.maintenance')
+                        </div>
+
+                        {{-- APP LOGS --}}
+                        <div class="settings-page d-none" id="applog">
+                            <h4 class="mb-4">{{ __('App Logs') }}</h4><hr>
+                            @include('setting.applogs')
                         </div>
 
                         {{-- ABOUT --}}
