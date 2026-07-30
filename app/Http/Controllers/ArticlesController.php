@@ -154,9 +154,25 @@ class ArticlesController extends Controller
             return redirect()->back()->with('erroroops', __('The Article cannot be Deleted since is Sent! Make it as Draft first'));
         }
 
-        $article->delete();
+        $article->delete(); //We use softdelete, so not real deletion
 
         return redirect()->back()->with('success', 'Article deleted successfully.');
+    }
+
+    /**
+     * Delete all selected at once.
+     *
+     * @param Request $request
+     */
+    public function massDestroy(Request $request)
+    {
+        if ($request->input('ids')) {
+            $entries = Article::whereIn('id', $request->input('ids'))->get();
+
+            foreach ($entries as $entry) {
+                $entry->delete(); //We use softdelete, so not real deletion
+            }
+        }
     }
 
     public function download(Attachment $attachment)

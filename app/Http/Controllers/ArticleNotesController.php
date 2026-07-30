@@ -98,6 +98,11 @@ class ArticleNotesController extends Controller
     public function destroy(string $id)
     {
         //
+        $note = ArticleNote::findOrFail($id);
+
+        $note->delete(); //We use softdelete, so not real deletion
+
+        return redirect()->route('ticket.index')->with('success', 'Record deleted!');
     }
 
     /**
@@ -107,12 +112,12 @@ class ArticleNotesController extends Controller
      */
     public function massDestroy(Request $request)
     {
-        /*if ($request->input('ids')) {
+        if ($request->input('ids')) {
             $entries = ArticleNote::whereIn('id', $request->input('ids'))->get();
 
             foreach ($entries as $entry) {
-                $entry->delete();
+                $entry->delete(); //We use softdelete, so not real deletion
             }
-        }*/
+        }
     }
 }

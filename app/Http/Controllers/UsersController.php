@@ -174,9 +174,27 @@ class UsersController extends Controller
 
         if ($user->id == 1 || $user->role == 'Admin' || $user->id == 2) {
             return redirect()->back()->with('error', 'The default accounts cannot be Deleted!');
+        }else{
+            $user->delete(); //We use softdelete, so not real deletion
         }
 
         return redirect()->route('user.index')->with('success', 'Record deleted!');
+    }
+
+    /**
+     * Delete all selected at once.
+     *
+     * @param Request $request
+     */
+    public function massDestroy(Request $request)
+    {
+        if ($request->input('ids')) {
+            $entries = User::whereIn('id', $request->input('ids'))->get();
+
+            foreach ($entries as $entry) {
+                $entry->delete(); //We use softdelete, so not real deletion
+            }
+        }
     }
 
     public function list(Request $request)

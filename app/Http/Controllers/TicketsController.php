@@ -289,11 +289,13 @@ class TicketsController extends Controller
             return redirect()->route('ticket.index')->with('erroroops', 'Cannot be Deleted since is not created by you!');
         }
 
+        $ticket->delete(); //We use softdelete, so not real deletion
+
         $ticket->update([
             'status' => 'Junk',
         ]);
 
-        return redirect()->route('ticket.index')->with('success', 'Record updated to status Junk!');
+        return redirect()->route('ticket.index')->with('success', 'Record updated status to Junk!');
     }
 
     /**
@@ -307,7 +309,7 @@ class TicketsController extends Controller
             $entries = Ticket::whereIn('id', $request->input('ids'))->get();
 
             foreach ($entries as $entry) {
-                $entry->delete();
+                $entry->delete(); //We use softdelete, so not real deletion
             }
         }
     }

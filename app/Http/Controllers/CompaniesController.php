@@ -90,7 +90,7 @@ class CompaniesController extends Controller
             $company = Company::findOrFail($id);
         }
 
-        $company->delete();
+        $company->delete(); //We use softdelete, so not real deletion
 
         return redirect()->route('ticket.index')->with('success', 'Record deleted!');
     }
@@ -106,7 +106,7 @@ class CompaniesController extends Controller
             $entries = Company::whereIn('id', $request->input('ids'))->get();
 
             foreach ($entries as $entry) {
-                $entry->delete();
+                $entry->delete(); //We use softdelete, so not real deletion
             }
         }
     }

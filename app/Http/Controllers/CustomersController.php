@@ -99,7 +99,7 @@ class CustomersController extends Controller
             $customer = Customer::findOrFail($id);
         }
 
-        $customer->delete();
+        $customer->delete(); //We use softdelete, so not real deletion
 
         return redirect()->route('ticket.index')->with('success', 'Record deleted!');
     }
@@ -115,7 +115,7 @@ class CustomersController extends Controller
             $entries = Customer::whereIn('id', $request->input('ids'))->get();
 
             foreach ($entries as $entry) {
-                $entry->delete();
+                $entry->delete(); //We use softdelete, so not real deletion
             }
         }
     }
