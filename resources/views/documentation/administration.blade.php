@@ -195,40 +195,59 @@
 
             <div class="row g-3">
 
-                <div class="col-md-6">
+            <div class="col-lg-4">
 
-                    <div class="border rounded p-3 h-100">
+                <div class="border rounded p-3 h-100">
 
-                        <h5>
-                            Authentication
-                        </h5>
+                    <h5>
+                        Authentication
+                    </h5>
 
-                        <p class="mb-0">
-                            Only authenticated users can access the administration area.
-                        </p>
-
-                    </div>
-
-                </div>
-
-                <div class="col-md-6">
-
-                    <div class="border rounded p-3 h-100">
-
-                        <h5>
-                            Authorization
-                        </h5>
-
-                        <p class="mb-0">
-                            Administrative permissions determine which features each
-                            user is allowed to access.
-                        </p>
-
-                    </div>
+                    <p class="mb-0">
+                        Only authenticated users can access the administration area using
+                        secure account credentials.
+                    </p>
 
                 </div>
 
             </div>
+
+            <div class="col-lg-4">
+
+                <div class="border rounded p-3 h-100">
+
+                    <h5>
+                        Two-Factor Authentication
+                    </h5>
+
+                    <p class="mb-0">
+                        An optional second layer of security that requires a verification
+                        code in addition to the user's password, helping protect accounts
+                        from unauthorized access.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="border rounded p-3 h-100">
+
+                    <h5>
+                        Authorization
+                    </h5>
+
+                    <p class="mb-0">
+                        Roles and permissions determine which modules and actions each
+                        authenticated user is allowed to access.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
 
             <hr class="my-5">
 

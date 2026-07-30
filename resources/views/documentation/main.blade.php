@@ -121,7 +121,6 @@
                 @include('documentation.security')
                 @include('documentation.backup')
                 @include('documentation.performance')
-                @include('documentation.performance')
                 @include('documentation.faq')
                 @include('documentation.changelog')
                 @include('documentation.glossary')

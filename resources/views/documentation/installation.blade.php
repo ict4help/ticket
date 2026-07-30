@@ -22,14 +22,6 @@
 
             </div>
 
-            <p>
-                The Ticket Management System (TMS) is built on the Laravel framework and follows
-                the standard Laravel installation procedure. Before starting, ensure that your
-                server meets all requirements listed in the previous section.
-            </p>
-
-            <hr class="my-5">
-
             <h4 class="mb-3">
                 Step 1 – Upload the Application
             </h4>
@@ -44,10 +36,11 @@
                 <strong>Example</strong><br>
 
                 Application:<br>
-                <code>/home/account/tms/</code><br><br>
+                <code>/home/USER/tms/</code><br><br>
 
-                Document Root:<br>
-                <code>/home/account/tms/public</code>
+                Document Root: setup the Apache <code>httpd</code> file to redirect to public folder:<br>
+                Local: <code>DocumentRoot "${INSTALL_DIR}/www/tms/public"</code><br>
+                cPanel: <code>/home/account/tms/public</code>
             </div>
 
             <hr class="my-5">
@@ -65,12 +58,12 @@
             <hr class="my-5">
 
             <h4 class="mb-3">
-                Step 3 – Configure the Environment
+                Step 3 – Setup Process
             </h4>
 
             <p>
-                Copy the <code>.env.example</code> file to <code>.env</code> and update the
-                configuration values according to your hosting environment.
+                Open de link where the application is installed <code>http://localhost/tms</code> or <code>http://yourdomain/tms</code>
+                and fill up the necessary data.
             </p>
 
             <p>
@@ -78,43 +71,23 @@
             </p>
 
             <ul>
-                <li>Application URL</li>
-                <li>Application name</li>
-                <li>Database connection</li>
-                <li>Mail configuration</li>
-                <li>Queue configuration</li>
-                <li>Timezone</li>
-                <li>Locale</li>
+                <li>DB_CONNECTION=mysql</li>
+                <li>DB_HOST=127.0.0.1</li>
+                <li>DB_PORT=3306</li>
+                <li>DB_DATABASE=</li>
+                <li>DB_USERNAME</li>
+                <li>DB_PASSWORD</li>
             </ul>
 
             <hr class="my-5">
 
             <h4 class="mb-3">
-                Step 4 – Install Dependencies
+                Step 4 – Generate the Application Key
             </h4>
 
             <p>
-                Install all required PHP dependencies using Composer and frontend dependencies
-                using Node Package Manager (NPM).
+                Generate a unique application encryption key. There will be a button under Admin->Settings->Maintenance [Generate App Key]
             </p>
-
-<pre><code>composer install
-npm install
-npm run build
-</code></pre>
-
-            <hr class="my-5">
-
-            <h4 class="mb-3">
-                Step 5 – Generate the Application Key
-            </h4>
-
-            <p>
-                Generate a unique application encryption key.
-            </p>
-
-<pre><code>php artisan key:generate
-</code></pre>
 
             <p>
                 This key is required for encrypted sessions, cookies and application security.
@@ -123,52 +96,14 @@ npm run build
             <hr class="my-5">
 
             <h4 class="mb-3">
-                Step 6 – Run Database Migrations
-            </h4>
-
-            <p>
-                Execute all database migrations to create the required tables.
-            </p>
-
-<pre><code>php artisan migrate
-</code></pre>
-
-            <p>
-                If the application includes seeders, they may be executed after the migrations
-                to populate default data.
-            </p>
-
-<pre><code>php artisan db:seed
-</code></pre>
-
-            <hr class="my-5">
-
-            <h4 class="mb-3">
-                Step 7 – Create the Storage Link
-            </h4>
-
-            <p>
-                If public storage is used, create the symbolic link required by Laravel.
-            </p>
-
-<pre><code>php artisan storage:link
-</code></pre>
-
-            <p>
-                Private files such as ticket attachments and audit logs should remain outside
-                the public directory and be accessed only through authorized application routes.
-            </p>
-
-            <hr class="my-5">
-
-            <h4 class="mb-3">
-                Step 8 – Configure Scheduled Tasks
+                Step 5 – Configure Scheduled Tasks
             </h4>
 
             <p>
                 Laravel Scheduler should be configured to execute scheduled commands
                 automatically. This enables background processing such as email retrieval,
-                email delivery, cleanup operations and other automated tasks.
+                email delivery, cleanup operations and other automated tasks.<br>
+                There will be instructions under Admin->Settings->Maintenance [Cronjob]
             </p>
 
             <div class="alert alert-warning border-0">
@@ -180,27 +115,25 @@ npm run build
             <hr class="my-5">
 
             <h4 class="mb-3">
-                Step 9 – Configure Queue Processing
+                Step 6 – Configure Queue Processing
             </h4>
 
             <p>
-                Email delivery and other background operations are processed through Laravel
-                Queues. A queue worker should always be running in production.
+                Email delivery and other background operations are processed through App
+                Queues. A queue worker should always be running in production.<br>
+                There will be instructions under Admin->Settings->Maintenance [Cronjob]
             </p>
-
-            <pre><code>php artisan queue:work
-            </code></pre>
 
             <hr class="my-5">
 
             <h4 class="mb-3">
-                Step 10 – First Login
+                Step 7 – First Login
             </h4>
 
             <p>
                 After completing the installation, open the application in your web browser and
-                sign in using an administrator account. Review the application settings,
-                configure the email accounts and verify that scheduled tasks and queues are
+                sign in using an administrator account (admin@admin.com / admin123456). Review the application settings, 
+                generate the app key, configure the email IMAP & SMTP accounts and verify that scheduled tasks and queues are
                 operating correctly before the system is placed into production.
             </p>
 

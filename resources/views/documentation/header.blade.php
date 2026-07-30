@@ -11,6 +11,10 @@
         Ticket Management System
     </h3>
 
+    <div class="rounded float-end ms-2 mb-2">
+        <x-application-logo />
+    </div>
+
     <p class="lead mb-4">
         A modern Help Desk platform built with Laravel, designed to simplify customer support through email-driven ticket management.
     </p>
@@ -23,6 +27,12 @@
         <span class="badge bg-info text-dark">IMAP</span>
         <span class="badge bg-warning text-dark">SMTP</span>
         <span class="badge bg-secondary">MySQL</span>
+    </div>
+    <div class="d-flex flex-wrap gap-2 mt-4">
+        <a href="https://allinsidemarket.eu" class=" text-white" target="_blank">MarketPlace</a> * 
+        <a href="https://allinside.eu/ticket-system/" class=" text-white" target="_blank">Changelog</a> * 
+        <a href="https://community.allinsidemarket.eu" class=" text-white" target="_blank">Community</a> * 
+        <a href="https://helpdesk.allinsidemarket.eu" class=" text-white" target="_blank">HelpDesk</a>
     </div>
 </section>
 
