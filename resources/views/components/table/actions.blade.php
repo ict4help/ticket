@@ -14,7 +14,7 @@
         :model="$model"
         :route="$route" />
 
-    <x-table.group.junk
+    <x-table.group.restore
         :model="$model"
         :route="$route" />
 

@@ -1,14 +1,13 @@
 <x-app-layout>
 
-    @push('styles')
-        @if(auth()->user()->isAdmin() || auth()->user()->isAgent()) 
-            @include('containers.user_online')
-        @endif
+    @push('styles')        
         @include('partials.stylesheets_suneditor')  
     @endpush
 
     <x-slot:right>
-        @include('containers.user_online')
+        @if(auth()->user()->isAdmin() || auth()->user()->isAgent()) 
+            @include('containers.user_online')
+        @endif
     </x-slot:right>
 
     <div class="row justify-content-center py-2 p-2">
@@ -26,12 +25,12 @@
                             <div class="row g-3">
                                 <div class="col-lg-6">
                                     <label class="form-label">{{ __('Title') }}</label>
-                                    <input type="text" name="title" value="{{ old('title') }}" class="form-control form-control-lg" required>
+                                    <input type="text" name="title" value="{{ old('title') }}" class="form-control" required>
                                 </div>
 
                                 <div class="col-lg-4">
                                     <label class="form-label">{{ __('Owner') }}</label>
-                                    <input type="text" value="{{ Auth::user()->name }}" class="form-control form-control-lg" readonly>
+                                    <input type="text" value="{{ Auth::user()->name }}" class="form-control" readonly>
                                     <input type="text" hidden name="owner" value="{{ Auth::user()->id }}">
                                     <!-- <select name="owner" class="form-select">
                                         <option value="{{ Auth::user()->id }}">{{ Auth::user()->name }}</option>
@@ -56,7 +55,7 @@
                                     <label class="form-label mb-0">{{ __('From') }}</label>
                                 </div>
                                 <div class="col-md-10">
-                                    <input type="email" name="a_from" value="{{ $aFrom }}" class="form-control" readonly>
+                                    <input type="email" name="a_from" value="{{ auth()->user()->email }}" class="form-control" readonly>
                                 </div>
                             </div>
 

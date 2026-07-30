@@ -39,4 +39,8 @@
         </div>
     </div>
 </div>
+
+@push('scripts')
+    @include('partials.javascripts_note_modal')
+@endpush
                 

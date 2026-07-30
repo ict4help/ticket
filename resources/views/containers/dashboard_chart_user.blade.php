@@ -11,18 +11,18 @@ new Chart(statsCtx, {
             label: 'Tickets',
             data: @json(array_values($ticketMineStats)),
             backgroundColor: [
-                '#0d6efd', // New - Blue
-                '#ffc107', // Open - Yellow
+                // '#6c757d', // New - Grey
+                '#0d6efd', // Open - Blue
                 // '#fd7e14', // Pending - Orange
-                // '#6c757d', // Resolved - Gray
+                '#ffc107', // Unresolved - Yellow
                 '#198754', // Closed - Green
                 '#f54242', // Junk - Red
             ],
             borderColor: [
+                '#6c757d',
                 '#0d6efd',
-                '#ffc107',
                 /*'#fd7e14',
-                '#6c757d',*/
+                '#ffc107',*/
                 '#198754',
                 '#f54242',
             ],

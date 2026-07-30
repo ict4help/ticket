@@ -68,9 +68,27 @@
                             </select>
                         </div>
 
+                        <div class="col-md-3">
+                            <label class="form-label">{{ __('Deleted') }}</label>
+
+                            <select name="deleted" class="form-select">
+                                <option value="active" @selected(request('deleted', 'active') == 'active')>
+                                    {{ __('Active') }}
+                                </option>
+
+                                <option value="with" @selected(request('deleted') == 'with')>
+                                    {{ __('Active + Deleted') }}
+                                </option>
+
+                                <option value="only" @selected(request('deleted') == 'only')>
+                                    {{ __('Only Deleted') }}
+                                </option>
+                            </select>
+                        </div>
+
                         <input type="text" hidden name="model" value="{{ ('note') }}">
 
-                        <div class="col-md-6 d-flex align-items-end">
+                        <div class="col-md-3 d-flex align-items-end">
                             <button class="btn btn-primary me-2">
                                 <i class="fas fa-search"></i>
                                 {{ __('Filter') }}

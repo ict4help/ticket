@@ -20,8 +20,9 @@
                             @if($ticket->status == 'New' OR $ticket->status == 'Closed')
                             <a href="{{ route('ticket.lock', [$ticket->id]) }}" class="btn btn-sm btn-success border">Lock Ticket</a>
                             @elseif($ticket->status == 'Open' AND $ticket->owner == auth()->id())
-                            <a href="{{ route('ticket.unlock', [$ticket->id]) }}" class="btn btn-sm btn-warning border">Unlock Ticket</a>
-                            <a href="{{ route('ticket.close', [$ticket->id]) }}" class="btn btn-sm btn-danger border">Close Ticket</a>
+                            <a href="{{ route('ticket.unlock', [$ticket->id]) }}" class="btn btn-sm btn-info border">Unlock Ticket</a>
+                            <a href="{{ route('ticket.unresolve', [$ticket->id]) }}" class="btn btn-sm btn-warning border">Unresolve Ticket</a>
+                            <a href="{{ route('ticket.close', [$ticket->id]) }}" class="btn btn-sm btn-success border">Close Ticket</a>
                             @else
                             @endif
                         </div>

@@ -32,18 +32,18 @@
                         <div class="row g-3">
                             <div class="col-lg-6">
                                 <label class="form-label">{{ __('Owner') }}</label>
-                                <input type="text" value="{{ Auth::user()->name }}" class="form-control form-control-lg" readonly>
+                                <input type="text" value="{{ Auth::user()->name }}" class="form-control" readonly>
                                 <input type="text" hidden name="owner" value="{{ Auth::user()->id }}">
                             </div>
 
                             <div class="col-lg-3">
                                 <label class="form-label">{{ __('Priority') }}</label>
-                                <input type="text" value="{{ $article->ticket->priority }}" class="form-control form-control-lg" readonly>
+                                <input type="text" value="{{ $article->ticket->priority }}" class="form-control" readonly>
                             </div>
 
                             <div class="col-lg-3">
                                 <label class="form-label">{{ __('Status') }}</label>
-                                <input type="text" name="status" value="{{ $article->status }}" class="form-control form-control-lg" readonly>
+                                <input type="text" name="status" value="{{ $article->status }}" class="form-control" readonly>
                                 <!-- <select class="form-select" name="status" id="Status" aria-label="Status" required>
                                     @php
                                         $statuses = ['Draft', 'Send'];

@@ -102,7 +102,7 @@ class ArticleNotesController extends Controller
 
         $note->delete(); //We use softdelete, so not real deletion
 
-        return redirect()->route('ticket.index')->with('success', 'Record deleted!');
+        return redirect()->route('note.index')->with('success', 'Record deleted!');
     }
 
     /**

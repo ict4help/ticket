@@ -27,15 +27,13 @@ class ArticlesController extends Controller
     public function index()
     {
         //
-        $articles = Article::mine()->orderBy('id', 'desc')->get();
+        $articlesMine = Article::mine();
+        
+        $articles = $articlesMine->get();
 
-        $myDraftArticles = Article::mine()->where('status', 'Draft')->get();
+        $myDraftArticles = $articlesMine->where('status', 'Draft')->get();
 
-        if (auth()->user()->isAdmin() || auth()->user()->isAdmin()) {
-            $articleNotes = ArticleNote::orderBy('id', 'desc')->latest('updated_at')->take(10)->get();
-        }else{
-            $articleNotes = ArticleNote::mine()->orderBy('id', 'desc')->latest('updated_at')->take(10)->get();
-        }        
+        $articleNotes = $articlesMine->latest('updated_at')->take(10)->get();
 
         return view('article.index', compact('articles', 'myDraftArticles', 'articleNotes'));
     }

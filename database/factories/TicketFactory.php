@@ -23,6 +23,39 @@ class TicketFactory extends Factory
 
         $customer = Customer::inRandomOrder()->first();
 
+        switch ($status) {
+
+            case 'New':
+
+                $deletedAt = null;
+
+            break;
+
+            case 'Open':
+
+                $deletedAt = null;
+
+            break;
+
+            case 'Unresolved':
+
+                $deletedAt = null;
+
+            break;
+
+            case 'Closed':
+
+                $deletedAt = null;
+
+            break;
+
+            case 'Junk':
+
+                $deletedAt = now();
+
+            break;
+        }
+
         return [
             'ticket_number' => fake()->unique()->numberBetween(1001, 1101),
 
@@ -46,6 +79,8 @@ class TicketFactory extends Factory
 
             'created_at' => $createdAt,
             'updated_at' => $lastReply ?? $createdAt,
+
+            'deleted_at' => $deletedAt,
         ];
     }
 }

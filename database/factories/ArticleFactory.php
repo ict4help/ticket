@@ -33,7 +33,7 @@ class ArticleFactory extends Factory
                 $bcc  = null;
                 $status  = 'Received';
 
-                break;
+            break;
 
             case 'Outgoing':
 
@@ -44,7 +44,7 @@ class ArticleFactory extends Factory
                 $bcc  = null;
                 $status  = fake()->randomElement(['Draft', 'Send ']);
 
-                break;
+            break;
 
             case 'Internal':
 
@@ -59,7 +59,7 @@ class ArticleFactory extends Factory
                 $bcc  = null;
                 $status  = fake()->randomElement(['Draft', 'Send ']);
 
-                break;
+            break;
         }
 
         return [

@@ -89,6 +89,20 @@ class ArticleFilterService
 	        $q->where('updated_by', '<=', $value);
 	    });
 
+		switch ($filters['deleted'] ?? 'active') {
+		    case 'with':
+		        $query->withTrashed();
+		        break;
+
+		    case 'only':
+		        $query->onlyTrashed();
+		        break;
+
+		    default:
+		        // doar active (implicit)
+		        break;
+		}
+
 	    $query->latest();
 
 	    

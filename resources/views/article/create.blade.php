@@ -30,7 +30,7 @@
                         <div class="row g-3">
                             <div class="col-lg-8">
                                 <label class="form-label">{{ __('Owner') }}</label>
-                                <input type="text" value="{{ Auth::user()->name }}" class="form-control form-control-lg" readonly>
+                                <input type="text" value="{{ Auth::user()->name }}" class="form-control" readonly>
                                 <input type="text" hidden name="owner" value="{{ Auth::user()->id }}">
                                 <!-- <select name="owner" class="form-select">
                                     <option value="{{ Auth::user()->id }}">{{ Auth::user()->name }}</option>
@@ -39,7 +39,7 @@
 
                             <div class="col-lg-4">
                                 <label class="form-label">{{ __('Status') }}</label>
-                                <input type="text" name="title" value="{{ __('Draft') }}" class="form-control form-control-lg" readonly>
+                                <input type="text" name="title" value="{{ __('Draft') }}" class="form-control" readonly>
                             </div>
                         </div>
                     </div>

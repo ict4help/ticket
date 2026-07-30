@@ -17,16 +17,20 @@
     @endif    
 
     <x-slot:right>
-        @if(auth()->user()->isAdmin() || auth()->user()->isAgent()) 
+        @if(auth()->user()->isAdmin()) 
             @include('containers.user_online')
+            @include('containers.user_status_count')
+            @include('containers.ticket_status_admin_count')
+            @include('containers.ticket_recent_activity')
+        @elseif(auth()->user()->isAgent())
+            @include('containers.user_online')
+            @include('containers.ticket_status_agent_count')
+            @include('containers.ticket_recent_activity')
+        @elseif(auth()->user()->isUser())
+            @include('containers.ticket_status_user_count')
+            @include('containers.ticket_recent_activity')
+        @else
         @endif
-    @if(auth()->user()->isAdmin() || auth()->user()->isAgent())
-        @include('containers.user_status_count')
-        @include('containers.ticket_status_agent_count')
-        @include('containers.ticket_recent_activity')
-    @else
-        @include('containers.ticket_status_user_count')
-    @endif
     </x-slot:right>
 
 

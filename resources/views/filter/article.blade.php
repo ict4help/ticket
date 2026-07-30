@@ -4,7 +4,7 @@
         @if(auth()->user()->isAdmin() || auth()->user()->isAgent()) 
             @include('containers.user_online')
         @endif
-        @include('containers.note_recent_activity')
+        @include('containers.article_recent_activity')
     </x-slot:right>
 
     <div class="container-fluid">
@@ -93,7 +93,7 @@
                             </select>
                         </div>
 
-                        <div class="col-md-3">
+                        <div class="col-md-4">
                             <label class="form-label">{{ __('Created By') }}</label>
                             <select name="created_by" class="form-select">
                                 <option value="">{{ __('All') }}</option>
@@ -106,7 +106,7 @@
                             </select>
                         </div>
 
-                        <div class="col-md-3">
+                        <div class="col-md-4">
                             <label class="form-label">{{ __('Updated By') }}</label>
                             <select name="updated_by" class="form-select">
                                 <option value="">{{ __('All') }}</option>
@@ -119,9 +119,27 @@
                             </select>
                         </div>
 
+                        <div class="col-md-6">
+                            <label class="form-label">{{ __('Deleted') }}</label>
+
+                            <select name="deleted" class="form-select">
+                                <option value="active" @selected(request('deleted', 'active') == 'active')>
+                                    {{ __('Active') }}
+                                </option>
+
+                                <option value="with" @selected(request('deleted') == 'with')>
+                                    {{ __('Active + Deleted') }}
+                                </option>
+
+                                <option value="only" @selected(request('deleted') == 'only')>
+                                    {{ __('Only Deleted') }}
+                                </option>
+                            </select>
+                        </div>
+
                         <input type="text" hidden name="model" value="{{ ('article') }}">
 
-                        <div class="col-md-2 d-flex align-items-end">
+                        <div class="col-md-6 d-flex align-items-end">
                             <button class="btn btn-primary me-2">
                                 <i class="fas fa-search"></i>
                                 {{ __('Filter') }}

@@ -30,18 +30,18 @@
                             <div class="row g-3">
                                 <div class="col-md-8 mb-3">
                                     <label class="form-label">Title</label>
-                                    <input type="text" name="title" value="{{ $ticket->title }}" class="form-control form-control-lg" required>
+                                    <input type="text" name="title" value="{{ $ticket->title }}" class="form-control" required>
                                 </div>
 
                                 <div class="col-md-4 mb-3">
                                     <label class="form-label">Owner</label>
-                                    <input type="text" value="{{ Auth::user()->name }}" class="form-control form-control-lg" readonly>
+                                    <input type="text" value="{{ Auth::user()->name }}" class="form-control" readonly>
                                     <input type="text" hidden name="owner" value="{{ Auth::user()->id }}">
                                 </div>
 
                                 <div class="col-md-6 mb-3">
                                     <label class="form-label">Customer</label>
-                                    <input type="text" name="customer" value="{{ $ticket->customer }}" class="form-control form-control-lg" readonly>
+                                    <input type="text" name="customer" value="{{ $ticket->customer }}" class="form-control" readonly>
                                     <!-- <select class="form-select" name="customer" id="Customer" aria-label="Customer" required>
                                         @foreach($customers as $customer)
                                             <option value="{{ $customer->email }}"

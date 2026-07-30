@@ -17,7 +17,7 @@
 <script type="text/javascript" src="{{ asset('quickadmin/js') }}/3.0.2-dataTables.responsive.js"></script>
 <script type="text/javascript" src="{{ asset('quickadmin/js') }}/3.0.2-responsive.bootstrap5.js"></script>
 
-<script type="text/javascript" src="{{ asset('quickadmin/js') }}/tom-select.complete.min.js"></script>
+<!-- <script type="text/javascript" src="{{ asset('quickadmin/js') }}/tom-select.complete.min.js"></script> -->
 <!-- <script src="https://cdn.jsdelivr.net/npm/tom-select/dist/js/tom-select.complete.min.js"></script> -->
 
 <script type="text/javascript">

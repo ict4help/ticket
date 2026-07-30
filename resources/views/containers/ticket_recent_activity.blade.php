@@ -10,19 +10,19 @@
 
                     <i class="bi bi-ticket-detailed fs-3 text-success"></i>
                 </div>
-                @foreach($recentActivities as $ticket)
+                @foreach($ticketRecentActivities as $ticket)
                     <div class="d-flex mb-3">
                         <div class="me-3" style="width:25%;">
                             @if($ticket->status == 'New')
-                                <i class="bi bi-plus-circle text-primary"> {{ __('New') }}</i>
+                                <a href="{{ route('ticket.show', $ticket->id) }}"><i class="bi bi-plus-circle text-primary"> {{ __('New') }}</i></a>
                             @elseif($ticket->status == 'Open')
-                                <i class="bi bi-folder2-open text-info"> {{ __('Open') }}</i>
+                                <a href="{{ route('ticket.show', $ticket->id) }}"><i class="bi bi-folder2-open text-info"> {{ __('Open') }}</i></a>
                             @elseif($ticket->status == 'Unresolved')
-                                <i class="bi bi-x-circle text-success"> {{ __('Unresolved') }}</i>
+                                <a href="{{ route('ticket.show', $ticket->id) }}"><i class="bi bi-x-circle text-success"> {{ __('Unresolved') }}</i></a>
                             @elseif($ticket->status == 'Closed')
-                                <i class="bi bi-x-circle text-success"> {{ __('Closed') }}</i>
+                                <a href="{{ route('ticket.show', $ticket->id) }}"><i class="bi bi-x-circle text-success"> {{ __('Closed') }}</i></a>
                             @elseif($ticket->status == 'Junk')
-                                <i class="bi bi-x-circle text-danger"> {{ __('Junk') }}</i>
+                                <a href="{{ route('ticket.show', $ticket->id) }}"><i class="bi bi-x-circle text-danger"> {{ __('Junk') }}</i></a>
                             @endif
                         </div>
 

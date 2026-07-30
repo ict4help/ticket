@@ -37,7 +37,7 @@
                             <input type="text" name="ticket_number" value="{{ request('ticket_number') }}" class="form-control">
                         </div>
 
-                        <div class="col-md-3">
+                        <div class="col-md-6">
                             <label class="form-label">{{ __('Title') }}</label>
                             <input type="text" name="title" value="{{ request('title') }}" class="form-control">
                         </div>
@@ -60,7 +60,7 @@
                             </select>
                         </div>
 
-                        <div class="col-md-2">
+                        <div class="col-md-3">
                             <label class="form-label">{{ __('Status') }}</label>
                             <select name="status" class="form-select">
                                 <option value="">{{ __('All') }}</option>
@@ -73,7 +73,7 @@
                             </select>
                         </div>
 
-                        <div class="col-md-2">
+                        <div class="col-md-3">
                             <label class="form-label">{{ __('Priority') }}</label>
                             <select name="priority" class="form-select">
                                 <option value="">All</option>
@@ -86,7 +86,51 @@
                             </select>
                         </div>
 
-                        <div class="col-md-5 d-flex align-items-end">
+                        <div class="col-md-3">
+                            <label class="form-label">{{ __('Created By') }}</label>
+                            <select name="created_by" class="form-select">
+                                <option value="">{{ __('All') }}</option>
+                                @foreach($users as $user)
+                                    <option value="{{ $user->id }}"
+                                        @selected(request('created_by') == $user->id)>
+                                        {{ $user->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">{{ __('Updated By') }}</label>
+                            <select name="updated_by" class="form-select">
+                                <option value="">{{ __('All') }}</option>
+                                @foreach($users as $user)
+                                    <option value="{{ $user->id }}"
+                                        @selected(request('updated_by') == $user->id)>
+                                        {{ $user->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">{{ __('Deleted') }}</label>
+
+                            <select name="deleted" class="form-select">
+                                <option value="active" @selected(request('deleted', 'active') == 'active')>
+                                    {{ __('Active') }}
+                                </option>
+
+                                <option value="with" @selected(request('deleted') == 'with')>
+                                    {{ __('Active + Deleted') }}
+                                </option>
+
+                                <option value="only" @selected(request('deleted') == 'only')>
+                                    {{ __('Only Deleted') }}
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3 d-flex align-items-end">
                             <button class="btn btn-primary me-2">
                                 <i class="fas fa-search"></i>
                                 {{ __('Filter') }}

@@ -3,15 +3,7 @@
         <div class="card shadow">
             <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">                
                 <div class="d-flex gap-2 flex-wrap">
-                    {{ __("My Tickets") }}
-                    <span class="text-white">|</span>
-                    <a href="{{ route('tickets.list', ['status' => 'Open', 'createdBy' => 'me']) }}" class="text-white">{{ __('Open') }}<span class="badge">({{ $myOpenTicketsCount }})</a>
-                    <span class="text-white">|</span>
-                    <a href="{{ route('tickets.list', ['status' => 'Unresolved', 'createdBy' => 'me']) }}" class="text-white">{{ __('Unresolved') }}<span class="badge">({{ $myUnresolvedTicketsCount }})</a>
-                    <span class="text-white">|</span>
-                    <a href="{{ route('tickets.list', ['status' => 'Closed', 'createdBy' => 'me']) }}" class="text-white">{{ __('Closed') }}<span class="badge">({{ $myClosedTicketsCount }})</a>
-                    <span class="text-white">|</span>
-                    <a href="{{ route('tickets.list', ['status' => 'Junk', 'createdBy' => 'me']) }}" class="text-white">{{ __('Junk') }}<span class="badge">({{ $myJunkTicketsCount }})</a>                    
+                    {{ __("My Open Tickets") }}           
                 </div>
                 <a href="{{ route('ticket.create') }}" class="btn btn-sm btn-dark text-white">
                     <span class="badge">
@@ -22,7 +14,7 @@
             </div>
             <div class="card-body">
                 <div class="row justify-content-center p-3">
-                    <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($tickets) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
+                    <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($userTickets) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
                         <thead>
                             <tr class="text-bg-secondary">
                                 <th>{{ __('ID') }}</th>
@@ -38,8 +30,8 @@
                         </thead>
                         
                         <tbody>
-                            @if (count($tickets) > 0)
-                                @foreach($tickets as $ticket)
+                            @if (count($userTickets) > 0)
+                                @foreach($userTickets as $ticket)
                                     <tr>
                                         <td>{{ $ticket->id }}</td>
                                         <td>{{ $ticket->ticket_number }}</td>

@@ -41,7 +41,29 @@ class TicketFilterService
 
 	    $query->when($filters['priority'] ?? null, function ($q, $value) {
 	        $q->where('priority', $value);
-	    });	    
+	    });
+
+	    $query->when($filters['created_by'] ?? null, function ($q, $value) {
+	        $q->whereDate('created_by', '<=', $value);
+	    });
+
+	    $query->when($filters['updated_by'] ?? null, function ($q, $value) {
+	        $q->whereDate('updated_by', '<=', $value);
+	    });
+
+		switch ($filters['deleted'] ?? 'active') {
+		    case 'with':
+		        $query->withTrashed();
+		        break;
+
+		    case 'only':
+		        $query->onlyTrashed();
+		        break;
+
+		    default:
+		        // doar active (implicit)
+		        break;
+		}   
 
 	    $query->latest();
 

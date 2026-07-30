@@ -46,18 +46,18 @@
                         <div class="row g-3">
                             <div class="col-lg-6">
                                 <label class="form-label">{{ __('Owner') }}</label>
-                                <input type="text" value="{{ Auth::user()->name }}" class="form-control form-control-lg" disabled>
+                                <input type="text" value="{{ Auth::user()->name }}" class="form-control" disabled>
                                 <input type="text" hidden name="owner" value="{{ Auth::user()->id }}">
                             </div>
 
                             <div class="col-lg-3">
                                 <label class="form-label">{{ __('Priority') }}</label>
-                                <input type="text" value="{{ $article->ticket->priority }}" class="form-control form-control-lg" disabled>
+                                <input type="text" value="{{ $article->ticket->priority }}" class="form-control" disabled>
                             </div>
 
                             <div class="col-lg-3">
                                 <label class="form-label">{{ __('Status') }}</label>
-                                <input type="text" value="{{ $article->status }}" class="form-control form-control-lg" disabled>
+                                <input type="text" value="{{ $article->status }}" class="form-control" disabled>
                             </div>
                         </div>
                     </div>
@@ -157,7 +157,9 @@
                 </div>
             </div>
         </div>
-    </div>@include('note.create')
+    </div>
+    @include('note.create')
+    @include('note.show')
 
     @push('scripts')
         @include('partials.javascripts_suneditor')

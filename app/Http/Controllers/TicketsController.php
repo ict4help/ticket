@@ -25,48 +25,28 @@ class TicketsController extends Controller
      */
     public function index()
     {
-        //        
-        if (Auth::user()->role == 'Admin' OR Auth::user()->role == 'Agent') {
+        //
+        $tickets = Ticket::get();
 
-            $tickets = Ticket::get();
-            $ticketsMine = Ticket::owner()->get();
-
+        if (auth()->user()->isAdmin() || auth()->user()->isAdmin()) {
             $newTickets = $tickets->where('status', 'New');
-            $openTickets = $tickets->where('status', 'Open');
+            $myTickets = Ticket::owner();
+            $myOpenTickets = $myTickets->where('status', 'Open')->get();
+            $myOpenTicketsCount = $myTickets->where('status', 'Open')->count();
+            $myUnresolvedTicketsCount = $myTickets->where('status', 'Unresolved')->count();
+            $myClosedTicketsCount = $myTickets->where('status', 'Closed')->count();
+            $myJunkTicketsCount = $myTickets->where('status', 'Junk')->count();
+            $ticketRecentActivities = $myTickets->latest('updated_at')->take(10)->get();
 
-            $myOpenTickets = $ticketsMine->where('status', 'Open');            
+            return view('ticket.index', compact('newTickets', 'myOpenTickets', 'myOpenTicketsCount', 'myUnresolvedTicketsCount', 'myClosedTicketsCount', 'myJunkTicketsCount', 'ticketRecentActivities'));
 
-            $ticketsCount = $tickets->count();
-            $ticketsOpenCount = $tickets->where('status', 'Open')->count();
-            $ticketsNewCount = $tickets->where('status', 'New')->count();
-            $ticketsUnresolvedCount = $tickets->where('status', 'Unresolved')->count();
-            $ticketsClosedCount = $tickets->where('status', 'Closed')->count();
-            $ticketsJunkCount = $tickets->where('status', 'Junk')->count();
+        }elseif(auth()->user()->isUser()) {
+            $tickets = Ticket::mine();
+            $userTickets = $tickets->get();
+            $ticketRecentActivities = $tickets->latest('updated_at')->take(10)->get();
 
-            $myOpenTicketsCount = $ticketsMine->where('status', 'Open')->count();
-            $myUnresolvedTicketsCount = $ticketsMine->where('status', 'Unresolved')->count();
-            $myClosedTicketsCount = $ticketsMine->where('status', 'Closed')->count();
-            $myJunkTicketsCount = $ticketsMine->where('status', 'Junk')->count();
-
-            $recentActivities = Ticket::with(['assignedOwner'])->latest('updated_at')->take(10)->get();
-
-            // dd($ticketsMine);
-
-            return view('ticket.index', compact('tickets', 'newTickets', 'openTickets', 'myOpenTickets', 'ticketsCount', 'ticketsNewCount', 'ticketsUnresolvedCount', 'ticketsClosedCount', 'ticketsJunkCount', 'ticketsOpenCount', 'myOpenTicketsCount', 'myUnresolvedTicketsCount', 'myClosedTicketsCount', 'myJunkTicketsCount', 'recentActivities'));
-
+            return view('ticket.index', compact('userTickets', 'ticketRecentActivities'));
         }
-        else {
-            $tickets = Ticket::mine()->get();
-
-            $myOpenTicketsCount = $tickets->where('status', 'Open')->count();
-            $myUnresolvedTicketsCount = $tickets->where('status', 'Unresolved')->count();
-            $myClosedTicketsCount = $tickets->where('status', 'Closed')->count();
-            $myJunkTicketsCount = $tickets->where('status', 'Junk')->count();
-
-            $recentActivities = Ticket::mine()->with(['assignedOwner'])->latest('updated_at')->take(10)->get();
-
-            return view('ticket.index', compact('tickets', 'myOpenTicketsCount', 'myUnresolvedTicketsCount', 'myClosedTicketsCount', 'myJunkTicketsCount', 'recentActivities'));
-        }        
     }
 
     /**
@@ -88,6 +68,15 @@ class TicketsController extends Controller
     public function store(Request $request)
     {
         //
+        // If return null because the user doesn not fill up with data we have to eliminate the null value and the spaces...
+        $request->merge([
+            'a_cc' => array_values(array_filter(
+                array_map('trim', $request->input('a_cc', []))
+            )),
+            'a_bcc' => array_values(array_filter(
+                array_map('trim', $request->input('a_bcc', []))
+            )),
+        ]);
         $request->validate([
             'title'      => 'required|string|max:255',
             'priority'   => 'required|string',
@@ -191,7 +180,10 @@ class TicketsController extends Controller
             }
         });
 
-        return redirect()->route('ticket.show', $ticket)->with('success', 'Ticket created successfully.');
+        //We retunr to the ticket index, is easier for the user to follow the created ticket, instead land on the articles and get confused.
+        return redirect()->route('ticket.index')->with('success', 'Ticket created successfully.');
+        // return redirect()->route('ticket.show', $ticket)->with('success', 'Ticket created successfully.');
+
     }
 
     /**
@@ -314,15 +306,6 @@ class TicketsController extends Controller
         }
     }
 
-    public function restore(Ticket $ticket)
-    {
-        $ticket->update([
-            'status' => 'Open',
-        ]);
-
-        return back()->with('success', 'Ticket restored.');
-    }
-
     public function list(Request $request)
     {
         $query = Ticket::query();
@@ -361,7 +344,18 @@ class TicketsController extends Controller
             'owner' => '2',
         ]);
 
-        return back();
+        // return back();
+        return redirect()->route('ticket.index')->with('success', 'Record updated status to New!'); 
+    }
+
+    public function uresolveTicket(Ticket $ticket){
+        //
+        $ticket->update([
+            'status' => 'Unresolved',
+        ]);
+
+        // return back();
+        return redirect()->route('ticket.index')->with('success', 'Record updated status to Unresolved!');
     }
 
     public function closeTicket(Ticket $ticket){
@@ -370,6 +364,16 @@ class TicketsController extends Controller
             'status' => 'Closed',
         ]);
 
-        return back();
+        // return back();
+        return redirect()->route('ticket.index')->with('success', 'Record updated status to Closed!');
+    }
+
+    public function restore(Ticket $ticket)
+    {
+        $ticket->update([
+            'status' => 'Open',
+        ]);
+
+        return back()->with('success', 'Ticket restored.');
     }
 }

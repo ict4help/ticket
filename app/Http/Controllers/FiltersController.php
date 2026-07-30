@@ -29,18 +29,19 @@ class FiltersController extends Controller
     {
         $ticketFilters = $ticketFilterService->tickets($request->all());
         $owners = User::where('role', 'Agent')->orderBy('name')->get();
-        $recentActivities = Ticket::with(['assignedOwner'])->latest('updated_at')->take(10)->get();
+        $users = User::where('role', 'Agent')->orderBy('name')->get();
+        $ticketRecentActivities = Ticket::with(['assignedOwner'])->latest('updated_at')->take(10)->get();
 
-        return view('filter.ticket', compact('ticketFilters', 'owners', 'recentActivities'));
+        return view('filter.ticket', compact('ticketFilters', 'owners', 'users', 'ticketRecentActivities'));
     }
 
     public function indexArticle(Request $request, ArticleFilterService $articleFilterService)
     {
         $articleFilters = $articleFilterService->articles($request->all());
         $users = User::where('role', 'Agent')->orderBy('name')->get();
-        $articleNotes = ArticleNote::orderBy('id', 'desc')->latest('updated_at')->take(10)->get();
+        $articleRecentActivities = Article::orderBy('id', 'desc')->latest('updated_at')->take(10)->get();
 
-        return view('filter.article', compact('articleFilters', 'users', 'articleNotes'));
+        return view('filter.article', compact('articleFilters', 'users', 'articleRecentActivities'));
     }
 
     public function indexNote(Request $request, NoteFilterService $noteFilterService)

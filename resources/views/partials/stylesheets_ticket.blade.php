@@ -26,10 +26,6 @@
         border-color:#86b7fe;
     }
 
-    .form-control-lg{
-        font-size:1.05rem;
-    }
-
     #editor{
         min-height:460px;
         resize:vertical;
