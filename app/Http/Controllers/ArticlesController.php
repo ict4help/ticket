@@ -33,9 +33,9 @@ class ArticlesController extends Controller
 
         if (auth()->user()->isAdmin() || auth()->user()->isAdmin()) {
             $articleNotes = ArticleNote::orderBy('id', 'desc')->latest('updated_at')->take(10)->get();
-        }
-
-        $articleNotes = ArticleNote::mine()->orderBy('id', 'desc')->latest('updated_at')->take(10)->get();
+        }else{
+            $articleNotes = ArticleNote::mine()->orderBy('id', 'desc')->latest('updated_at')->take(10)->get();
+        }        
 
         return view('article.index', compact('articles', 'myDraftArticles', 'articleNotes'));
     }

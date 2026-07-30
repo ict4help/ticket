@@ -28,7 +28,16 @@
                     <button type="submit" class="btn btn-sm btn-danger">
                         {{ __('Run All Commands - Updates, Logs, Artisan') }}
                     </button>
-                </form> 
+                </form>
+
+                <form action="{{ route('keygenerate') }}" method="POST" onsubmit="return confirm('Are you sure you want to run cleanup?');">
+                    @csrf
+                    <button type="submit" class="btn btn-sm btn-warning">
+                        {{ __('Key Generate') }}
+                    </button>                  
+                    <span><i class="bi bi-exclamation-circle" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="{{ __('Generate a unique application encryption key. This key is required for encrypted sessions, cookies and application security. This should be done only one time after first installation. After generating the key all logged users will be signed out.') }}"></i></span>
+                    
+                </form>
             </div><hr>
 
             <div class="col-md-6 mb-3">

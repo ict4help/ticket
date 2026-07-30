@@ -3,13 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Model;
 use Auth;
 
 class Article extends Model
 {
     //
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     protected $table = 'articles';
     protected $fillable = ['ticket_id', 'ticket_number', 'a_from', 'a_to', 'a_cc', 'a_bcc', 'a_subject', 'a_body', 'direction', 'is_html', 'message_id', 'in_reply_to', 'references', 'mail_date', 'status', 'created_by', 'updated_by'];

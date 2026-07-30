@@ -13,7 +13,6 @@
                 @foreach($articleNotes as $note)
                     <div class="d-flex mb-3">
                         <div class="me-3" style="width:15%;">
-                            <!-- <a href="" data-bs-toggle="modal" data-bs-target="#noteShowModal"><i class="bi bi-plus-circle text-primary"> {{ __('Note ID:') }} {{ $note->id }} </i></a> -->
                             <a
                                 href=""
                                 data-bs-toggle="modal"

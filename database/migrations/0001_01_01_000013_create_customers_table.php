@@ -18,6 +18,7 @@ return new class extends Migration
             $table->unsignedInteger('company_id');            
             $table->unsignedInteger('created_by');
             $table->unsignedInteger('updated_by');
+            $table->softDeletes();
             $table->timestamps();
         });
     }

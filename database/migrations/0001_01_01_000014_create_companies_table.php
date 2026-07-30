@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->unsignedInteger('created_by');
             $table->unsignedInteger('updated_by');
+            $table->softDeletes();
             $table->timestamps();
         });
     }

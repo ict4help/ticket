@@ -55,7 +55,7 @@ class TicketsController extends Controller
             return view('ticket.index', compact('tickets', 'newTickets', 'openTickets', 'myOpenTickets', 'ticketsCount', 'ticketsNewCount', 'ticketsUnresolvedCount', 'ticketsClosedCount', 'ticketsJunkCount', 'ticketsOpenCount', 'myOpenTicketsCount', 'myUnresolvedTicketsCount', 'myClosedTicketsCount', 'myJunkTicketsCount', 'recentActivities'));
 
         }
-        elseif (Auth::user()->role == 'User') {
+        else {
             $tickets = Ticket::mine()->get();
 
             $myOpenTicketsCount = $tickets->where('status', 'Open')->count();

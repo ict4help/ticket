@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Company;
+use App\Models\Ticket;
 use DB;
 use Auth;
 
@@ -17,7 +18,9 @@ class CompaniesController extends Controller
         //
         $companies = Company::orderBy('id', 'desc')->get();
 
-        return view('company.index', compact('companies'));
+        $companyActivites = Ticket::with('customerName')->latest('updated_at')->take(10)->get();
+
+        return view('company.index', compact('companies', 'companyActivites'));
     }
 
     /**

@@ -48,6 +48,8 @@ return new class extends Migration
             $table->unsignedInteger('created_by');
             $table->unsignedInteger('updated_by');
 
+            $table->softDeletes();
+            
             $table->timestamps();
         });
     }

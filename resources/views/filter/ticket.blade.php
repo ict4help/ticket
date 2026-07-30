@@ -33,7 +33,7 @@
                         </div>
 
                         <div class="col-md-2">
-                            <label class="form-label">{{ __('Ticket') }}</label>
+                            <label class="form-label">{{ __('Ticket Number') }}</label>
                             <input type="text" name="ticket_number" value="{{ request('ticket_number') }}" class="form-control">
                         </div>
 

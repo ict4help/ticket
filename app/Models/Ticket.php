@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Article;
 use Auth;
@@ -10,7 +11,7 @@ use Auth;
 class Ticket extends Model
 {
     //
-    use HasFactory;
+    use HasFactory, SoftDeletes;
     
     protected $table = 'tickets';
     protected $fillable = ['ticket_number', 'status', 'priority', 'title', 'customer', 'owner', 'created_by', 'updated_by'];

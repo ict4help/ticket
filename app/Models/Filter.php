@@ -2,15 +2,12 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Auth;
 
 class Filter extends Model
 {
     //
-    use HasFactory;
-
     protected $table = 'filters';
     protected $fillable = ['name', 'model', 'filters', 'created_by', 'updated_by'];
 

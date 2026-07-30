@@ -12,23 +12,26 @@
                 </div>
                 @foreach($customerActivites as $ticket)
                     <div class="d-flex mb-3">
-                        <div class="me-2">
+                        <div class="me-3" style="width:25%;">
                             @if($ticket->status == 'New')
                                 <a href="{{ route('ticket.show', $ticket->id) }}"><i class="bi bi-plus-circle text-primary"> {{ __('New') }}</i></a>
                             @elseif($ticket->status == 'Open')
                                 <a href="{{ route('ticket.show', $ticket->id) }}"><i class="bi bi-plus-circle text-primary"> {{ __('Open') }}</i></a>
-                                @elseif($ticket->status == 'Closed')
+                            @elseif($ticket->status == 'Unresolved')
+                                <a href="{{ route('ticket.show', $ticket->id) }}"><i class="bi bi-plus-circle text-primary"> {{ __('Unresolved') }}</i></a>
+                            @elseif($ticket->status == 'Closed')
                                 <a href="{{ route('ticket.show', $ticket->id) }}"><i class="bi bi-plus-circle text-primary"> {{ __('Closed') }}</i></a>
-                                @elseif($ticket->status == 'Junk')
+                            @elseif($ticket->status == 'Junk')
                                 <a href="{{ route('ticket.show', $ticket->id) }}"><i class="bi bi-plus-circle text-primary"> {{ __('Junk') }}</i></a>
                             @endif
                         </div>
 
-                        <div>
-                            <strong>T#{{ $ticket->id }} - </strong>{{ \Illuminate\Support\Str::limit($ticket->title, 30, '…') }}<br>
+                        <div style="width:75%;">
+                            <strong>T#{{ $ticket->id }}</strong><br>
                             <small class="text-muted">
-                                by {{ $ticket->customerName?->name ?? 'Unknown' }} - {{ $ticket->created_at->diffForHumans() }}
+                                by {{ $ticket->customerName?->name ?? 'Unassigned' }} - {{ $ticket->updated_at->diffForHumans() }}
                             </small>
+                            <br>{{ \Illuminate\Support\Str::limit($ticket->title, 50, '…') }}
                         </div>
                     </div>
                 @endforeach

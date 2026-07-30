@@ -128,5 +128,16 @@ Route::middleware('auth')->group(function () {
             file_put_contents($log, ''); // Delete only the logs
         }
         return back()->with('success', 'Application cache and logs cleared successfully.');})->name('artisan.cleanup');});
+    
+    Route::post('keygenerate', function () {
+        if (auth()->user()->isAdmin()) {
+            Artisan::call('key:generate');
+            Auth::guard('web')->logout();
+            return redirect('/');
+        }else{
+            return redirect()->back()->with('error','This command is prohibited! Only Admin is allowed!');
+        }
+    })->middleware(['auth', 'verified'])->name('keygenerate');
+
 
 require __DIR__.'/auth.php';

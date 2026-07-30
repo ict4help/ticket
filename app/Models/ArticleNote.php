@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Article;
 use Auth;
@@ -10,7 +11,7 @@ use Auth;
 class ArticleNote extends Model
 {
     //
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     protected $table = 'article_notes';
     protected $fillable = ['article_id', 'a_note', 'created_by', 'updated_by'];

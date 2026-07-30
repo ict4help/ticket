@@ -3,6 +3,7 @@
     <x-slot:right>  
         @if(auth()->user()->isAdmin() || auth()->user()->isAgent()) 
             @include('containers.user_online')
+            @include('containers.company_recent_activity')
         @endif
     </x-slot:right>
 

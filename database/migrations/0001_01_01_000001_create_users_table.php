@@ -23,6 +23,7 @@ return new class extends Migration
             $table->rememberToken();
             $table->unsignedInteger('created_by');
             $table->unsignedInteger('updated_by');
+            $table->softDeletes();
             $table->timestamps();
         });
 
@@ -55,6 +56,7 @@ return new class extends Migration
                     'updated_by' => 2,
                     'created_at' => Now(),
                     'updated_at' => Now(),
+                    'deleted_at' => null,
                 ],
                 [
                     'id' => 2,
@@ -67,6 +69,7 @@ return new class extends Migration
                     'updated_by' => 2,
                     'created_at' => Now(),
                     'updated_at' => Now(),
+                    'deleted_at' => null,
                 ],
             )
         );
