@@ -10,8 +10,10 @@
         </div>
     </div> -->
 
-    @if(auth()->user()->isAdmin() || auth()->user()->isAgent())
-        @include('containers.ticket_chart_agent')        
+    @if(auth()->user()->isAdmin())
+        @include('containers.ticket_chart_agent')
+    @elseif(auth()->user()->isAgent())
+        @include('containers.ticket_chart_agent') 
     @else
         @include('containers.ticket_chart_user') 
     @endif    
@@ -37,8 +39,11 @@
 
 </x-app-layout>
 
-@if(auth()->user()->isAdmin() || auth()->user()->isAgent())
+@if(auth()->user()->isAdmin()))
+    @include('containers.dashboard_chart_admin')
+@elseif(auth()->user()->isAgent())
     @include('containers.dashboard_chart_agent')
-@else
+@elseif(auth()->user()->isUser()))
     @include('containers.dashboard_chart_user')
+@else
 @endif 

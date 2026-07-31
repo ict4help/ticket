@@ -95,6 +95,8 @@ class CustomersController extends Controller
     public function destroy(string $id)
     {
         //
+        abort_unless(auth()->user()->isAdmin() OR auth()->user()->isAgent(), 403);
+
         if (auth()->user()->isAdmin() OR auth()->user()->isAgent()) {
             $customer = Customer::findOrFail($id);
         }
@@ -111,6 +113,8 @@ class CustomersController extends Controller
      */
     public function massDestroy(Request $request)
     {
+        abort_unless(auth()->user()->isAdmin() OR auth()->user()->isAgent(), 403);
+
         if ($request->input('ids')) {
             $entries = Customer::whereIn('id', $request->input('ids'))->get();
 
@@ -118,5 +122,14 @@ class CustomersController extends Controller
                 $entry->delete(); //We use softdelete, so not real deletion
             }
         }
+    }
+
+    public function restore(Customer $customer)
+    {
+        $customer->update([
+            'deleted_at' => null,
+        ]);
+
+        return back()->with('success', 'Customer restored.');
     }
 }

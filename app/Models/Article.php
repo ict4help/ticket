@@ -27,7 +27,7 @@ class Article extends Model
 
     public function ticket()
     {
-        return $this->belongsTo(Ticket::class, 'ticket_id');
+        return $this->belongsTo(Ticket::class, 'ticket_id')->withTrashed();
     }
 
     public function mailQueue()
@@ -47,16 +47,16 @@ class Article extends Model
 
     public function notes()
     {
-        return $this->hasMany(ArticleNote::class);
+        return $this->hasMany(ArticleNote::class)->withTrashed();
     }
 
     public function createdBy()
     {
-        return $this->belongsTo(User::class, 'created_by');
+        return $this->belongsTo(User::class, 'created_by')->withTrashed();
     }
 
     public function updatedBy()
     {
-        return $this->belongsTo(User::class, 'updated_by');
+        return $this->belongsTo(User::class, 'updated_by')->withTrashed();
     }
 }

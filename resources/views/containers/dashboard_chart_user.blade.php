@@ -21,8 +21,8 @@ new Chart(statsCtx, {
             borderColor: [
                 '#6c757d',
                 '#0d6efd',
-                /*'#fd7e14',
-                '#ffc107',*/
+                // '#fd7e14',
+                '#ffc107',
                 '#198754',
                 '#f54242',
             ],

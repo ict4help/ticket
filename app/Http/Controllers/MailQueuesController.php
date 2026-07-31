@@ -66,7 +66,7 @@ class MailQueuesController extends Controller
         //
         $mailqueue = MailQueue::findOrFail($id);
 
-        abort_unless($mailqueue->created_by === auth()->id(), 403);
+        abort_unless(auth()->user()->isAdmin(), 403);
 
         $article = Article::where('id', $mailqueue->article_id)->findOrFail($mailqueue->article_id);
 

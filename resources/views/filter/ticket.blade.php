@@ -51,10 +51,10 @@
                             <label class="form-label">{{ __('Owner') }}</label>
                             <select name="owner" class="form-select">
                                 <option value="">{{ __('All') }}</option>
-                                @foreach($owners as $owner)
-                                    <option value="{{ $owner->id }}"
-                                        @selected(request('owner') == $owner->id)>
-                                        {{ $owner->name }}
+                                @foreach($users as $user)
+                                    <option value="{{ $user->id }}"
+                                        @selected(request('owner') == $user->id)>
+                                        {{ $user->name }}
                                     </option>
                                 @endforeach
                             </select>
@@ -64,7 +64,7 @@
                             <label class="form-label">{{ __('Status') }}</label>
                             <select name="status" class="form-select">
                                 <option value="">{{ __('All') }}</option>
-                                @foreach(['New','Open','Pending','Resolved','Closed','Junk'] as $status)
+                                @foreach(['New','Open','Unresolved','Closed','Junk'] as $status)
                                     <option value="{{ $status }}"
                                         @selected(request('status') == $status)>
                                         {{ $status }}
@@ -163,6 +163,7 @@
                 <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($ticketFilters) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
                     <thead>
                         <tr>
+                            <th class="text-center"><input type="checkbox" id="select-all"></th>
                             <th>{{ __('Ticket #') }}</th>
                             <th>{{ __('Title') }}</th>
                             <th>{{ __('Customer') }}</th>
@@ -170,7 +171,10 @@
                             <th>{{ __('Status') }}</th>
                             <th>{{ __('Priority') }}</th>
                             <th>{{ __('Articles') }}</th>
-                            <th>{{ __('Created') }}</th>
+                            <th>{{ __('Created By') }}</th>
+                            <th>{{ __('Created At') }}</th>
+                            <th>{{ __('Deleted At') }}</th>
+                            <th>{{__('Options') }}</th>
                         </tr>
                     </thead>
 
@@ -178,8 +182,9 @@
                         @if (count($ticketFilters) > 0)
                             @foreach($ticketFilters as $ticket)
                                 <tr>
+                                    <td class="text-center"><input type="checkbox" class="row-checkbox" value="{{ $ticket->id }}"></td>
                                     <td><a href="{{ route('ticket.show', $ticket->id) }}">{{ $ticket->ticket_number }}</a></td>
-                                    <td>{{ Str::limit($ticket->title,60) }}</td>
+                                    <td>{{ \Illuminate\Support\Str::limit($ticket->title, 50) }}</td>
                                     <td>{{ $ticket->customer }}</td>
                                     <td>{{ $ticket->assignedOwner?->name }}</td>
                                     <td>
@@ -189,7 +194,16 @@
                                     </td>
                                     <td>{{ $ticket->priority }}</td>
                                     <td>{{ $ticket->articles->count() }}</td>
+                                    <td>{{ $ticket->createdBy?->name }}</td>
                                     <td>{{ $ticket->created_at->format('d.m.Y H:i') }}</td>
+                                    <td>{{ $ticket->deleted_at }}</td>
+                                    <td class="text-center">
+                                        @if($ticket->created_by == auth()->id())
+                                        <x-table.actions :model="$ticket" route="ticket" />
+                                        @else
+                                        <x-table.group.show :model="$ticket" route="ticket" />
+                                        @endif
+                                    </td>
                                 </tr>
                             @endforeach
                         @else
@@ -202,6 +216,12 @@
 
     @push('scripts')
         @include('partials.javascript_filter_modal')
+    @endpush
+
+    @push('scripts')
+        <script>
+            window.route_mass_crud_entries_destroy = "{{ route('ticket.massDestroy') }}";
+        </script>
     @endpush
 
 </x-app-layout>

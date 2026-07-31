@@ -33,9 +33,9 @@ class ArticlesController extends Controller
 
         $myDraftArticles = $articlesMine->where('status', 'Draft')->get();
 
-        $articleNotes = $articlesMine->latest('updated_at')->take(10)->get();
+        $articleRecentActivities = (clone $articlesMine)->latest('updated_at')->take(10)->get();
 
-        return view('article.index', compact('articles', 'myDraftArticles', 'articleNotes'));
+        return view('article.index', compact('articles', 'myDraftArticles', 'articleRecentActivities'));
     }
 
     /**
@@ -135,7 +135,7 @@ class ArticlesController extends Controller
     public function destroy(string $id)
     {
         //
-        $article = Article::findOrFail($id);
+        $article = Article::mine()->findOrFail($id);
         $emailqueue = MailQueue::where('article_id', $article->id)->first();
 
         abort_unless($article->created_by === auth()->id(), 403);
@@ -165,12 +165,21 @@ class ArticlesController extends Controller
     public function massDestroy(Request $request)
     {
         if ($request->input('ids')) {
-            $entries = Article::whereIn('id', $request->input('ids'))->get();
+            $entries = Article::mine()->whereIn('id', $request->input('ids'))->get();
 
             foreach ($entries as $entry) {
                 $entry->delete(); //We use softdelete, so not real deletion
             }
         }
+    }
+
+    public function restore(Article $article)
+    {
+        $article->update([
+            'deleted_at' => null,
+        ]);
+
+        return back()->with('success', 'Article restored.');
     }
 
     public function download(Attachment $attachment)

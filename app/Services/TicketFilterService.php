@@ -20,7 +20,7 @@ class TicketFilterService
 	    });
 
 	    $query->when($filters['ticket_number'] ?? null, function ($q, $value) {
-	        $q->where('ticket_number', 'like', "%{$value}%");
+	        $q->where('ticket_number', $value);
 	    });
 
 	    $query->when($filters['title'] ?? null, function ($q, $value) {
@@ -44,24 +44,24 @@ class TicketFilterService
 	    });
 
 	    $query->when($filters['created_by'] ?? null, function ($q, $value) {
-	        $q->whereDate('created_by', '<=', $value);
+	        $q->where('created_by', $value);
 	    });
 
 	    $query->when($filters['updated_by'] ?? null, function ($q, $value) {
-	        $q->whereDate('updated_by', '<=', $value);
+	        $q->where('updated_by', $value);
 	    });
 
 		switch ($filters['deleted'] ?? 'active') {
+			default:
+		        // doar active (implicit)
+		        break;
+
 		    case 'with':
 		        $query->withTrashed();
 		        break;
 
 		    case 'only':
 		        $query->onlyTrashed();
-		        break;
-
-		    default:
-		        // doar active (implicit)
 		        break;
 		}   
 

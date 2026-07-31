@@ -98,7 +98,7 @@ class ArticleNotesController extends Controller
     public function destroy(string $id)
     {
         //
-        $note = ArticleNote::findOrFail($id);
+        $note = ArticleNote::mine()->findOrFail($id);
 
         $note->delete(); //We use softdelete, so not real deletion
 
@@ -113,11 +113,20 @@ class ArticleNotesController extends Controller
     public function massDestroy(Request $request)
     {
         if ($request->input('ids')) {
-            $entries = ArticleNote::whereIn('id', $request->input('ids'))->get();
+            $entries = ArticleNote::mine()->whereIn('id', $request->input('ids'))->get();
 
             foreach ($entries as $entry) {
                 $entry->delete(); //We use softdelete, so not real deletion
             }
         }
+    }
+
+    public function restore(ArticleNote $note)
+    {
+        $note->update([
+            'deleted_at' => null,
+        ]);
+
+        return back()->with('success', 'Note restored.');
     }
 }

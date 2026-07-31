@@ -23,13 +23,14 @@ class DashboardsController extends Controller
             $ticketStats = Ticket::selectRaw('status, COUNT(*) as total')->groupBy('status')->pluck('total', 'status');
             $ticketPriorities = Ticket::selectRaw('priority, COUNT(*) as total')->groupBy('priority')->pluck('total', 'priority');
 
+            $junkCount = Ticket::onlyTrashed()->count();
+
             $ticketStat = [
                 'New'      => $ticketStats['New'] ?? 0,
                 'Open'     => $ticketStats['Open'] ?? 0,
-                /*'Pending'  => $ticketStats['Pending'] ?? 0,
-                'Resolved' => $ticketStats['Resolved'] ?? 0,*/
+                'Unresolved' => $ticketStats['Unresolved'] ?? 0,
                 'Closed'   => $ticketStats['Closed'] ?? 0,
-                'Junk'   => $ticketStats['Junk'] ?? 0,
+                'Junk'       => $junkCount,
             ];
 
             $ticketPriority = [
@@ -61,29 +62,36 @@ class DashboardsController extends Controller
             $ticketRecentActivities = Ticket::with(['assignedOwner'])->latest('updated_at')->take(10)->get();
 
             $tickets = Ticket::get();
-            $newTickets = $tickets->where('status', 'New');
-            $ticketsCount = $tickets->count();
-            $ticketsOpenCount = $tickets->where('status', 'Open')->count();
-            $ticketsNewCount = $tickets->where('status', 'New')->count();
+            $newTickets = (clone $tickets)->where('status', 'New');
+            $ticketsCount = (clone $tickets)->count();
+            $ticketsNewCount = (clone $tickets)->where('status', 'New')->count();
+            $ticketsOpenCount = (clone $tickets)->where('status', 'Open')->count();
+            $ticketsUnresolvedCount = (clone $tickets)->where('status', 'Unresolved')->count();
+            $ticketsClosedCount = (clone $tickets)->where('status', 'Closed')->count();
+            // $ticketsJunkCount = (clone $tickets)->onlyTrashed()->where('status', 'Junk')->count();
+            // We use Ticket because onlyTrashed, withTrashed does not exist in the collection get() - we can use $query = Ticket::query(); then (clone $query)->onlyTrashed()...
+            $ticketsJunkCount = $junkCount;
 
             $users = User::get();
-            $userActive = $users->where('status', 'New');
-            $usersCount = $users->count();
-            $usersActiveCount = $users->where('status', 'Active')->count();
-            $usersInactiveCount = $users->where('status', 'Inactive')->count();
+            $userActive = (clone $users)->where('status', 'New');
+            $usersCount = (clone $users)->count();
+            $usersActiveCount = (clone $users)->where('status', 'Active')->count();
+            $usersInactiveCount = (clone $users)->where('status', 'Inactive')->count();
 
-            return view('dashboard', compact('ticketStat', 'ticketPriority', 'ticketHours', 'ticketRecentActivities', 'newTickets', 'users', 'usersCount', 'usersActiveCount', 'usersInactiveCount', 'ticketsCount', 'ticketsNewCount', 'ticketsOpenCount'));
+            return view('dashboard', compact('ticketStat', 'ticketPriority', 'ticketHours', 'ticketRecentActivities', 'newTickets', 'ticketsCount', 'ticketsNewCount', 'ticketsOpenCount', 'ticketsUnresolvedCount', 'ticketsClosedCount', 'ticketsJunkCount', 'users', 'usersCount', 'usersActiveCount', 'usersInactiveCount'));
 
         }elseif (auth()->user()->isAgent()) {
             $ticketStats = Ticket::owner()->selectRaw('status, COUNT(*) as total')->groupBy('status')->pluck('total', 'status');
             $ticketPriorities = Ticket::owner()->selectRaw('priority, COUNT(*) as total')->groupBy('priority')->pluck('total', 'priority');
+
+            $ticketsJunkCount = Ticket::owner()->onlyTrashed()->count();
 
             $ticketStat = [
                 // 'New'      => $ticketStats['New'] ?? 0,
                 'Open'     => $ticketStats['Open'] ?? 0,
                 'Unresolved' => $ticketStats['Unresolved'] ?? 0,
                 'Closed'   => $ticketStats['Closed'] ?? 0,
-                'Junk'   => $ticketStats['Junk'] ?? 0,
+                'Junk'   => $ticketsJunkCount
             ];
 
             $ticketPriority = [
@@ -114,15 +122,16 @@ class DashboardsController extends Controller
 
             $ticketRecentActivities = Ticket::owner()->with(['assignedOwner'])->latest('updated_at')->take(10)->get();
 
-            $tickets = Ticket::owner()->get();
-            $newTickets = $tickets->where('status', 'New');
-            $ticketsCount = $tickets->count();
-            $ticketsOpenCount = $tickets->where('status', 'Open')->count();
-            $ticketsUnresolvedCount = $tickets->where('status', 'Unresolved')->count();
-            $ticketsClosedCount = $tickets->where('status', 'Closed')->count();
-            $ticketsJunkCount = $tickets->where('status', 'Junk')->count();
+            $tickets = Ticket::owner();
+            $newTickets = (clone $tickets)->where('status', 'New')->get();
+            $ticketsCount = (clone $tickets)->count();
+            $ticketsNewCount = (clone $tickets)->where('status', 'New')->count();
+            $ticketsOpenCount = (clone $tickets)->where('status', 'Open')->count();
+            $ticketsUnresolvedCount = (clone $tickets)->where('status', 'Unresolved')->count();
+            $ticketsClosedCount = (clone $tickets)->where('status', 'Closed')->count();
+            $ticketsJunkCount = $ticketsJunkCount;
 
-            return view('dashboard', compact('ticketStat', 'ticketPriority', 'ticketHours', 'ticketRecentActivities', 'newTickets', 'ticketsCount', 'ticketsOpenCount', 'ticketsUnresolvedCount', 'ticketsClosedCount', 'ticketsJunkCount'));
+            return view('dashboard', compact('ticketStat', 'ticketPriority', 'ticketHours', 'ticketRecentActivities', 'newTickets', 'ticketsCount', 'ticketsNewCount', 'ticketsOpenCount', 'ticketsUnresolvedCount', 'ticketsClosedCount', 'ticketsJunkCount'));
 
         }elseif (auth()->user()->isUser()) {
             $ticketStats = Ticket::mine()->selectRaw('status, COUNT(*) as total')->groupBy('status')->pluck('total', 'status');

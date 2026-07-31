@@ -28,17 +28,16 @@ class FiltersController extends Controller
     public function indexTicket(Request $request, TicketFilterService $ticketFilterService)
     {
         $ticketFilters = $ticketFilterService->tickets($request->all());
-        $owners = User::where('role', 'Agent')->orderBy('name')->get();
-        $users = User::where('role', 'Agent')->orderBy('name')->get();
+        $users = User::orderBy('name')->get();
         $ticketRecentActivities = Ticket::with(['assignedOwner'])->latest('updated_at')->take(10)->get();
 
-        return view('filter.ticket', compact('ticketFilters', 'owners', 'users', 'ticketRecentActivities'));
+        return view('filter.ticket', compact('ticketFilters', 'users', 'ticketRecentActivities'));
     }
 
     public function indexArticle(Request $request, ArticleFilterService $articleFilterService)
     {
         $articleFilters = $articleFilterService->articles($request->all());
-        $users = User::where('role', 'Agent')->orderBy('name')->get();
+        $users = User::orderBy('name')->get();
         $articleRecentActivities = Article::orderBy('id', 'desc')->latest('updated_at')->take(10)->get();
 
         return view('filter.article', compact('articleFilters', 'users', 'articleRecentActivities'));
@@ -47,7 +46,7 @@ class FiltersController extends Controller
     public function indexNote(Request $request, NoteFilterService $noteFilterService)
     {
         $noteFilters = $noteFilterService->notes($request->all());
-        $users = User::where('role', 'Agent')->orderBy('name')->get();
+        $users = User::orderBy('name')->get();
         $articleNotes = ArticleNote::orderBy('id', 'desc')->latest('updated_at')->take(10)->get();
 
         return view('filter.note', compact('noteFilters', 'users', 'articleNotes'));

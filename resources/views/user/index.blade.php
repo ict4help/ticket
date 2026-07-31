@@ -45,6 +45,7 @@
                                         <th>{{ __('Email') }}</th>
                                         <th>{{ __('Created By') }}</th>
                                         <th>{{ __('Updated By') }}</th>
+                                        <th>{{ __('Deleted At') }}</th>
                                         <th>{{__('Options') }}</th>
                                     </tr>
                                 </thead>
@@ -69,6 +70,7 @@
                                                 <td>{{ $user->email }}</td>
                                                 <td>{!! $user->createdBy['name'] ?? ''!!}</td>
                                                 <td>{!! $user->updatedBy['name'] ?? ''!!}</td>
+                                                <td>{{ $user->deleted_at }}</td>
                                                 <td class="text-center">
                                                     <x-table.actions :model="$user" route="user" modal />
                                                 </td>

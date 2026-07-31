@@ -40,6 +40,11 @@ class User extends Authenticatable
         static::observe(\App\Observers\UserActionsObserver::class);
     }
 
+    public function isSystem(): bool
+    {
+        return $this->id === 1;
+    }
+
     public function isAdmin(): bool
     {
         return $this->role === 'Admin';

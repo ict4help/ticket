@@ -121,11 +121,13 @@
                 <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($noteFilters) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
                     <thead>
                         <tr class="text-bg-secondary">
+                            <th class="text-center"><input type="checkbox" id="select-all"></th>
                             <th>{{ __('ID') }}</th>
                             <th>{{ __('Article ID') }}</th>
                             <th>{{ __('Note') }}</th>                      
                             <th>{{ __('Created By') }}</th>
                             <th>{{ __('Updated By') }}</th>
+                            <th>{{ __('Deleted At') }}</th>
                             <th>{{__('Options') }}</th>
                         </tr>
                     </thead>
@@ -134,11 +136,13 @@
                         @if (count($noteFilters) > 0)
                             @foreach($noteFilters as $note)
                                 <tr>
+                                    <td class="text-center"><input type="checkbox" class="row-checkbox" value="{{ $note->id }}"></td>
                                     <td>{{ $note->id }}</td>
                                     <td><a href="{{ route('article.show', $note->article_id) }}">{{ $note->article_id }}</a></td>
                                     <td>{{ $note->a_note }}</td>
                                     <td>{!! $note->createdBy['name'] ?? ''!!}</td>
                                     <td>{!! $note->updatedBy['name'] ?? ''!!}</td>
+                                    <td>{{ $note->deleted_at }}</td>
                                     <td class="text-center">
                                         <x-table.actions :model="$note" route="note" />
                                     </td>
@@ -154,6 +158,12 @@
 
     @push('scripts')
         @include('partials.javascript_filter_modal')
+    @endpush
+
+    @push('scripts')
+        <script>
+            window.route_mass_crud_entries_destroy = "{{ route('note.massDestroy') }}";
+        </script>
     @endpush
 
 </x-app-layout>

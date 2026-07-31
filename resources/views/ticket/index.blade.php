@@ -16,4 +16,10 @@
     @else
     @endif
 
+    @push('scripts')
+        <script>
+            window.route_mass_crud_entries_destroy = "{{ route('ticket.massDestroy') }}";
+        </script>
+    @endpush
+
 </x-app-layout>

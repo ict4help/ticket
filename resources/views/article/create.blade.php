@@ -61,7 +61,7 @@
 
                             <div class="col-md-10">
                                 <div class="d-flex align-items-center gap-2">
-                                    <input type="email" name="a_to" value="{{ $article->a_to }}" class="form-control" placeholder="One email allowed" readonly>
+                                    <input type="email" name="a_to" value="{{ $article->a_from }}" class="form-control" placeholder="One email allowed" readonly>
                                     <button type="button" class="btn btn-sm btn-light" id="showCC">{{ __('CC') }}</button>
                                     <button type="button" class="btn btn-sm btn-light" id="showBCC">{{ __('BCC') }}</button>
                                 </div>

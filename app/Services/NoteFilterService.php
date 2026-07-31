@@ -21,7 +21,7 @@ class NoteFilterService
 	    });
 
 	    $query->when($filters['article_id'] ?? null, function ($q, $value) {
-	        $q->where('article_id', 'like', "%{$value}%");
+	        $q->where('article_id', $value);
 	    });
 
 	    /*$query->when($filters['a_note'] ?? null, function ($q, $value) {
@@ -53,24 +53,24 @@ class NoteFilterService
 		});
 
 	    $query->when($filters['created_by'] ?? null, function ($q, $value) {
-	        $q->whereDate('created_by', '<=', $value);
+	        $q->where('created_by', '<=', $value);
 	    });
 
 	    $query->when($filters['updated_by'] ?? null, function ($q, $value) {
-	        $q->whereDate('updated_by', '<=', $value);
+	        $q->where('updated_by', '<=', $value);
 	    });
 
 		switch ($filters['deleted'] ?? 'active') {
+		    default:
+		        // doar active (implicit)
+		        break;
+
 		    case 'with':
 		        $query->withTrashed();
 		        break;
 
 		    case 'only':
 		        $query->onlyTrashed();
-		        break;
-
-		    default:
-		        // doar active (implicit)
 		        break;
 		}
 

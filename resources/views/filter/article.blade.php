@@ -57,6 +57,11 @@
                             <input type="text" name="a_bcc" value="{{ request('a_bcc') }}" class="form-control">
                         </div>
 
+                        <div class="col-md-6">
+                            <label class="form-label">{{ __('Subject') }}</label>
+                            <input type="text" name="a_subject" value="{{ request('a_subject') }}" class="form-control">
+                        </div>
+
                         <div class="col-md-3">
                             <label class="form-label">{{ __('Body') }}</label>
                             <input type="text" name="a_body" value="{{ request('a_body') }}" class="form-control">
@@ -75,12 +80,12 @@
                             </select>
                         </div>
 
-                        <div class="col-md-2">
+                        <div class="col-md-3">
                             <label class="form-label">{{ __('Mail Date') }}</label>
                             <input type="date" name="mail_date" value="{{ request('mail_date') }}" class="form-control">
                         </div>                        
 
-                        <div class="col-md-2">
+                        <div class="col-md-3">
                             <label class="form-label">{{ __('Status') }}</label>
                             <select name="status" class="form-select">
                                 <option value="">{{ __('All') }}</option>
@@ -93,7 +98,7 @@
                             </select>
                         </div>
 
-                        <div class="col-md-4">
+                        <div class="col-md-3">
                             <label class="form-label">{{ __('Created By') }}</label>
                             <select name="created_by" class="form-select">
                                 <option value="">{{ __('All') }}</option>
@@ -106,7 +111,7 @@
                             </select>
                         </div>
 
-                        <div class="col-md-4">
+                        <div class="col-md-3">
                             <label class="form-label">{{ __('Updated By') }}</label>
                             <select name="updated_by" class="form-select">
                                 <option value="">{{ __('All') }}</option>
@@ -119,7 +124,7 @@
                             </select>
                         </div>
 
-                        <div class="col-md-6">
+                        <div class="col-md-3">
                             <label class="form-label">{{ __('Deleted') }}</label>
 
                             <select name="deleted" class="form-select">
@@ -139,7 +144,7 @@
 
                         <input type="text" hidden name="model" value="{{ ('article') }}">
 
-                        <div class="col-md-6 d-flex align-items-end">
+                        <div class="col-md-3 d-flex align-items-end">
                             <button class="btn btn-primary me-2">
                                 <i class="fas fa-search"></i>
                                 {{ __('Filter') }}
@@ -172,6 +177,7 @@
                 <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($articleFilters) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
                     <thead>
                         <tr class="text-bg-secondary">
+                            <th class="text-center"><input type="checkbox" id="select-all"></th>
                             <th>{{ __('ID') }}</th>
                             <th>{{ __('Ticket #') }}</th>
                             <th>{{ __('Status') }}</th>
@@ -179,6 +185,7 @@
                             <th>{{ __('Customer') }}</th>
                             <th>{{ __('Created By') }}</th>
                             <th>{{ __('Created At') }}</th>
+                            <th>{{ __('Deleted At') }}</th>
                             <th>{{__('Options') }}</th>
                         </tr>
                     </thead>
@@ -187,13 +194,15 @@
                         @if (count($articleFilters) > 0)
                             @foreach($articleFilters as $article)
                                 <tr>
+                                    <td class="text-center"><input type="checkbox" class="row-checkbox" value="{{ $article->id }}"></td>
                                     <td>{{ $article->id }}</td>
                                     <td><a href="{{ route('ticket.show', $article->ticket_id) }}">{{ $article->ticket_number }}</a></td>
                                     <td>{{ $article->status }}</td>
-                                    <td>{{ $article->a_subject }}</td>
+                                    <td>{{ \Illuminate\Support\Str::limit($article->a_subject, 50) }}</td>
                                     <td>{{ $article->a_to }}</td>
                                     <td>{!! $article->createdBy['name'] ?? ''!!}</td>
                                     <td>{{ $article->created_at }}</td>
+                                    <td>{{ $article->deleted_at }}</td>
                                     <td class="text-center">
                                         @if($article->created_by == auth()->id())
                                         <x-table.actions :model="$article" route="article" />
@@ -213,6 +222,12 @@
 
     @push('scripts')
         @include('partials.javascript_filter_modal')
+    @endpush
+
+    @push('scripts')
+        <script>
+            window.route_mass_crud_entries_destroy = "{{ route('article.massDestroy') }}";
+        </script>
     @endpush
 
 </x-app-layout>

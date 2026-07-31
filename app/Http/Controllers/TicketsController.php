@@ -26,24 +26,25 @@ class TicketsController extends Controller
     public function index()
     {
         //
-        $tickets = Ticket::get();
-
-        if (auth()->user()->isAdmin() || auth()->user()->isAdmin()) {
+        if (auth()->user()->isAdmin() || auth()->user()->isAgent()) {
+            $tickets = Ticket::get();
             $newTickets = $tickets->where('status', 'New');
             $myTickets = Ticket::owner();
-            $myOpenTickets = $myTickets->where('status', 'Open')->get();
-            $myOpenTicketsCount = $myTickets->where('status', 'Open')->count();
-            $myUnresolvedTicketsCount = $myTickets->where('status', 'Unresolved')->count();
-            $myClosedTicketsCount = $myTickets->where('status', 'Closed')->count();
-            $myJunkTicketsCount = $myTickets->where('status', 'Junk')->count();
-            $ticketRecentActivities = $myTickets->latest('updated_at')->take(10)->get();
+            $myOpenTickets = (clone $myTickets)->where('status', 'Open')->get();
+            $myOpenTicketsCount = (clone $myTickets)->where('status', 'Open')->count();
+            $myUnresolvedTicketsCount = (clone $myTickets)->where('status', 'Unresolved')->count();
+            $myClosedTicketsCount = (clone $myTickets)->where('status', 'Closed')->count();
+            $myJunkTicketsCount = (clone $myTickets)->onlyTrashed()->count();
+            $ticketRecentActivities = (clone $myTickets)->latest('updated_at')->take(10)->get();
+
+            // dd($myJunkTicketsCount);
 
             return view('ticket.index', compact('newTickets', 'myOpenTickets', 'myOpenTicketsCount', 'myUnresolvedTicketsCount', 'myClosedTicketsCount', 'myJunkTicketsCount', 'ticketRecentActivities'));
 
         }elseif(auth()->user()->isUser()) {
             $tickets = Ticket::mine();
-            $userTickets = $tickets->get();
-            $ticketRecentActivities = $tickets->latest('updated_at')->take(10)->get();
+            $userTickets = (clone $tickets)->get();
+            $ticketRecentActivities = (clone $tickets)->latest('updated_at')->take(10)->get();
 
             return view('ticket.index', compact('userTickets', 'ticketRecentActivities'));
         }
@@ -193,9 +194,9 @@ class TicketsController extends Controller
     {
         //
         if (auth()->user()->isAdmin() OR auth()->user()->isAgent()) {
-            $ticket = Ticket::findOrFail($id);
+            $ticket = Ticket::withTrashed()->findOrFail($id);
         }else{
-            $ticket = Ticket::mine()->findOrFail($id);
+            $ticket = Ticket::mine()->withTrashed()->findOrFail($id);
         }
 
         $statUsers = User::selectRaw("
@@ -269,11 +270,7 @@ class TicketsController extends Controller
     public function destroy(string $id)
     {
         //
-        if (auth()->user()->isAdmin() OR auth()->user()->isAgent()) {
-            $ticket = Ticket::findOrFail($id);
-        }else{
-            $ticket = Ticket::mine()->findOrFail($id);
-        }
+        $ticket = Ticket::mine()->findOrFail($id);
 
         abort_unless($ticket->created_by === auth()->id(), 403);
 
@@ -298,7 +295,7 @@ class TicketsController extends Controller
     public function massDestroy(Request $request)
     {
         if ($request->input('ids')) {
-            $entries = Ticket::whereIn('id', $request->input('ids'))->get();
+            $entries = Ticket::mine()->whereIn('id', $request->input('ids'))->get();
 
             foreach ($entries as $entry) {
                 $entry->delete(); //We use softdelete, so not real deletion
@@ -310,7 +307,9 @@ class TicketsController extends Controller
     {
         $query = Ticket::query();
 
-        if ($request->filled('status')) {
+        if ($request->status === 'Junk') {
+            $query->onlyTrashed()->where('status', 'Junk');
+        } elseif ($request->filled('status')) {
             $query->where('status', $request->status);
         }
 
@@ -372,6 +371,7 @@ class TicketsController extends Controller
     {
         $ticket->update([
             'status' => 'Open',
+            'deleted_at' => null,
         ]);
 
         return back()->with('success', 'Ticket restored.');

@@ -2,7 +2,7 @@
     <div class="col-md-6">
         <div class="card shadow">
             <div class="card-header bg-secondary text-white">
-                {{ __("Tickets Stats") }}
+                {{ __("My Owned Tickets Stats") }}
             </div>
             <div class="card-body">
 				<canvas id="ticketsStatusChart" style="height: 400px;"></canvas>
@@ -13,7 +13,7 @@
     <div class="col-md-6">
         <div class="card shadow">
             <div class="card-header bg-secondary text-white">
-                {{ __("Tickets Priority") }}
+                {{ __("My Owned Tickets Priority") }}
             </div>
             <div class="card-body">
                 <canvas id="ticketsPriorityChart" style="height: 400px;"></canvas>
@@ -26,7 +26,7 @@
     <div class="col-md-12">
         <div class="card shadow">
             <div class="card-header bg-secondary text-white">
-                {{ __("Tickets Hours - Last 30 days") }}
+                {{ __("My Owned Tickets Hours - Last 30 days") }}
             </div>
             <div class="card-body">
                 <div class="card-header">

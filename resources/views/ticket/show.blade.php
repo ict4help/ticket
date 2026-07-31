@@ -23,6 +23,8 @@
                             <a href="{{ route('ticket.unlock', [$ticket->id]) }}" class="btn btn-sm btn-info border">Unlock Ticket</a>
                             <a href="{{ route('ticket.unresolve', [$ticket->id]) }}" class="btn btn-sm btn-warning border">Unresolve Ticket</a>
                             <a href="{{ route('ticket.close', [$ticket->id]) }}" class="btn btn-sm btn-success border">Close Ticket</a>
+                            @elseif($ticket->status == 'Unresolved' AND $ticket->owner == auth()->id())
+                            <a href="{{ route('ticket.close', [$ticket->id]) }}" class="btn btn-sm btn-success border">Close Ticket</a>
                             @else
                             @endif
                         </div>
@@ -35,6 +37,7 @@
                         <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($articles) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
                             <thead>
                                 <tr class="text-bg-secondary">
+                                    <th class="text-center"><input type="checkbox" id="select-all"></th>
                                     <th>{{ __('ID') }}</th>
                                     <th>{{ __('Action') }}</th>
                                     <th>{{ __('Status') }}</th>
@@ -52,6 +55,7 @@
                                 @if (count($articles) > 0)
                                     @foreach($articles as $article)
                                         <tr>
+                                            <td class="text-center"><input type="checkbox" class="row-checkbox" value="{{ $article->id }}"></td>
                                             <td>{{ $article->id }}</td>
                                             @if($article->direction !== 'Outgoing' && $article->ticket->status !== 'Closed' && $article->ticket->owner === Auth::id())
                                             <td>
@@ -92,5 +96,11 @@
             </div>
         </div>
     </div>
+
+    @push('scripts')
+        <script>
+            window.route_mass_crud_entries_destroy = "{{ route('article.massDestroy') }}";
+        </script>
+    @endpush
 
 </x-app-layout>

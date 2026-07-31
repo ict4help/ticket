@@ -19,7 +19,7 @@ class UsersController extends Controller
     public function index()
     {
         //
-        $users = User::get();
+        $users = User::withTrashed()->get();
 
         abort_unless(auth()->user()->isAdmin(), 403);
 
@@ -80,9 +80,9 @@ class UsersController extends Controller
     public function show(string $id)
     {
         //
-        $user = User::findOrFail($id);
-
         abort_unless(auth()->user()->isAdmin(), 403);
+
+        $user = User::findOrFail($id);        
 
         if ($user->id == 1 || $user->role == 'Admin' || $user->id == 2) {
             abort(403, 'This user cannot be viewed.');
@@ -97,9 +97,9 @@ class UsersController extends Controller
     public function edit(string $id)
     {
         //
-        $user = User::findOrFail($id);
-
         abort_unless(auth()->user()->isAdmin(), 403);
+
+        $user = User::findOrFail($id);        
 
         if ($user->id == 1 || $user->role == 'Admin' || $user->id == 2) {
             abort(403, 'This user cannot be edited.');
@@ -168,13 +168,14 @@ class UsersController extends Controller
     public function destroy(string $id)
     {
         //
-        $user = User::findOrFail($id);
-
         abort_unless(auth()->user()->isAdmin(), 403);
+
+        $user = User::withTrashed()->findOrFail($id);        
 
         if ($user->id == 1 || $user->role == 'Admin' || $user->id == 2) {
             return redirect()->back()->with('error', 'The default accounts cannot be Deleted!');
         }else{
+            $user->update(['status' => 'Inactive']);
             $user->delete(); //We use softdelete, so not real deletion
         }
 
@@ -188,6 +189,8 @@ class UsersController extends Controller
      */
     public function massDestroy(Request $request)
     {
+        abort_unless(auth()->user()->isAdmin(), 403);
+        
         if ($request->input('ids')) {
             $entries = User::whereIn('id', $request->input('ids'))->get();
 
@@ -208,5 +211,15 @@ class UsersController extends Controller
         $users = $query->orderByDesc('id')->get();
 
         return view('user.status', ['users' => $users, 'status' => $request->status]);
+    }
+
+    public function restore(User $user)
+    {
+        $user->update([
+            'status' => 'Active',
+            'deleted_at' => null,
+        ]);
+
+        return back()->with('success', 'User restored.');
     }
 }

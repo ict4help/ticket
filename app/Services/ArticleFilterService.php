@@ -21,11 +21,11 @@ class ArticleFilterService
 	    });
 
 	    $query->when($filters['ticket_id'] ?? null, function ($q, $value) {
-	        $q->where('ticket_id', 'like', "%{$value}%");
+	        $q->where('ticket_id', $value);
 	    });
 
 	    $query->when($filters['ticket_number'] ?? null, function ($q, $value) {
-	        $q->where('ticket_number', 'like', "%{$value}%");
+	        $q->where('ticket_number', $value);
 	    });
 
 	    $query->when($filters['a_from'] ?? null, function ($q, $value) {
@@ -37,15 +37,15 @@ class ArticleFilterService
 	    });
 
 	    $query->when($filters['a_cc'] ?? null, function ($q, $value) {
-	        $q->where('a_cc', $value);
+	        $q->where('a_cc', 'like', "%{$value}%");
 	    });
 
 	    $query->when($filters['a_bcc'] ?? null, function ($q, $value) {
-	        $q->where('a_bcc', $value);
+	        $q->where('a_bcc', 'like', "%{$value}%");
 	    });
 
 	    $query->when($filters['a_subject'] ?? null, function ($q, $value) {
-	        $q->where('a_subject', $value);
+	        $q->where('a_subject', 'like', "%{$value}%");
 	    });
 
 	    /*$query->when($filters['a_body'] ?? null, function ($q, $value) {
@@ -53,53 +53,53 @@ class ArticleFilterService
 	    });*/
 
 	    $query->when($filters['a_body'] ?? null, function ($q, $value) {
-		    $ids = $this->searchInStorage($q, 'a_body', $value);
+		    $ids = $this->searchInStorage($q, 'a_body', 'like', "%{$value}%");
 		    $q->whereIn('id', $ids);
 		});
 
 	    $query->when($filters['direction'] ?? null, function ($q, $value) {
-	        $q->where('direction', '<=', $value);
+	        $q->where('direction', $value);
 	    });
 
 	    $query->when($filters['message_id'] ?? null, function ($q, $value) {
-	        $q->where('message_id', '<=', $value);
+	        $q->where('message_id', 'like', "%{$value}%");
 	    });
 
 	    $query->when($filters['in_reply_to'] ?? null, function ($q, $value) {
-	        $q->where('in_reply_to', '<=', $value);
+	        $q->where('in_reply_to', $value);
 	    });
 
 	    $query->when($filters['references'] ?? null, function ($q, $value) {
-	        $q->where('references', '<=', $value);
+	        $q->where('references', 'like', "%{$value}%");
 	    });
 
 	    $query->when($filters['mail_date'] ?? null, function ($q, $value) {
-	        $q->whereDate('mail_date', '<=', $value);
+	        $q->whereDate('mail_date', $value);
 	    });
 
 	    $query->when($filters['status'] ?? null, function ($q, $value) {
-	        $q->where('status', '<=', $value);
+	        $q->where('status', $value);
 	    });
 
 	    $query->when($filters['created_by'] ?? null, function ($q, $value) {
-	        $q->where('created_by', '<=', $value);
+	        $q->where('created_by', $value);
 	    });
 
 	    $query->when($filters['updated_by'] ?? null, function ($q, $value) {
-	        $q->where('updated_by', '<=', $value);
+	        $q->where('updated_by', $value);
 	    });
 
 		switch ($filters['deleted'] ?? 'active') {
+		    default:
+		        // doar active (implicit)
+		        break;
+
 		    case 'with':
 		        $query->withTrashed();
 		        break;
 
 		    case 'only':
 		        $query->onlyTrashed();
-		        break;
-
-		    default:
-		        // doar active (implicit)
 		        break;
 		}
 
