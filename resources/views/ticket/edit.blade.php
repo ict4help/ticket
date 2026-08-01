@@ -8,10 +8,10 @@
     <x-slot:right>
         @if(auth()->user()->isAdmin() || auth()->user()->isAgent()) 
             @include('containers.user_online')
-        @endif
-        @include('containers.ticket_details')
-        @include('containers.ticket_attachments')
-        @include('containers.note_recent_activity')    
+        @elseif(auth()->user()->isUser())
+            @include('containers.ticket_details')
+            @include('containers.ticket_attachments')
+        @endif           
     </x-slot:right>
 
     <div class="row justify-content-center py-2 p-2">
@@ -31,12 +31,6 @@
                                 <div class="col-md-8 mb-3">
                                     <label class="form-label">Title</label>
                                     <input type="text" name="title" value="{{ $ticket->title }}" class="form-control" required>
-                                </div>
-
-                                <div class="col-md-4 mb-3">
-                                    <label class="form-label">Owner</label>
-                                    <input type="text" value="{{ Auth::user()->name }}" class="form-control" readonly>
-                                    <input type="text" hidden name="owner" value="{{ Auth::user()->id }}">
                                 </div>
 
                                 <div class="col-md-6 mb-3">

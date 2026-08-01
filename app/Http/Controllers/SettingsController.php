@@ -90,13 +90,16 @@ class SettingsController extends Controller
     public function update(Request $request, Setting $setting)
     {
         //
-        $data = $request->only(['appname', 'appstatus', 'license', 'licenseserverpath', 'logoheight', 'logowidth', 'appemail', 'timezone', 'appversion', 'email_fetch_limit', 'email_fetch_folder', 'email_processed_folder', 'email_mark_seen', 'email_move_processed', 'mfastatus', 'cronjobstatus', 'useraction_status', 'updated_by' => Auth::user()->id]);
+        // dd($request->all());
+        $data = $request->only(['appname', 'appstatus', 'license', 'licenseserverpath', 'logoheight', 'logowidth', 'appemail', 'timezone', 'appversion', 'email_fetch_limit', 'email_fetch_folder', 'email_processed_folder', 'email_mark_seen', 'email_move_processed', 'mfastatus', 'cronjobstatus', 'useraction_status']);
 
         foreach ($data as $key => $value) {
             if ($setting->$key != $value) {
                 $setting->$key = $value;
             }
         }
+
+        $data['updated_by'] = Auth::id();
 
         $setting->save();
         

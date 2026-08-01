@@ -23,18 +23,9 @@
                     <div class="card-body">
                         <div class="p-4 border-bottom">
                             <div class="row g-3">
-                                <div class="col-lg-6">
+                                <div class="col-lg-10">
                                     <label class="form-label">{{ __('Title') }}</label>
                                     <input type="text" name="title" value="{{ old('title') }}" class="form-control" required>
-                                </div>
-
-                                <div class="col-lg-4">
-                                    <label class="form-label">{{ __('Owner') }}</label>
-                                    <input type="text" value="{{ Auth::user()->name }}" class="form-control" readonly>
-                                    <input type="text" hidden name="owner" value="{{ Auth::user()->id }}">
-                                    <!-- <select name="owner" class="form-select">
-                                        <option value="{{ Auth::user()->id }}">{{ Auth::user()->name }}</option>
-                                    </select> -->
                                 </div>
 
                                 <div class="col-lg-2">
@@ -172,11 +163,6 @@
                                 </div>
                             </div>
 
-                            <div class="mb-3">
-                                <label class="form-label">{{ __('Subject') }}</label>
-                                <input type="text" name="a_subject" value="{{ old('a_subject') }}" class="form-control" required>
-                            </div>
-
                             <div class="mb-4">
                                 <label class="form-label" for="aBody">{{ __('Message') }}</label>
                                 <textarea id="aBody" class="form-control suneditor" aria-label="aBody">{!! old('a_body') !!}</textarea>
@@ -208,7 +194,9 @@
 
                             <div class="btn-group">
                                 <button type="submit" name="action" value="Send" class="btn btn-success"><i class="bi bi-send me-1"></i>{{ __('Save & Send') }}</button>
+                                @if(auth()->user()->isAdmin() || auth()->user()->isAgent())
                                 <button type="submit" name="action" value="Draft" class="btn btn-secondary"><i class="bi bi-file-earmark me-1"></i>{{ __('Save Draft') }}</button>
+                                @endif
                                 <a href="{{ route('ticket.index') }}" class="btn btn-danger"><i class="bi bi-x-lg me-1"></i>{{ __('Cancel') }}</a>
                             </div>
                         </div>

@@ -27,6 +27,8 @@ class FiltersController extends Controller
 
     public function indexTicket(Request $request, TicketFilterService $ticketFilterService)
     {
+        abort_unless(auth()->user()->isAdmin() OR auth()->user()->isAgent(), 403);
+
         $ticketFilters = $ticketFilterService->tickets($request->all());
         $users = User::orderBy('name')->get();
         $ticketRecentActivities = Ticket::with(['assignedOwner'])->latest('updated_at')->take(10)->get();
@@ -36,6 +38,8 @@ class FiltersController extends Controller
 
     public function indexArticle(Request $request, ArticleFilterService $articleFilterService)
     {
+        abort_unless(auth()->user()->isAdmin() OR auth()->user()->isAgent(), 403);
+
         $articleFilters = $articleFilterService->articles($request->all());
         $users = User::orderBy('name')->get();
         $articleRecentActivities = Article::orderBy('id', 'desc')->latest('updated_at')->take(10)->get();
@@ -45,6 +49,8 @@ class FiltersController extends Controller
 
     public function indexNote(Request $request, NoteFilterService $noteFilterService)
     {
+        abort_unless(auth()->user()->isAdmin() OR auth()->user()->isAgent(), 403);
+
         $noteFilters = $noteFilterService->notes($request->all());
         $users = User::orderBy('name')->get();
         $articleNotes = ArticleNote::orderBy('id', 'desc')->latest('updated_at')->take(10)->get();
@@ -66,6 +72,8 @@ class FiltersController extends Controller
     public function store(Request $request)
     {
         //
+        abort_unless(auth()->user()->isAdmin() OR auth()->user()->isAgent(), 403);
+
         $request->validate([
         'name' => 'required|string|max:255',
         ]);
@@ -86,6 +94,8 @@ class FiltersController extends Controller
      */
     public function show(Filter $filter)
     {
+        abort_unless(auth()->user()->isAdmin() OR auth()->user()->isAgent(), 403);
+
         abort_unless($filter->created_by === auth()->id(), 403);
 
         $request = new Request($filter->filters);
@@ -119,6 +129,8 @@ class FiltersController extends Controller
      */
     public function destroy(Filter $filter)
     {
+        abort_unless(auth()->user()->isAdmin() OR auth()->user()->isAgent(), 403);
+        
         abort_unless($filter->created_by === auth()->id(), 403);
 
         $filter->delete();

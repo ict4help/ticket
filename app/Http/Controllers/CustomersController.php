@@ -20,7 +20,16 @@ class CustomersController extends Controller
         $customers = Customer::orderBy('id', 'desc')->get();
         $companies = Company::orderBy('name', 'desc')->get();
 
-        $customerActivites = Ticket::with('customerName')->latest('updated_at')->take(10)->get();
+        if (auth()->user()->isAdmin()) {
+            $customerActivites = Ticket::with('customerName')->latest('updated_at')->take(10)->get();
+        }
+        elseif (auth()->user()->isAgent()) {
+            $customerActivites = Ticket::owner()->with('customerName')->latest('updated_at')->take(10)->get();
+        }
+        elseif (auth()->user()->isUser()) {
+            $customerActivites = Ticket::mine()->with('customerName')->latest('updated_at')->take(10)->get();
+        }
+        else{}        
 
         return view('customer.index', compact('customers', 'companies', 'customerActivites'));
     }
@@ -31,6 +40,8 @@ class CustomersController extends Controller
     public function create()
     {
         //
+        abort_unless(auth()->user()->isAdmin() OR auth()->user()->isAgent(), 403);
+
         $companies = Company::orderBy('name', 'desc')->get();
 
         return view('customer.create', compact('companies'));
@@ -42,6 +53,8 @@ class CustomersController extends Controller
     public function store(Request $request)
     {
         //
+        abort_unless(auth()->user()->isAdmin() OR auth()->user()->isAgent(), 403);
+
         $customer = new Customer;
 
         $customer->name = $request->input('name');
@@ -77,6 +90,8 @@ class CustomersController extends Controller
     public function update(Request $request, string $id)
     {
         //
+        abort_unless(auth()->user()->isAdmin() OR auth()->user()->isAgent(), 403);
+
         $customer = Customer::findOrFail($id);
 
         $customer->name = $request->input('name');
@@ -126,6 +141,8 @@ class CustomersController extends Controller
 
     public function restore(Customer $customer)
     {
+        abort_unless(auth()->user()->isAdmin() OR auth()->user()->isAgent(), 403);
+        
         $customer->update([
             'deleted_at' => null,
         ]);

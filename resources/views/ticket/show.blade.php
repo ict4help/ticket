@@ -1,12 +1,15 @@
 <x-app-layout>
 
     <x-slot:right>
-        @if(auth()->user()->isAdmin() || auth()->user()->isAgent()) 
-            @include('containers.user_online')
-        @endif
-        @include('containers.ticket_details')
-        @include('containers.ticket_attachments')
-        @include('containers.note_recent_activity') 
+        @if(auth()->user()->isAdmin() || auth()->user()->isAgent())
+            @include('containers.ticket_details')
+            @include('containers.ticket_attachments')
+            @include('containers.article_recent_activity')
+        @elseif(auth()->user()->isUser())
+            @include('containers.ticket_details')
+            @include('containers.ticket_attachments')
+            @include('containers.article_recent_activity')
+        @endif                 
     </x-slot:right>
 
     <div class="row justify-content-center py-2 p-2">
@@ -17,15 +20,17 @@
                     <div>
                         {{ __("Ticket:") }} T# {{ $ticket->ticket_number }}
                         <div class="d-inline ms-2">
-                            @if($ticket->status == 'New' OR $ticket->status == 'Closed')
-                            <a href="{{ route('ticket.lock', [$ticket->id]) }}" class="btn btn-sm btn-success border">Lock Ticket</a>
-                            @elseif($ticket->status == 'Open' AND $ticket->owner == auth()->id())
-                            <a href="{{ route('ticket.unlock', [$ticket->id]) }}" class="btn btn-sm btn-info border">Unlock Ticket</a>
-                            <a href="{{ route('ticket.unresolve', [$ticket->id]) }}" class="btn btn-sm btn-warning border">Unresolve Ticket</a>
-                            <a href="{{ route('ticket.close', [$ticket->id]) }}" class="btn btn-sm btn-success border">Close Ticket</a>
-                            @elseif($ticket->status == 'Unresolved' AND $ticket->owner == auth()->id())
-                            <a href="{{ route('ticket.close', [$ticket->id]) }}" class="btn btn-sm btn-success border">Close Ticket</a>
-                            @else
+                            @if(auth()->user()->isAdmin() || auth()->user()->isAgent())
+                                @if($ticket->status == 'New' OR $ticket->status == 'Closed')
+                                <a href="{{ route('ticket.lock', [$ticket->id]) }}" class="btn btn-sm btn-success border">Lock Ticket</a>
+                                @elseif($ticket->status == 'Open' AND $ticket->owner == auth()->id())
+                                <a href="{{ route('ticket.unlock', [$ticket->id]) }}" class="btn btn-sm btn-info border">Unlock Ticket</a>
+                                <a href="{{ route('ticket.unresolve', [$ticket->id]) }}" class="btn btn-sm btn-warning border">Unresolve Ticket</a>
+                                <a href="{{ route('ticket.close', [$ticket->id]) }}" class="btn btn-sm btn-success border">Close Ticket</a>
+                                @elseif($ticket->status == 'Unresolved' AND $ticket->owner == auth()->id())
+                                <a href="{{ route('ticket.close', [$ticket->id]) }}" class="btn btn-sm btn-success border">Close Ticket</a>
+                                @else
+                                @endif
                             @endif
                         </div>
                         <x-header-back />
@@ -40,13 +45,15 @@
                                     <th class="text-center"><input type="checkbox" id="select-all"></th>
                                     <th>{{ __('ID') }}</th>
                                     <th>{{ __('Action') }}</th>
+                                    <th>{{ __('Ticket #') }}</th>
                                     <th>{{ __('Status') }}</th>
-                                    <th>{{ __('Direction') }}</th>
                                     <th>{{ __('Subject') }}</th>
                                     <th>{{ __('Customer') }}</th>
-                                    <th>{{ __('Owner') }}</th>                                    
+                                    <th>{{ __('Direction') }}</th>
+                                    <th>{{ __('Owner') }}</th>
                                     <th>{{ __('Created By') }}</th>
-                                    <th>{{ __('Updated By') }}</th>
+                                    <th>{{ __('Created At') }}</th>
+                                    <th>{{ __('Deleted At') }}</th>
                                     <th>{{__('Options') }}</th>
                                 </tr>
                             </thead>
@@ -57,7 +64,7 @@
                                         <tr>
                                             <td class="text-center"><input type="checkbox" class="row-checkbox" value="{{ $article->id }}"></td>
                                             <td>{{ $article->id }}</td>
-                                            @if($article->direction !== 'Outgoing' && $article->ticket->status !== 'Closed' && $article->ticket->owner === Auth::id())
+                                            @if($article->direction !== 'Outgoing' && $article->ticket->status !== 'Closed' && $article->status !== 'Send' && ($article->ticket->owner === Auth::id() || $article->ticket->created_by === Auth::id()))
                                             <td>
                                                 <a href="{{ route('articles.reply', $article->id) }}" class="btn btn-sm btn-dark text-white">
                                                     <span class="badge">
@@ -71,13 +78,15 @@
                                                 <b>{{ __('N/A') }}</b>
                                             </td>
                                             @endif
+                                            <td><a href="{{ route('ticket.show', $article->ticket_id) }}">{{ $article->ticket_number }}</a></td>
                                             <td>{{ $article->status }}</td>
-                                            <td>{{ $article->direction }}</td>
                                             <td>{{ \Illuminate\Support\Str::limit($article->a_subject, 50) }}</td>
                                             <td>{{ $article->a_from }}</td>
+                                            <td>{{ $article->direction }}</td>                                            
                                             <td>{!! $article->ticket->assignedOwner['name'] ?? ''!!}</td>
                                             <td>{!! $article->createdBy['name'] ?? ''!!}</td>
                                             <td>{!! $article->updatedBy['name'] ?? ''!!}</td>
+                                            <td>{{ $article->deleted_at }}</td>
                                             <td class="text-center">
                                                 @if($article->created_by == auth()->id())
                                                 <x-table.actions :model="$article" route="article" />

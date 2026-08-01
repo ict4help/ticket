@@ -27,9 +27,10 @@
                         </div>
 
                         <div style="width:75%;">
-                            <strong>T#{{ $ticket->id }}</strong><br>
+                            <strong>T#{{ $ticket->id }}</strong> - <small class="text-muted">{{ $ticket->updated_at->diffForHumans() }}</small><br>
                             <small class="text-muted">
-                                by {{ $ticket->assignedOwner?->name ?? 'Unassigned' }} - {{ $ticket->updated_at->diffForHumans() }}
+                                Created by - {{ $ticket->createdBy?->name ?? 'Unknown' }}<br> 
+                                Owned by - {{ $ticket->assignedOwner?->name ?? 'Unassigned' }} 
                             </small>
                             <br>{{ \Illuminate\Support\Str::limit($ticket->title, 50, '…') }}
                         </div>

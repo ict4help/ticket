@@ -19,7 +19,7 @@
                         <div style="width:75%;">
                             <strong>A#{{ $article->id }}</strong><br>
                             <small class="text-muted">
-                                by {{ $article->createdBy?->name ?? 'Unknown' }} - {{ $article->updated_at->diffForHumans() }}
+                                Created by - {{ $article->createdBy?->name ?? 'Unknown' }} - {{ $article->updated_at->diffForHumans() }}
                             </small>
                             <br>{{ Str::limit($article->a_subject, 100, '…') }}<br>
                         </div>

@@ -47,7 +47,7 @@
 				<div class="modal-body">
 					<div class="mb-3">
 			            <label for="userEditPassword" class="form-label">{{ __('Password') }}</label>
-			            <input type="password" name="password" minlength="6" maxlength="20" pattern="^\S+$" id="userEditPassword" class="form-control" aria-label="userEditPassword" placeholder="{{ __('6 to 20 char only...') }}">
+			            <input type="password" name="password" minlength="6" maxlength="20" pattern="^\S+$" id="userEditPassword" class="form-control" autocomplete="new-password" aria-label="userEditPassword" placeholder="{{ __('6 to 20 char only...') }}">
 			         </div>					
 				</div>
 				<div class="modal-footer">

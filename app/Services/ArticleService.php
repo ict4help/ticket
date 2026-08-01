@@ -134,6 +134,7 @@ class ArticleService
                     'available_at' => now(),
                     'sent_at'      => null,
                     'error'        => null,
+                    'created_by'   => auth()->id(),
                 ]
             );
         }

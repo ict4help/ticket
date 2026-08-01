@@ -70,7 +70,7 @@
                 <div class="d-flex flex-column flex-md-row justify-content-between align-items-center menu-text">
 
                     <div class="text-center text-md-start">
-                        <a href="https://allinside.eu" target="_blank" style="color:#9eaaba;">Powered by Allinside RO</a>
+                        <a href="https://allinside.eu" target="_blank" style="color:#9eaaba;">Powered by Allinside</a>
                         <a href="{{ url('/home') }}" style="color:#9eaaba;"> - Copyright &copy; {{ date('Y') }}</a>
                         <span style="color:#9eaaba;">{{ $setting->appname ?? '' }}</span>
                     </div>

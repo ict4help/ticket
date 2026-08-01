@@ -8,7 +8,7 @@
 
             <div class="col-md-6 mb-3">
                 <label class="form-label">{{ __('Application Email') }}</label>
-                <input type="email" class="form-control" name="email" value="{{ old('appemail', $setting->appemail) }}" required>
+                <input type="email" class="form-control" name="appemail" value="{{ old('appemail', $setting->appemail) }}" required>
             </div>                       
 
             <div class="col-md-6 mb-3">

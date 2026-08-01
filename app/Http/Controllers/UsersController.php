@@ -116,7 +116,7 @@ class UsersController extends Controller
         //
         $user = User::findOrFail($id);
 
-        if ($user->id == 1 || $user->role == 'Admin' || $user->id == 2) {
+        if ($user->id == 1 || $user->id == 2) {
             return redirect()->back()->with('erroroops', __('The default accounts cannot be Edited!'));
         }
 

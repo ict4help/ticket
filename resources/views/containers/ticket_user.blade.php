@@ -3,7 +3,7 @@
         <div class="card shadow">
             <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">                
                 <div class="d-flex gap-2 flex-wrap">
-                    {{ __("My Open Tickets") }}           
+                    {{ __("My Tickets") }}           
                 </div>
                 <a href="{{ route('ticket.create') }}" class="btn btn-sm btn-dark text-white">
                     <span class="badge">
@@ -25,6 +25,7 @@
                                 <th>{{ __('Customer') }}</th>
                                 <th>{{ __('Owner') }}</th>
                                 <th>{{ __('Created By') }}</th>
+                                <th>{{ __('Deleted At') }}</th>
                                 <th>{{__('Options') }}</th>
                             </tr>
                         </thead>
@@ -41,6 +42,7 @@
                                         <td>{{ $ticket->customer }}</td>
                                         <td>{!! $ticket->assignedOwner['name'] ?? ''!!}</td>
                                         <td>{!! $ticket->createdBy['name'] ?? ''!!}</td>
+                                        <td>{{ $ticket->deleted_at }}</td>
                                         <td class="text-center">
                                             @if($ticket->created_by == auth()->id())
                                             <x-table.actions :model="$ticket" route="ticket" />

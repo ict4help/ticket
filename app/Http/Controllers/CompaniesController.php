@@ -37,6 +37,8 @@ class CompaniesController extends Controller
     public function store(Request $request)
     {
         //
+        abort_unless(auth()->user()->isAdmin() OR auth()->user()->isAgent(), 403);
+        
         $company = new Company;
 
         $company->name = $request->input('name');
@@ -70,6 +72,8 @@ class CompaniesController extends Controller
     public function update(Request $request, string $id)
     {
         //
+        abort_unless(auth()->user()->isAdmin() OR auth()->user()->isAgent(), 403);
+
         $company = Company::findOrFail($id);
 
         $company->name = $request->input('name');
@@ -117,6 +121,8 @@ class CompaniesController extends Controller
 
     public function restore(Company $company)
     {
+        abort_unless(auth()->user()->isAdmin() OR auth()->user()->isAgent(), 403);
+
         $company->update([
             'deleted_at' => null,
         ]);

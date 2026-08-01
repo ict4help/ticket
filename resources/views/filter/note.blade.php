@@ -3,8 +3,9 @@
     <x-slot:right>  
         @if(auth()->user()->isAdmin() || auth()->user()->isAgent()) 
             @include('containers.user_online')
-        @endif
-        @include('containers.note_recent_activity')
+        @elseif(auth()->user()->isUser())
+            @include('containers.note_recent_activity')
+        @endif        
     </x-slot:right>
 
     <div class="container-fluid">

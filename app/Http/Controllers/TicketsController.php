@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use App\Helpers\EmailHelper;
 use App\Services\TicketService;
@@ -69,20 +70,27 @@ class TicketsController extends Controller
     public function store(Request $request)
     {
         //
+        // dd($request->all());
         // If return null because the user doesn not fill up with data we have to eliminate the null value and the spaces...
         $request->merge([
-            'a_cc' => array_values(array_filter(
-                array_map('trim', $request->input('a_cc', []))
-            )),
-            'a_bcc' => array_values(array_filter(
-                array_map('trim', $request->input('a_bcc', []))
-            )),
+            'a_cc' => collect($request->input('a_cc', []))
+                ->flatMap(fn ($item) => explode(',', $item))
+                ->map(fn ($item) => trim($item))
+                ->filter()
+                ->values()
+                ->all(),
+
+            'a_bcc' => collect($request->input('a_bcc', []))
+                ->flatMap(fn ($item) => explode(',', $item))
+                ->map(fn ($item) => trim($item))
+                ->filter()
+                ->values()
+                ->all(),
         ]);
         $request->validate([
             'title'      => 'required|string|max:255',
             'priority'   => 'required|string',
             'customer'   => 'nullable|integer',
-            'owner'      => 'nullable|integer',
 
             'a_from'     => 'nullable|email',
             'a_to'       => 'nullable|array|max:1',
@@ -94,7 +102,6 @@ class TicketsController extends Controller
             'a_bcc'      => 'nullable|array',
             'a_bcc.*'    => 'email',
 
-            'a_subject'  => 'nullable|string|max:255',
             'a_body'     => 'required|string',
             'is_html'    => 'nullable|boolean',
         ]);
@@ -104,13 +111,20 @@ class TicketsController extends Controller
         // Use &$ticket only if you need the created model after the transaction
         DB::transaction(function () use ($request, &$ticket) {
 
+            $isUser = auth()->user()->isUser();
+            $isUser = auth()->user()->isUser();
+
+            $ticketStatus = $isUser ? 'New' : 'Open';
+            $articleStatus = $request->action === 'Send' ? 'Send' : 'Draft';
+            $articleDirection = $isUser ? 'Internal' : 'Outgoing';
+
             $ticket = Ticket::create([
                 'ticket_number'            => TicketService::generateTicketNumber(),
-                'status'                   => $request->action === 'Send' ? 'Open' : 'Open',
+                'status'                   => $ticketStatus,
                 'priority'                 => $request->priority,
                 'title'                    => $request->title,
-                'customer'                 => EmailHelper::implodeIfArray($request->a_to),
-                'owner'                    => $request->owner,
+                'customer'                 => EmailHelper::implodeIfArray($request->a_from),
+                'owner'                    => auth()->user()->isUser() ? 2 : Auth::id(),
                 'created_by'               => Auth::id(),
                 'updated_by'               => Auth::id(),
             ]);
@@ -126,15 +140,15 @@ class TicketsController extends Controller
                 'a_cc'              => EmailHelper::implodeIfArray($request->a_cc),
                 'a_bcc'             => EmailHelper::implodeIfArray($request->a_bcc),
 
-                'a_subject'        => $request->a_subject,
+                'a_subject'        => $request->title,
                 'a_body'           => $path,
 
-                'direction'        => 'Outgoing',
+                'direction'        => $articleDirection,
                 'is_html'          => $request->boolean('is_html'),
 
                 'message_id'       => Str::uuid().'@'.parse_url(config('app.url'), PHP_URL_HOST),
 
-                'status'           => $request->action === 'Send' ? 'Send' : 'Draft',
+                'status'           => $articleStatus,
 
                 'mail_date'        => now(),
 
@@ -158,11 +172,12 @@ class TicketsController extends Controller
                 ]);
             }
 
-            // Create Customers from email
+            // Create Customers from email - we use Arr in case any of columns is not array like we have now a_from
             $emails = collect([
-                ...($request->a_to ?? []),
-                ...($request->a_cc ?? []),
-                ...($request->a_bcc ?? []),
+                ...Arr::wrap($request->a_from),
+                ...Arr::wrap($request->a_to),
+                ...Arr::wrap($request->a_cc),
+                ...Arr::wrap($request->a_bcc),
             ])
                 ->filter()
                 ->map(fn ($email) => strtolower(trim($email)))
@@ -193,7 +208,7 @@ class TicketsController extends Controller
     public function show(string $id)
     {
         //
-        if (auth()->user()->isAdmin() OR auth()->user()->isAgent()) {
+        if (auth()->user()->isAdmin()) {
             $ticket = Ticket::withTrashed()->findOrFail($id);
         }else{
             $ticket = Ticket::mine()->withTrashed()->findOrFail($id);
@@ -213,18 +228,21 @@ class TicketsController extends Controller
 
         $articles = Article::where('ticket_id', $ticket->id)->get();
 
-        $articleNotes = ArticleNote::whereHas('article', function ($query) use ($ticket) {$query->where('ticket_id', $ticket->id);})->orderByDesc('id')->get();
+        $articleRecentActivities = Article::whereHas('ticket', function ($query) use ($ticket) {$query->where('ticket_id', $ticket->id);})->orderByDesc('id')->get();
 
         $attachments = ArticleService::getAllTicketAttachments($ticket);
 
-        return view('ticket.show', compact('ticket', 'articles', 'articleNotes', 'attachments'));
+        return view('ticket.show', compact('ticket', 'articles', 'articleRecentActivities', 'attachments'));
     }
 
     /**
      * Show the form for editing the specified resource.
      */
     public function edit(string $id)
-    {
+    {   
+        // Ticket should be Edited only by Admin or Agent
+        abort_unless(auth()->user()->isAdmin() || auth()->user()->isAgent(), 403);
+        
         if (auth()->user()->isAdmin() OR auth()->user()->isAgent()) {
             $ticket = Ticket::notJunk()->findOrFail($id);
         }else{
@@ -252,6 +270,9 @@ class TicketsController extends Controller
     public function update(Request $request, string $id)
     {
         //
+        // Ticket should be Updated only by Admin or Agent
+        abort_unless(auth()->user()->isAdmin() || auth()->user()->isAgent(), 403);
+
         $ticket = Ticket::findOrFail($id);
 
         // $ticket->update($request->only(['title', 'owner', 'status' => 'Open', 'priority']));
@@ -305,6 +326,9 @@ class TicketsController extends Controller
 
     public function list(Request $request)
     {
+        // Ticket should be Filtered only by Admin or Agent
+        abort_unless(auth()->user()->isAdmin() || auth()->user()->isAgent(), 403);
+
         $query = Ticket::query();
 
         if ($request->status === 'Junk') {
@@ -328,6 +352,9 @@ class TicketsController extends Controller
 
     public function openTicket(Ticket $ticket){
         //
+        // Only Admin and Agent should change the Ticket Status
+        abort_unless(auth()->user()->isAdmin() || auth()->user()->isAgent(), 403);
+
         $ticket->update([
             'status' => 'Open',
             'owner' => auth()->id(),
@@ -338,6 +365,9 @@ class TicketsController extends Controller
 
     public function newTicket(Ticket $ticket){
         //
+        // Only Admin and Agent should change the Ticket Status
+        abort_unless(auth()->user()->isAdmin() || auth()->user()->isAgent(), 403);
+
         $ticket->update([
             'status' => 'New',
             'owner' => '2',
@@ -349,6 +379,9 @@ class TicketsController extends Controller
 
     public function uresolveTicket(Ticket $ticket){
         //
+        // Only Admin and Agent should change the Ticket Status
+        abort_unless(auth()->user()->isAdmin() || auth()->user()->isAgent(), 403);
+
         $ticket->update([
             'status' => 'Unresolved',
         ]);
@@ -359,6 +392,7 @@ class TicketsController extends Controller
 
     public function closeTicket(Ticket $ticket){
         //
+        // Ticket can be Closed by all users
         $ticket->update([
             'status' => 'Closed',
         ]);
@@ -369,6 +403,9 @@ class TicketsController extends Controller
 
     public function restore(Ticket $ticket)
     {
+        // Only Admin and Agent should change the Ticket Status
+        abort_unless(auth()->user()->isAdmin() || auth()->user()->isAgent(), 403);
+
         $ticket->update([
             'status' => 'Open',
             'deleted_at' => null,

@@ -64,7 +64,7 @@
                                 <label class="form-label mb-0">{{ __('From') }}</label>
                             </div>
                             <div class="col-md-10">
-                                <input type="email" name="a_from" value="{{ $aFrom }}" class="form-control" readonly>
+                                <input type="email" name="a_from" value="{{ auth()->user()->email }}" class="form-control" readonly>
                             </div>
                         </div>
 
@@ -92,18 +92,22 @@
                                 @endphp
 
                                 <select id="a_ccArticle" name="a_cc[]" multiple>
-                                    @foreach($customers as $customer)
-                                        <option value="{{ $customer->email }}" @selected(in_array($customer->email, $selectedCc))>
-                                            {{ $customer->email }}
-                                        </option>
-                                    @endforeach
 
-                                    {{-- The emails which are in Article but not in Customer table --}}
+                                    @unless(auth()->user()->isUser())
+                                        @foreach($customers as $customer)
+                                            <option value="{{ $customer->email }}" @selected(in_array($customer->email, $selectedCc))>
+                                                {{ $customer->email }}
+                                            </option>
+                                        @endforeach
+                                    @endunless
+
+                                    {{-- Emailurile deja selectate (funcționează și pentru User) --}}
                                     @foreach($selectedCc as $email)
-                                        @if(!$customers->contains('email', $email))
+                                        @if(auth()->user()->isUser() || !$customers->contains('email', $email))
                                             <option value="{{ $email }}" selected>{{ $email }}</option>
                                         @endif
                                     @endforeach
+
                                 </select>
                             </div>
                         </div>
@@ -115,22 +119,26 @@
 
                             <div class="col-md-10">
                                 @php
-                                    $selectedBcc = old('a_bcc', $article->a_bcc ? explode(',', $article->a_bcc) : []);
+                                    $selectedBCc = old('a_bcc', $article->a_bcc ? explode(',', $article->a_bcc) : []);
                                 @endphp
 
                                 <select id="a_bccArticle" name="a_bcc[]" multiple>
-                                    @foreach($customers as $customer)
-                                        <option value="{{ $customer->email }}" @selected(in_array($customer->email, $selectedBcc))>
-                                            {{ $customer->email }}
-                                        </option>
-                                    @endforeach
 
-                                    {{-- The emails which are in Article but not in Customer table --}}
-                                    @foreach($selectedBcc as $email)
-                                        @if(!$customers->contains('email', $email))
+                                    @unless(auth()->user()->isUser())
+                                        @foreach($customers as $customer)
+                                            <option value="{{ $customer->email }}" @selected(in_array($customer->email, $selectedBCc))>
+                                                {{ $customer->email }}
+                                            </option>
+                                        @endforeach
+                                    @endunless
+
+                                    {{-- Emailurile deja selectate (funcționează și pentru User) --}}
+                                    @foreach($selectedBCc as $email)
+                                        @if(auth()->user()->isUser() || !$customers->contains('email', $email))
                                             <option value="{{ $email }}" selected>{{ $email }}</option>
                                         @endif
                                     @endforeach
+
                                 </select>
                             </div>
                         </div>

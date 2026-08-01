@@ -27,12 +27,9 @@ class ArticlesController extends Controller
     public function index()
     {
         //
-        $articlesMine = Article::mine();
-        
+        $articlesMine = Article::mine();        
         $articles = $articlesMine->get();
-
-        $myDraftArticles = $articlesMine->where('status', 'Draft')->get();
-
+        $myDraftArticles = (clone $articlesMine)->where('status', 'Draft')->get();
         $articleRecentActivities = (clone $articlesMine)->latest('updated_at')->take(10)->get();
 
         return view('article.index', compact('articles', 'myDraftArticles', 'articleRecentActivities'));
@@ -60,11 +57,16 @@ class ArticlesController extends Controller
     public function show(string $id)
     {
         //
-        if (auth()->user()->isAdmin() OR auth()->user()->isAgent()) {
+        if (auth()->user()->isAdmin()) {
             $article = Article::findOrFail($id);
-        }else{
+        }
+        elseif(auth()->user()->isAgent()) {
+            $article = Article::owner()->findOrFail($id);
+        }
+        elseif(auth()->user()->isUser()) {
             $article = Article::mine()->findOrFail($id);
-        }       
+        }
+        else{}
 
         $setting = Setting::first();
         $aFrom = $setting->appemail;
@@ -86,6 +88,9 @@ class ArticlesController extends Controller
     public function edit(string $id)
     {
         //
+        // Article should be Edited only by Admin or Agent
+        abort_unless(auth()->user()->isAdmin() || auth()->user()->isAgent(), 403);
+
         if (auth()->user()->isAdmin() OR auth()->user()->isAgent()) {
             $article = Article::findOrFail($id);
         }else{
@@ -117,6 +122,9 @@ class ArticlesController extends Controller
      */
     public function update(UpdateArticleRequest $request, Article $article)
     {
+        // Article should be Updated only by Admin or Agent
+        abort_unless(auth()->user()->isAdmin() || auth()->user()->isAgent(), 403);
+
         $data = $request->validated();
         $data['status'] = $request->action === 'Send' ? 'Send' : 'Draft';
 
@@ -145,7 +153,7 @@ class ArticlesController extends Controller
         }
 
         if ($emailqueue) {
-            return redirect()->back()->with('erroroops', __('The Article cannot be Deleted since exist in MailQueue. Delete the Queue first!'));
+            return redirect()->back()->with('erroroops', __('The Article cannot be Deleted since is waiting to be sent in MailQueue.!'));
         }
 
         if ($article->status === 'Send') {
@@ -175,6 +183,9 @@ class ArticlesController extends Controller
 
     public function restore(Article $article)
     {
+        // Only Admin and Agent should Restore
+        abort_unless(auth()->user()->isAdmin() || auth()->user()->isAgent(), 403);
+
         $article->update([
             'deleted_at' => null,
         ]);
@@ -189,28 +200,51 @@ class ArticlesController extends Controller
 
     public function reply(Article $article)
     {
-        if ($article->direction == 'Outgoing') {
-            return redirect()->back()->with('erroroops', __('Cannot Reply. The Article is created by an Agent for Outgoing!'));
-        }
-        elseif ($article->ticket->status == 'New') {
-            return redirect()->back()->with('erroroops', __('Cannot Reply. Take the Ownership by Locking the Ticket first!'));
-        }
-        elseif ($article->ticket->status == 'Closed') {
-            return redirect()->back()->with('erroroops', __('Cannot Reply. The Ticket is Closed. Lock it first to Open!'));
-        }
-        elseif ($article->ticket->status == 'Junk') {
-            return redirect()->back()->with('erroroops', __('Cannot Reply. The Ticket is Junk. Go to Ticket Menu and select Junk then Restore it!'));
-        }
+        if (auth()->user()->isAdmin() || auth()->user()->isAgent()) {
+            if ($article->direction == 'Outgoing') {
+                return redirect()->back()->with('erroroops', __('Cannot Reply. The Article is created by an Agent for Outgoing!'));
+            }
+            elseif ($article->status == 'Send') {
+                return redirect()->back()->with('erroroops', __('Cannot Reply. The Article is waiting to be Sent!'));
+            }
+            elseif ($article->ticket->status == 'New') {
+                return redirect()->back()->with('erroroops', __('Cannot Reply. Take the Ownership by Locking the Ticket first!'));
+            }
+            elseif ($article->ticket->status == 'Closed') {
+                return redirect()->back()->with('erroroops', __('Cannot Reply. The Ticket is Closed. Lock it first to Open!'));
+            }
+            elseif ($article->ticket->status == 'Junk') {
+                return redirect()->back()->with('erroroops', __('Cannot Reply. The Ticket is Junk. Go to Filter Menu and select Only Deleted then Restore it!'));
+            }
+        }elseif(auth()->user()->isUser()) {            
+            if ($article->direction == 'Outgoing') {
+                return redirect()->back()->with('erroroops', __('Cannot Reply. The Article is created by an Agent for Outgoing!'));
+            }
+            elseif ($article->ticket->created_by !== auth()->user()->id) {
+                return redirect()->back()->with('erroroops', __('Cannot Reply. The Ticket is not created by you!'));
+            }
+            elseif ($article->status == 'Send') {
+                return redirect()->back()->with('erroroops', __('Cannot Reply. The Article is waiting to be Sent!'));
+            }
+            elseif ($article->ticket->status == 'New') {
+                return redirect()->back()->with('erroroops', __('Cannot Reply. Take the Ownership by Locking the Ticket first!'));
+            }
+            elseif ($article->ticket->status == 'Closed') {
+                return redirect()->back()->with('erroroops', __('Cannot Reply. The Ticket is Closed. Lock it first to Open!'));
+            }
+            elseif ($article->ticket->status == 'Junk') {
+                return redirect()->back()->with('erroroops', __('Cannot Reply. The Ticket is Junk. Go to Filter Menu and select Only Deleted then Restore it!'));
+            }
+        }        
 
         $setting = Setting::first();
-        $aFrom = $setting->appemail;
         $customers = Customer::orderBy('email')->get();
         $body = ArticleService::getBodyContent($article);
         $attachments = ArticleService::getArticleAttachments($article);
 
         $articleNotes = ArticleNote::whereHas('article', function ($query) use ($article) {$query->where('id', $article);})->orderByDesc('id')->get();
 
-        return view('article.create', ['ticket'  => $article->ticket, 'article' => $article, 'aFrom' => $aFrom, 'customers' => $customers, 'articleNotes' => $articleNotes]);
+        return view('article.create', ['ticket'  => $article->ticket, 'article' => $article, 'customers' => $customers, 'articleNotes' => $articleNotes]);
     }
 
     public function storeReply(Request $request, Article $article)

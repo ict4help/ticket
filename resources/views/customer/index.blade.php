@@ -3,8 +3,10 @@
     <x-slot:right>
         @if(auth()->user()->isAdmin() || auth()->user()->isAgent()) 
             @include('containers.user_online')
-        @endif
-        @include('containers.customer_recent_activity')
+            @include('containers.customer_recent_activity')
+        @elseif(auth()->user()->isUser())
+            @include('containers.customer_recent_activity')
+        @endif        
     </x-slot:right>
 
     <div class="row justify-content-center py-2 p-2">

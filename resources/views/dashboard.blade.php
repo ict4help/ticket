@@ -14,7 +14,7 @@
         @include('containers.ticket_chart_agent')
     @elseif(auth()->user()->isAgent())
         @include('containers.ticket_chart_agent') 
-    @else
+    @elseif(auth()->user()->isUser())
         @include('containers.ticket_chart_user') 
     @endif    
 

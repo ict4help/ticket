@@ -14,7 +14,6 @@
 <div class="row justify-content-center py-2 p-2">
 
     <form action="{{ route('setting.update', $setting->id) }}" method="POST" enctype="multipart/form-data">
-
         @csrf
         @method('PUT')
 

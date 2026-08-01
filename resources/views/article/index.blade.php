@@ -3,13 +3,13 @@
     <x-slot:right>  
         @if(auth()->user()->isAdmin() || auth()->user()->isAgent()) 
             @include('containers.user_online')
-        @endif
-        @include('containers.article_recent_activity')
+            @include('containers.article_recent_activity')
+        @elseif(auth()->user()->isUser())
+            @include('containers.article_recent_activity')
+        @endif        
     </x-slot:right>
 
-    <div class="row justify-content-center py-2 p-2">
-        @include('containers.article_draft_mine')
-        
+    <div class="row justify-content-center py-2 p-2">        
         <div class="col-md-12">
             <div class="card shadow">
                 <div class="card-header bg-secondary text-white">
@@ -26,8 +26,10 @@
                                     <th>{{ __('Status') }}</th>
                                     <th>{{ __('Subject') }}</th>
                                     <th>{{ __('Customer') }}</th>
-                                    <th>{{ __('Owner') }}</th>                                    
+                                    <th>{{ __('Direction') }}</th>
+                                    <th>{{ __('Owner') }}</th>
                                     <th>{{ __('Created By') }}</th>
+                                    <th>{{ __('Created At') }}</th>
                                     <th>{{ __('Deleted At') }}</th>
                                     <th>{{__('Options') }}</th>
                                 </tr>
@@ -42,12 +44,18 @@
                                             <td><a href="{{ route('ticket.show', $article->ticket_id) }}">{{ $article->ticket_number }}</a></td>
                                             <td>{{ $article->status }}</td>
                                             <td>{{ \Illuminate\Support\Str::limit($article->a_subject, 50) }}</td>
-                                            <td>{{ $article->a_to }}</td>
-                                            <td>{{ $article->ticket?->assignedOwner?->name }}</td>
-                                            <td>{{ $article->createdBy?->name }}</td>
+                                            <td>{{ $article->a_from }}</td>                                            
+                                            <td>{{ $article->direction }}</td>
+                                            <td>{{ $article->ticket?->assignedOwner?->name }}</td>                                        
+                                            <td>{!! $article->createdBy['name'] ?? ''!!}</td>
+                                            <td>{{ $article->created_at }}</td>
                                             <td>{{ $article->deleted_at }}</td>
                                             <td class="text-center">
+                                                @if($article->created_by == auth()->id())
                                                 <x-table.actions :model="$article" route="article" />
+                                                @else
+                                                <x-table.group.show :model="$article" route="article" />
+                                                @endif
                                             </td>
                                         </tr>
                                     @endforeach

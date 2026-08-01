@@ -5,10 +5,12 @@
         :route="$route"
         :showModal="$showModal"  />
 
+    @if(auth()->user()->isAdmin() || auth()->user()->isAdmin())
     <x-table.group.edit
         :model="$model"
         :route="$route"
         :editModal="$editModal" />
+    @endif
 
     <x-table.group.delete
         :model="$model"

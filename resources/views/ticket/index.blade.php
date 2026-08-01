@@ -3,9 +3,10 @@
     <x-slot:right>  
         @if(auth()->user()->isAdmin() || auth()->user()->isAgent()) 
             @include('containers.user_online')
+            @include('containers.ticket_recent_activity')
+        @elseif(auth()->user()->isUser())
+            @include('containers.ticket_recent_activity')
         @endif
-        
-        @include('containers.ticket_recent_activity')
     </x-slot:right>
     
     @if(auth()->user()->isAdmin() || auth()->user()->isAgent())

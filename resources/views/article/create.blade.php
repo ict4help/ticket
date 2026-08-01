@@ -8,8 +8,9 @@
 <x-slot:right>
     @if(auth()->user()->isAdmin() || auth()->user()->isAgent()) 
         @include('containers.user_online')
-    @endif
-    @include('containers.note_recent_activity')
+    @elseif(auth()->user()->isUser())
+        @include('containers.note_recent_activity')
+    @endif    
 </x-slot:right>
 
 <div class="row justify-content-center py-2 p-2">
@@ -18,7 +19,7 @@
         <div class="col-md-12">
             <div class="card shadow">
                 <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
-                    {{ __('Article | Create') }}
+                    {{ __('Article | Reply') }}
                     <div>
                         T#{{ $article->ticket_number }}
                         <x-header-back />

@@ -37,6 +37,9 @@ class ArticleNotesController extends Controller
      */
     public function store(Request $request, Ticket $ticket, Article $article)
     {
+        // Note should be Created and Saved only by Admin or Agent since is Internal chat
+        abort_unless(auth()->user()->isAdmin() || auth()->user()->isAgent(), 403);
+
         $ticket = Ticket::where('id', $request->ticketID)->first();
         $article = Article::where('ticket_id', $request->ticketID)->first();
         $note = $request->input('a_note');
@@ -74,6 +77,9 @@ class ArticleNotesController extends Controller
      */
     public function update(Request $request, string $id)
     {
+        // Note should be Updated only by Admin or Agent since is Internal chat
+        abort_unless(auth()->user()->isAdmin() || auth()->user()->isAgent(), 403);
+        
         $request->validate([
             'a_note' => 'required|string',
         ]);
@@ -99,7 +105,6 @@ class ArticleNotesController extends Controller
     {
         //
         $note = ArticleNote::mine()->findOrFail($id);
-
         $note->delete(); //We use softdelete, so not real deletion
 
         return redirect()->route('note.index')->with('success', 'Record deleted!');
@@ -123,6 +128,9 @@ class ArticleNotesController extends Controller
 
     public function restore(ArticleNote $note)
     {
+        // Only Admin and Agent should Restore
+        abort_unless(auth()->user()->isAdmin() || auth()->user()->isAgent(), 403);
+        
         $note->update([
             'deleted_at' => null,
         ]);
