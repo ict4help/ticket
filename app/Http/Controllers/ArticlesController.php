@@ -27,12 +27,17 @@ class ArticlesController extends Controller
     public function index()
     {
         //
-        $articlesMine = Article::mine();        
-        $articles = $articlesMine->get();
-        $myDraftArticles = (clone $articlesMine)->where('status', 'Draft')->get();
-        $articleRecentActivities = (clone $articlesMine)->latest('updated_at')->take(10)->get();
+        if (auth()->user()->isAdmin()) {
+            $articlesQuery = Article::query();
+            $articles = (clone $articlesQuery)->latest('updated_at')->take(100)->get();
+            $articleRecentActivities = (clone $articlesQuery)->latest('updated_at')->take(10)->get();
+        }else{
+            $articlesMine = Article::mine();        
+            $articles = $articlesMine->get();
+            $articleRecentActivities = (clone $articlesMine)->latest('updated_at')->take(10)->get();
+        }        
 
-        return view('article.index', compact('articles', 'myDraftArticles', 'articleRecentActivities'));
+        return view('article.index', compact('articles', 'articleRecentActivities'));
     }
 
     /**
@@ -57,16 +62,12 @@ class ArticlesController extends Controller
     public function show(string $id)
     {
         //
-        if (auth()->user()->isAdmin()) {
-            $article = Article::findOrFail($id);
+        if (auth()->user()->isAdmin() || auth()->user()->isAgent()) {
+            $article = Article::withTrashed()->findOrFail($id);
         }
-        elseif(auth()->user()->isAgent()) {
-            $article = Article::owner()->findOrFail($id);
+        elseif (auth()->user()->isUser()) {
+            $article = Article::mine()->withTrashed()->findOrFail($id);
         }
-        elseif(auth()->user()->isUser()) {
-            $article = Article::mine()->findOrFail($id);
-        }
-        else{}
 
         $setting = Setting::first();
         $aFrom = $setting->appemail;
@@ -91,11 +92,7 @@ class ArticlesController extends Controller
         // Article should be Edited only by Admin or Agent
         abort_unless(auth()->user()->isAdmin() || auth()->user()->isAgent(), 403);
 
-        if (auth()->user()->isAdmin() OR auth()->user()->isAgent()) {
-            $article = Article::findOrFail($id);
-        }else{
-            $article = Article::mine()->findOrFail($id);
-        }
+        $article = Article::mine()->withTrashed()->findOrFail($id);
 
         if ($article->created_by == '2') {
             return redirect()->back()->with('erroroops', __('Cannot be Edited since is sent by the Customer!'));
@@ -104,7 +101,6 @@ class ArticlesController extends Controller
         abort_unless($article->created_by === auth()->id(), 403);
 
         $setting = Setting::first();
-        $aFrom = $setting->appemail;
         $customers = Customer::orderBy('email')->get();
 
         $body = ArticleService::getBodyContent($article);
@@ -114,7 +110,7 @@ class ArticlesController extends Controller
 
         $articleNotes = ArticleNote::where('article_id',$article->id)->orderBy('id', 'desc')->get();
 
-        return view('article.edit', compact('article', 'aFrom', 'customers', 'body', 'ticket', 'attachments', 'articleNotes'));
+        return view('article.edit', compact('article', 'customers', 'body', 'ticket', 'attachments', 'articleNotes'));
     }
 
     /**
@@ -186,9 +182,7 @@ class ArticlesController extends Controller
         // Only Admin and Agent should Restore
         abort_unless(auth()->user()->isAdmin() || auth()->user()->isAgent(), 403);
 
-        $article->update([
-            'deleted_at' => null,
-        ]);
+        $article->restore();
 
         return back()->with('success', 'Article restored.');
     }

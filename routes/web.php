@@ -42,7 +42,7 @@ Route::middleware('auth')->group(function () {
     //User
     Route::resource('user', 'App\Http\Controllers\UsersController');
     Route::post('/user/massDestroy', [App\Http\Controllers\UsersController::class, 'massDestroy'])->name('user.massDestroy');
-    Route::patch('/user/{user}/restore', [App\Http\Controllers\UsersController::class, 'restore'])->name('user.restore');
+    Route::patch('/user/{user}/restore', [App\Http\Controllers\UsersController::class, 'restore'])->withTrashed()->name('user.restore');
     Route::get('/users', [App\Http\Controllers\UsersController::class, 'list'])->name('users.list');
 
     //Setting
@@ -73,7 +73,7 @@ Route::middleware('auth')->group(function () {
     //Ticket
     Route::resource('ticket', 'App\Http\Controllers\TicketsController');
     Route::post('/ticket/massDestroy', [App\Http\Controllers\TicketsController::class, 'massDestroy'])->name('ticket.massDestroy');
-    Route::patch('/ticket/{ticket}/restore', [App\Http\Controllers\TicketsController::class, 'restore'])->name('ticket.restore');
+    Route::patch('/ticket/{ticket}/restore', [App\Http\Controllers\TicketsController::class, 'restore'])->withTrashed()->name('ticket.restore');
     Route::get('/tickets', [App\Http\Controllers\TicketsController::class, 'list'])->name('tickets.list');
     Route::get('/ticket/{ticket}/lock', [App\Http\Controllers\TicketsController::class, 'openTicket'])->name('ticket.lock');
     Route::get('/ticket/{ticket}/unlock', [App\Http\Controllers\TicketsController::class, 'newTicket'])->name('ticket.unlock');
@@ -83,7 +83,7 @@ Route::middleware('auth')->group(function () {
     //Article
     Route::resource('article', 'App\Http\Controllers\ArticlesController');
     Route::post('/article/massDestroy', [App\Http\Controllers\ArticlesController::class, 'massDestroy'])->name('article.massDestroy');
-    Route::patch('/article/{article}/restore', [App\Http\Controllers\ArticlesController::class, 'restore'])->name('article.restore');
+    Route::patch('/article/{article}/restore', [App\Http\Controllers\ArticlesController::class, 'restore'])->withTrashed()->name('article.restore');
     Route::post('/article/{article}/send', [App\Http\Controllers\ArticlesController::class, 'send'])->name('article.send');
     Route::get('/article/{attachment}/download', [App\Http\Controllers\ArticlesController::class, 'download'])->name('attachments.download');
     // Open the Reply
@@ -94,7 +94,7 @@ Route::middleware('auth')->group(function () {
     //Note
     Route::resource('note', 'App\Http\Controllers\ArticleNotesController');
     Route::post('/note/massDestroy', [App\Http\Controllers\ArticleNotesController::class, 'massDestroy'])->name('note.massDestroy');
-    Route::patch('/note/{note}/restore', [App\Http\Controllers\ArticleNotesController::class, 'restore'])->name('note.restore');
+    Route::patch('/note/{note}/restore', [App\Http\Controllers\ArticleNotesController::class, 'restore'])->withTrashed()->name('note.restore');
 
     //Attachment
     Route::resource('attachment', 'App\Http\Controllers\AttachmentsController');
@@ -102,12 +102,12 @@ Route::middleware('auth')->group(function () {
     //Company
     Route::resource('company', 'App\Http\Controllers\CompaniesController');
     Route::post('/company/massDestroy', [App\Http\Controllers\CompaniesController::class, 'massDestroy'])->name('company.massDestroy');
-    Route::patch('/company/{company}/restore', [App\Http\Controllers\CompaniesController::class, 'restore'])->name('company.restore');
+    Route::patch('/company/{company}/restore', [App\Http\Controllers\CompaniesController::class, 'restore'])->withTrashed()->name('company.restore');
 
     //Customer
     Route::resource('customer', 'App\Http\Controllers\CustomersController');
     Route::post('/customer/massDestroy', [App\Http\Controllers\CustomersController::class, 'massDestroy'])->name('customer.massDestroy');
-    Route::patch('/customer/{customer}/restore', [App\Http\Controllers\CustomersController::class, 'restore'])->name('customer.restore');
+    Route::patch('/customer/{customer}/restore', [App\Http\Controllers\CustomersController::class, 'restore'])->withTrashed()->name('customer.restore');
 
     //Filter
     Route::resource('filter', 'App\Http\Controllers\FiltersController');

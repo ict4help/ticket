@@ -23,7 +23,7 @@ class Article extends Model
     public function scopeMine($query)
     {
         return $query->where('created_by', auth()->id());
-    }    
+    }
 
     public function ticket()
     {

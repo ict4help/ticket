@@ -79,7 +79,7 @@ class MailQueuesController extends Controller
 
     public function send(Article $article, QueueService $queueService)
     {
-        abort_unless(auth()->user()->isAdmin(), 403);
+        abort_unless(auth()->user()->isAdmin() || auth()->user()->isAgent(), 403);
 
         $queueService->send($article);
 

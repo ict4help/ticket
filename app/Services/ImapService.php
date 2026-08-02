@@ -32,7 +32,8 @@ class ImapService
 
             return [
                 'success' => false,
-                'message' => 'IMAP connection failed. Check the credentials. ' . $e->getMessage(),
+                // 'message' => 'IMAP connection failed. Check the credentials. ' . $e->getMessage(),
+                'message' => 'IMAP connection failed. Please check your IMAP configuration and credentials.',
                 'folders' => [],
             ];
 
@@ -58,7 +59,7 @@ class ImapService
 
         } catch (\Throwable $e) {
              Log::warning('IMAP connection failed: '. $e->getMessage());
-            return null;
+            return $e;
         }
     }
 
@@ -189,12 +190,23 @@ class ImapService
             ->implode(',');
     }
 
+    // Exclude <> from message_id if exist
+    private function normalizeMessageId(?string $id): string
+    {
+        return trim((string) $id, " <>\t\r\n");
+    }
+
     private function processMessage($message): void
     {
         //We check if an error occurs with attachments, we are not left with a created ticket and no article.
         DB::transaction(function () use ($message) {
 
             $messageId = (string) $message->getMessageId();
+
+            Log::info('======================');
+            Log::info('Message-ID: ' . $messageId);
+            Log::info('In-Reply-To: ' . (string) $message->getInReplyTo());
+            Log::info('References: ' . (string) $message->getReferences());
 
             if (Article::where('message_id', $messageId)->exists()) {
                 dump("Skipped: {$messageId}");
@@ -213,16 +225,27 @@ class ImapService
             // 1. After In-Reply-To
             $inReplyTo = trim((string) $message->getInReplyTo());
 
+            Log::info('Checking InReplyTo');
+
             if (!empty($inReplyTo)) {
                 $ticket = $this->findTicketByMessageId($inReplyTo);
-            }
+
+                Log::info($ticket ? 'Ticket found by InReplyTo' : 'Ticket NOT found by InReplyTo');
+            }            
 
             // 2. References (Some email programs (Outlook, Apple Mail, sometimes Thunderbird) not only use In-Reply-To, but also fill in References.)
             if (!$ticket) {
+
+                Log::info('Checking References');
+
                 $references = trim((string) $message->getReferences());
 
                 if ($references) {
                     $ticket = $this->findTicketByReferences($references);
+
+                    Log::info($ticket
+                        ? 'Ticket found by References'
+                        : 'Ticket NOT found by References');
                 }
             }
 
@@ -307,11 +330,9 @@ class ImapService
 
     private function findTicketByMessageId(string $messageId): ?Ticket
     {
-        if (empty($messageId)) {
-            return null;
-        }
+        $messageId = $this->normalizeMessageId($messageId);
 
-        $article = Article::where('message_id', trim($messageId))->first();
+        $article = Article::where('message_id', $messageId)->first();
 
         return $article?->ticket;
     }
@@ -319,14 +340,25 @@ class ImapService
     private function findTicketByReferences(string $references): ?Ticket
     {
         if (empty($references)) {
+            Log::info('References is empty');
             return null;
         }
 
-        // References poate conține mai multe Message-ID-uri
-        preg_match_all('/<[^>]+>/', $references, $matches);
+        Log::info('Searching References: ' . $references);
 
-        foreach ($matches[0] as $messageId) {
-            $article = Article::where('message_id', trim($messageId))->first();
+        $references = str_replace(['<', '>'], '', $references);
+
+        $ids = preg_split('/[\s,]+/', $references);
+
+        foreach ($ids as $messageId) {
+
+            $messageId = trim($messageId);
+
+            if ($messageId === '') {
+                continue;
+            }
+
+            $article = Article::where('message_id', $messageId)->first();
 
             if ($article) {
                 return $article->ticket;

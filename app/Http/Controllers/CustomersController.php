@@ -18,7 +18,7 @@ class CustomersController extends Controller
     {
         //
         $customers = Customer::orderBy('id', 'desc')->get();
-        $companies = Company::orderBy('name', 'desc')->get();
+        $companies = Company::orderBy('name', 'asc')->get();
 
         if (auth()->user()->isAdmin()) {
             $customerActivites = Ticket::with('customerName')->latest('updated_at')->take(10)->get();
@@ -143,9 +143,7 @@ class CustomersController extends Controller
     {
         abort_unless(auth()->user()->isAdmin() OR auth()->user()->isAgent(), 403);
         
-        $customer->update([
-            'deleted_at' => null,
-        ]);
+        $customer->restore();
 
         return back()->with('success', 'Customer restored.');
     }

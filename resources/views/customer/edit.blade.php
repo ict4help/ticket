@@ -23,7 +23,7 @@
 	                    <select class="form-select" name="company_id" id="customerEditCompany" aria-label="customerEditCompany" required>
 	                        @foreach($companies as $company)
 	                            <option value="{{ $company->id }}"
-	                                @if($company->id == $customer->company['id']) selected @endif>
+	                                @if($company->id == $customer->company?->id) selected @endif>
 	                                {{ $company->name }}
 	                            </option>
 	                        @endforeach

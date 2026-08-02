@@ -13,7 +13,11 @@
         <div class="col-md-12">
             <div class="card shadow">
                 <div class="card-header bg-secondary text-white">
-                    {{ __("My Articles") }}
+                    @if(auth()->user()->isAdmin())
+                        {{ __("Articles") }} - As you logged as Admin we show only 100 records just for debugger
+                    @else
+                        {{ __("My Articles") }}
+                    @endif
                 </div>
                 <div class="card-body">
                     <div class="row justify-content-center p-3">

@@ -131,9 +131,7 @@ class ArticleNotesController extends Controller
         // Only Admin and Agent should Restore
         abort_unless(auth()->user()->isAdmin() || auth()->user()->isAgent(), 403);
         
-        $note->update([
-            'deleted_at' => null,
-        ]);
+        $note->restore();
 
         return back()->with('success', 'Note restored.');
     }

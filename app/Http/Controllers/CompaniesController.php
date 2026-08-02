@@ -123,9 +123,7 @@ class CompaniesController extends Controller
     {
         abort_unless(auth()->user()->isAdmin() OR auth()->user()->isAgent(), 403);
 
-        $company->update([
-            'deleted_at' => null,
-        ]);
+        $company->restore();
 
         return back()->with('success', 'Company restored.');
     }

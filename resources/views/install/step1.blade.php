@@ -29,7 +29,7 @@
                     </div>
                     <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="dbPassword">{{ __('DB PASSWORD') }}</label>
-                        <input type="text" name="db_password" id="dbPassword" class="form-control" aria-label="dbPassword" required>
+                        <input type="password" name="db_password" id="dbPassword" class="form-control" aria-label="dbPassword" required>
                     </div>
                     <div class="col-sm-12 mb-4">
                         <button type="submit" class="btn btn-sm btn-outline-success" style="width: 100%">{{ __('Continue') }}</button>

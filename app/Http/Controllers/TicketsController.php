@@ -57,11 +57,9 @@ class TicketsController extends Controller
     public function create()
     {
         //
-        $setting = Setting::first();
-        $aFrom = $setting->appemail;
         $customers = Customer::orderBy('email')->get();
 
-        return view('ticket.create', compact('aFrom', 'customers'));
+        return view('ticket.create', compact('customers'));
     }
 
     /**
@@ -112,7 +110,6 @@ class TicketsController extends Controller
         DB::transaction(function () use ($request, &$ticket) {
 
             $isUser = auth()->user()->isUser();
-            $isUser = auth()->user()->isUser();
 
             $ticketStatus = $isUser ? 'New' : 'Open';
             $articleStatus = $request->action === 'Send' ? 'Send' : 'Draft';
@@ -123,7 +120,7 @@ class TicketsController extends Controller
                 'status'                   => $ticketStatus,
                 'priority'                 => $request->priority,
                 'title'                    => $request->title,
-                'customer'                 => EmailHelper::implodeIfArray($request->a_from),
+                'customer'                 => EmailHelper::implodeIfArray(Auth::user()->email),
                 'owner'                    => auth()->user()->isUser() ? 2 : Auth::id(),
                 'created_by'               => Auth::id(),
                 'updated_by'               => Auth::id(),
@@ -208,9 +205,10 @@ class TicketsController extends Controller
     public function show(string $id)
     {
         //
-        if (auth()->user()->isAdmin()) {
+        if (auth()->user()->isAdmin() || auth()->user()->isAgent()) {
             $ticket = Ticket::withTrashed()->findOrFail($id);
-        }else{
+        }
+        elseif (auth()->user()->isUser()) {
             $ticket = Ticket::mine()->withTrashed()->findOrFail($id);
         }
 
@@ -406,9 +404,10 @@ class TicketsController extends Controller
         // Only Admin and Agent should change the Ticket Status
         abort_unless(auth()->user()->isAdmin() || auth()->user()->isAgent(), 403);
 
+        $ticket->restore();
+
         $ticket->update([
             'status' => 'Open',
-            'deleted_at' => null,
         ]);
 
         return back()->with('success', 'Ticket restored.');

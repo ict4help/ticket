@@ -21,10 +21,12 @@ class SmtpService
 	        ];
 
 	    } catch (\Throwable $e) {
+	    	Log::warning('SMTP connection failed: '. $e->getMessage());
 
 	        return [
 	            'success' => false,
-	            'message' => $e->getMessage(),
+	            // 'message' => $e->getMessage(),
+	            'message' => 'SMTP connection failed. Please check your SMTP configuration and credentials.',
 	        ];
 
 	    }

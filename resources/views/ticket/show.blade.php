@@ -52,7 +52,7 @@
                                     <th>{{ __('Direction') }}</th>
                                     <th>{{ __('Owner') }}</th>
                                     <th>{{ __('Created By') }}</th>
-                                    <th>{{ __('Created At') }}</th>
+                                    <th>{{ __('Updated By') }}</th>
                                     <th>{{ __('Deleted At') }}</th>
                                     <th>{{__('Options') }}</th>
                                 </tr>
@@ -78,7 +78,7 @@
                                                 <b>{{ __('N/A') }}</b>
                                             </td>
                                             @endif
-                                            <td><a href="{{ route('ticket.show', $article->ticket_id) }}">{{ $article->ticket_number }}</a></td>
+                                            <td>{{ $article->ticket_number }}</td>
                                             <td>{{ $article->status }}</td>
                                             <td>{{ \Illuminate\Support\Str::limit($article->a_subject, 50) }}</td>
                                             <td>{{ $article->a_from }}</td>

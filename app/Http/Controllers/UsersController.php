@@ -215,9 +215,16 @@ class UsersController extends Controller
 
     public function restore(User $user)
     {
+        abort_unless(auth()->user()->isAdmin(), 403);
+        
+        if ($user->id == 2) {
+            return redirect()->back()->with('error', 'The default account System cannot be Restored!');
+        }
+        
+        $user->restore();
+
         $user->update([
             'status' => 'Active',
-            'deleted_at' => null,
         ]);
 
         return back()->with('success', 'User restored.');

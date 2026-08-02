@@ -62,7 +62,7 @@ class User extends Authenticatable
 
     public function scopeMine($query)
     {
-        return $query->where('created_by', auth()->id());
+        return $query->where('created_by', auth()->id())->withTrashed();
     }
 
     public function scopeActive($query)
@@ -77,12 +77,12 @@ class User extends Authenticatable
 
     public function createdBy()
     {
-        return $this->belongsTo(User::class, 'created_by');
+        return $this->belongsTo(User::class, 'created_by')->withTrashed();
     }
 
     public function updatedBy()
     {
-        return $this->belongsTo(User::class, 'created_by');
+        return $this->belongsTo(User::class, 'created_by')->withTrashed();
     }
 
     public function onlineStatus()

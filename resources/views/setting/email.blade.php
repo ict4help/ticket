@@ -89,7 +89,7 @@
                     </div>
                     <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="imapPassword">{{ __('IMAP PASSWORD') }}</label>
-                        <input type="text" name="imap_password" id="imapPassword" class="form-control" aria-label="imapPassword" placeholder="Type only if you want to update it...">
+                        <input type="password" name="imap_password" id="imapPassword" class="form-control" aria-label="imapPassword" placeholder="Type only if you want to update it...">
                     </div>
                     <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="imapProtocol">{{ __('IMAP PROTOCOL') }}</label>
@@ -120,7 +120,7 @@
                     </div>
                     <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="smtpPassword">{{ __('SMTP MAIL PASSWORD') }}</label>
-                        <input type="text" name="smtp_password" id="smtpPassword" class="form-control" aria-label="smtpPassword" placeholder="Type only if you want to update it...">
+                        <input type="password" name="smtp_password" id="smtpPassword" class="form-control" aria-label="smtpPassword" placeholder="Type only if you want to update it...">
                     </div>
                     <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="smtpEncryption">{{ __('SMTP ENCRYPTION') }}</label>

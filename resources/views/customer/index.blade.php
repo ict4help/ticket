@@ -57,9 +57,9 @@
                                                 <td>{{ $customer->id }}</td>
                                                 <td>{{ $customer->name }}</td>
                                                 <td>{{ $customer->email }}</td>
-                                                <td>{!! $customer->company['name'] ?? ''!!}</td>                                                
-                                                <td>{!! $customer->createdBy['name'] ?? ''!!}</td>
-                                                <td>{!! $customer->updatedBy['name'] ?? ''!!}</td>
+                                                <td>{{ $customer->company?->name }}</td>
+                                                <td>{{ $customer->createdBy?->name }}</td>
+                                                <td>{{ $customer->updatedBy?->name }}</td>
                                                 <td class="text-center">
                                                     <x-table.actions :model="$customer" route="customer" modal />
                                                 </td>

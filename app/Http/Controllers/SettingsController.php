@@ -149,12 +149,12 @@ class SettingsController extends Controller
         /*SMTP*/
         $envContent = preg_replace('/MAIL_MAILER=.*/', 'MAIL_MAILER=' . $request->smtp_driver, $envContent);
         // SMTP Host
-        if ($request->filled('smtp_password')) {
+        if ($request->filled('smtp_host')) {
             $envContent = preg_replace('/^MAIL_HOST=.*/m', 'MAIL_HOST=' . $request->smtp_host, $envContent);
         }
         $envContent = preg_replace('/MAIL_PORT=.*/', 'MAIL_PORT=' . $request->smtp_port, $envContent);
         // SMTP Username
-        if ($request->filled('smtp_password')) {
+        if ($request->filled('smtp_username')) {
             $envContent = preg_replace('/^MAIL_USERNAME=.*/m', 'MAIL_USERNAME=' . $request->smtp_username, $envContent);
         }
         // SMTP Password

@@ -73,10 +73,15 @@ class QueueService
 
     private function generateMessageId(): string
     {
+        $domain = Str::after(
+            AppSettingHelper::get()?->appemail ?? 'localhost',
+            '@'
+        );
+
         return sprintf(
             '<%s@%s>',
             Str::uuid(),
-            parse_url(config('app.url'), PHP_URL_HOST) ?: 'localhost'
+            strtolower($domain)
         );
     }
 }

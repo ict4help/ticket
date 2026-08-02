@@ -5,7 +5,7 @@
         :route="$route"
         :showModal="$showModal"  />
 
-    @if(auth()->user()->isAdmin() || auth()->user()->isAdmin())
+    @if(auth()->user()->isAdmin() || auth()->user()->isAgent())
     <x-table.group.edit
         :model="$model"
         :route="$route"
