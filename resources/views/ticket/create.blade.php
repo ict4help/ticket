@@ -61,7 +61,7 @@
                                             $selectedTo = old('a_to', []);
                                         @endphp
 
-                                        @if(auth()->user()->role === 'Admin' || auth()->user()->role === 'Agent')
+                                        @if(auth()->user()->isAdmin() || auth()->user()->isAgent())
 
                                             <select id="a_toTicket" name="a_to[]" multiple class="w-100">
                                                 <!-- <option value="">{{ __('Select customer...') }}</option> -->

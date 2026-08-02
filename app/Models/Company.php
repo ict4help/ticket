@@ -26,7 +26,7 @@ class Company extends Model
 
     public function customer()
     {
-        return $this->hasMany(Customer::class);
+        return $this->hasMany(User::class);
     }
 
     public function createdBy()

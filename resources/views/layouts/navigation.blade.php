@@ -69,12 +69,6 @@
                             </a>
                         </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('customer.*') ? 'active fw-semibold' : '' }}" href="{{ route('customer.index') }}">
-                                {{ __('Customers') }}
-                            </a>
-                        </li>
-
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 <i class="bi bi-funnel"></i> {{ __('Filters') }}

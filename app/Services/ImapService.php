@@ -8,11 +8,12 @@ use Illuminate\Support\Facades\Log;
 use Webklex\PHPIMAP\ClientManager;
 use Illuminate\Support\Str;
 use App\Services\TicketService;
+use App\Services\UserService;
 use App\Helpers\AppSettingHelper;
 use App\Models\Ticket;
 use App\Models\Article;
 use App\Models\Attachment;
-use App\Models\Customer;
+use App\Models\User;
 
 class ImapService
 {
@@ -75,31 +76,6 @@ class ImapService
         }
     }
 
-    /*public function getFoldersPath(): array
-    {
-        $client = $this->connect();
-
-        if (!$client) {
-            return [];
-        }
-
-        $imapFolders = $client->getFolders();
-
-        $folders = [];
-
-        foreach ($imapFolders as $folder) {
-
-            $folders[] = [
-                'name'      => $folder->name,
-                'path'      => $folder->path,
-                'delimiter' => $folder->delimiter,
-            ];
-
-        }
-
-        return $folders;
-    }*/
-
     public function getFoldersPath(): array
     {
         $client = $this->connect();
@@ -124,6 +100,7 @@ class ImapService
     public function fetch(): void
     {
         // We make a Benchmark in Logs to follow the email IMAP servers timeout
+        set_time_limit(230);
         $start = microtime(true);
 
         $client = $this->connect();
@@ -142,6 +119,8 @@ class ImapService
         $messages = $folder->messages()->all()->limit($appSettingHelper->email_fetch_limit)->get();
 
         // Log::info('After get messages');
+
+        $errors = 0;
 
         foreach ($messages as $message) {
 
@@ -173,11 +152,15 @@ class ImapService
                 }
 
             } catch (\Throwable $e) {
-
+                $errors++;
                 Log::error($e);
-
             }
         }
+
+        if ($errors > 0) {
+            throw new \Exception("Fetch completed with {$errors} error(s).");
+        }
+
         Log::info('Fetch finished in ' . round(microtime(true) - $start, 2) . ' sec');
         Log::info("_______________________________");
     }
@@ -256,14 +239,16 @@ class ImapService
 
             // 4. If no exist, create a new one
             if (!$ticket) {
+
+                $from = $message->getFrom()->first();
+
                 $ticket = $this->createTicket($message);
 
-                // dump("Created ticket: {$ticket->ticket_number}");
                 Log::info("_______________________________");
                 Log::info("Created ticket {$ticket->ticket_number}");
 
             } else {
-                // dump("Found ticket: {$ticket->ticket_number}");
+
                 Log::info("Found ticket {$ticket->ticket_number}");
             }
 
@@ -305,10 +290,6 @@ class ImapService
             $this->saveAttachments(
                 $article,
                 $ticket,
-                $message
-            );
-
-            $this->createCustomer(
                 $message
             );
 
@@ -375,9 +356,9 @@ class ImapService
         return Ticket::create([
             'ticket_number' => TicketService::generateTicketNumber(),
             'status'        => 'New',
-            'priority'        => 'Low',
+            'priority'        => 'Medium',
             'title'         => (string) $message->getSubject(),
-            'customer'      => $from?->mail,
+            'customer'      => $from?->email,
             'owner'         => 2,
             'created_by'    => 2,
             'updated_by'    => 2,
@@ -449,32 +430,5 @@ class ImapService
                 'updated_by'    => 2,
             ]);
         }
-    }
-
-    private function createCustomer($message): Customer
-    {
-        $from = $message->getFrom()->first();
-
-        //We get the name from email sender if has one in front of the email
-        $name = $from?->personal;
-        
-        //If does not have a name, then we extract it from email address
-        if (empty($name)) {
-            $username = explode('@', $from?->mail)[0];
-            $name = ucwords(str_replace(['.', '_', '-'], ' ', strtolower($username)));
-        }
-
-        // firstOrCreate checks if there is already a row that matches the conditions in the first array since email must be unique
-        return Customer::firstOrCreate(
-            [
-                'email' => $from?->mail,
-            ],
-            [
-                'name'       => $name,
-                'company_id' => 0,
-                'created_by' => 2,
-                'updated_by' => 2,
-            ]
-        );
     }
 }

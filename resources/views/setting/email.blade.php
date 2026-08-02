@@ -69,7 +69,7 @@
 
                     <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="imapHost">{{ __('IMAP HOST') }}</label>
-                        <input type="text" name="imap_host" id="imapHost" class="form-control" aria-label="imapHost" placeholder="Type only if you want to update it...">
+                        <input type="text" name="imap_host" id="imapHost" value="{{ old('imap_host', config('imap.accounts.default.host')) }}" class="form-control" aria-label="imapHost" placeholder="Type only if you want to update it...">
                     </div>
                     <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="imapPort">{{ __('IMAP PORT') }}</label>
@@ -89,7 +89,7 @@
                     </div>
                     <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="imapPassword">{{ __('IMAP PASSWORD') }}</label>
-                        <input type="password" name="imap_password" id="imapPassword" class="form-control" aria-label="imapPassword" placeholder="Type only if you want to update it...">
+                        <input type="password" name="imap_password" id="imapPassword" class="form-control" autocomplete="new-password" aria-label="imapPassword" placeholder="Type only if you want to update it...">
                     </div>
                     <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="imapProtocol">{{ __('IMAP PROTOCOL') }}</label>
@@ -108,7 +108,7 @@
                     </div>
                     <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="smtpHost">{{ __('SMTP MAIL HOST') }}</label>
-                        <input type="text" name="smtp_host" id="smtpHost" class="form-control" aria-label="smtpHost" placeholder="Type only if you want to update it...">
+                        <input type="text" name="smtp_host" value="{{ old('smtp_driver', config('mail.mailers.smtp.host')) }}" id="smtpHost" class="form-control" aria-label="smtpHost" placeholder="Type only if you want to update it...">
                     </div>
                     <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="smtpPort">{{ __('SMTP MAIL PORT') }}</label>
@@ -120,7 +120,7 @@
                     </div>
                     <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="smtpPassword">{{ __('SMTP MAIL PASSWORD') }}</label>
-                        <input type="password" name="smtp_password" id="smtpPassword" class="form-control" aria-label="smtpPassword" placeholder="Type only if you want to update it...">
+                        <input type="password" name="smtp_password" id="smtpPassword" class="form-control" autocomplete="new-password" aria-label="smtpPassword" placeholder="Type only if you want to update it...">
                     </div>
                     <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="smtpEncryption">{{ __('SMTP ENCRYPTION') }}</label>

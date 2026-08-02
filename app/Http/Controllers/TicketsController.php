@@ -10,12 +10,12 @@ use Illuminate\Support\Str;
 use App\Helpers\EmailHelper;
 use App\Services\TicketService;
 use App\Services\ArticleService;
+use App\Services\UserService;
 use App\Models\MailQueue;
 use App\Models\Ticket;
 use App\Models\Filter;
 use App\Models\Article;
 use App\Models\ArticleNote;
-use App\Models\Customer;
 use App\Models\Setting;
 use App\Models\User;
 
@@ -57,7 +57,7 @@ class TicketsController extends Controller
     public function create()
     {
         //
-        $customers = Customer::orderBy('email')->get();
+        $customers = User::orderBy('email')->get();
 
         return view('ticket.create', compact('customers'));
     }
@@ -71,6 +71,12 @@ class TicketsController extends Controller
         // dd($request->all());
         // If return null because the user doesn not fill up with data we have to eliminate the null value and the spaces...
         $request->merge([
+            'a_to' => collect($request->input('a_to', []))
+                ->flatMap(fn ($item) => explode(',', $item))
+                ->map(fn ($item) => trim($item))
+                ->filter()
+                ->values()
+                ->all(),
             'a_cc' => collect($request->input('a_cc', []))
                 ->flatMap(fn ($item) => explode(',', $item))
                 ->map(fn ($item) => trim($item))
@@ -91,6 +97,7 @@ class TicketsController extends Controller
             'customer'   => 'nullable|integer',
 
             'a_from'     => 'nullable|email',
+
             'a_to'       => 'nullable|array|max:1',
             'a_to.*'     => 'email',
 
@@ -111,6 +118,9 @@ class TicketsController extends Controller
 
             $isUser = auth()->user()->isUser();
 
+            UserService::findOrCreateUsers([$request->a_from, $request->a_to, $request->a_cc, $request->a_bcc,]);
+            $customer = $isUser ? auth()->user()->email : $request->a_to;
+
             $ticketStatus = $isUser ? 'New' : 'Open';
             $articleStatus = $request->action === 'Send' ? 'Send' : 'Draft';
             $articleDirection = $isUser ? 'Internal' : 'Outgoing';
@@ -120,7 +130,7 @@ class TicketsController extends Controller
                 'status'                   => $ticketStatus,
                 'priority'                 => $request->priority,
                 'title'                    => $request->title,
-                'customer'                 => EmailHelper::implodeIfArray(Auth::user()->email),
+                'customer'                 => EmailHelper::implodeIfArray($customer),
                 'owner'                    => auth()->user()->isUser() ? 2 : Auth::id(),
                 'created_by'               => Auth::id(),
                 'updated_by'               => Auth::id(),
@@ -167,29 +177,6 @@ class TicketsController extends Controller
                     'error' => '',
                     'created_by'   => Auth::id(),
                 ]);
-            }
-
-            // Create Customers from email - we use Arr in case any of columns is not array like we have now a_from
-            $emails = collect([
-                ...Arr::wrap($request->a_from),
-                ...Arr::wrap($request->a_to),
-                ...Arr::wrap($request->a_cc),
-                ...Arr::wrap($request->a_bcc),
-            ])
-                ->filter()
-                ->map(fn ($email) => strtolower(trim($email)))
-                ->unique();
-
-            foreach ($emails as $email) {
-                Customer::firstOrCreate(
-                    ['email' => $email],
-                    [
-                        'company_id' => 0,
-                        'name' => Str::headline(Str::before($email, '@')),
-                        'created_by'    => Auth::id(),
-                        'updated_by'    => Auth::id(),
-                    ]
-                );
             }
         });
 
@@ -253,7 +240,7 @@ class TicketsController extends Controller
 
         abort_unless($ticket->created_by === auth()->id(), 403);
 
-        $customers = Customer::orderBy('name', 'asc')->get();
+        $customers = User::orderBy('name', 'asc')->get();
 
         $articleNotes = ArticleNote::whereHas('article', function ($query) use ($ticket) {$query->where('ticket_id', $ticket->id);})->orderByDesc('id')->get();
 
@@ -411,5 +398,18 @@ class TicketsController extends Controller
         ]);
 
         return back()->with('success', 'Ticket restored.');
+    }
+
+    public function createUser(Ticket $ticket)
+    {
+        if (User::where('email', $ticket->customer)->exists()) {
+            return back()->with('info', 'User already exists.');
+        }
+
+        UserService::createUser(
+            $ticket->customer
+        );
+
+        return back()->with('success', 'User created successfully.');
     }
 }

@@ -53,7 +53,7 @@ class Ticket extends Model
 
     public function customerName()
     {
-        return $this->belongsTo(Customer::class, 'customer', 'email');
+        return $this->belongsTo(User::class, 'customer', 'email');
     }
 
     public function articles()

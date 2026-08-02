@@ -60,7 +60,16 @@ Route::middleware('auth')->group(function () {
     Route::post('/setting/smtpTest', [App\Http\Controllers\SettingsController::class, 'testSmtpConnection'])->name('setting.smtpTest');
 
     //Email_Fetch
-    Route::post('/emails/fetch', function () {Artisan::call('tickets:fetch-emails'); return back()->with('success', 'Fetch emails executed.');})->name('emails.fetchAll');
+    Route::post('/emails/fetch', function (App\Services\ImapService $imap) {
+        try {
+            $imap->fetch();
+            return back()->with('success', 'Fetch emails executed.');
+        } catch (\Throwable $e) {
+            Log::error($e);
+            return back()->with('error', $e->getMessage());
+        }
+    })->name('emails.fetchAll');
+    /*Route::post('/emails/fetch', function () {Artisan::call('tickets:fetch-emails'); return back()->with('success', 'Fetch emails executed.');})->name('emails.fetchAll');*/
     Route::post('/emails/send', function () {Artisan::call('mail:process-queue'); return back()->with('success', 'Mail queue executed.');})->name('emails.sendAll');    
 
     //Mail_Queue
@@ -78,7 +87,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/ticket/{ticket}/lock', [App\Http\Controllers\TicketsController::class, 'openTicket'])->name('ticket.lock');
     Route::get('/ticket/{ticket}/unlock', [App\Http\Controllers\TicketsController::class, 'newTicket'])->name('ticket.unlock');
     Route::get('/ticket/{ticket}/unresolve', [App\Http\Controllers\TicketsController::class, 'unresolveTicket'])->name('ticket.unresolve');
-    Route::get('/ticket/{ticket}/close', [App\Http\Controllers\TicketsController::class, 'closeTicket'])->name('ticket.close');    
+    Route::get('/ticket/{ticket}/close', [App\Http\Controllers\TicketsController::class, 'closeTicket'])->name('ticket.close');
+    Route::post('/ticket/{ticket}/create-user', [App\Http\Controllers\TicketsController::class, 'createUser'])->name('ticket.createUser');   
 
     //Article
     Route::resource('article', 'App\Http\Controllers\ArticlesController');
@@ -103,11 +113,6 @@ Route::middleware('auth')->group(function () {
     Route::resource('company', 'App\Http\Controllers\CompaniesController');
     Route::post('/company/massDestroy', [App\Http\Controllers\CompaniesController::class, 'massDestroy'])->name('company.massDestroy');
     Route::patch('/company/{company}/restore', [App\Http\Controllers\CompaniesController::class, 'restore'])->withTrashed()->name('company.restore');
-
-    //Customer
-    Route::resource('customer', 'App\Http\Controllers\CustomersController');
-    Route::post('/customer/massDestroy', [App\Http\Controllers\CustomersController::class, 'massDestroy'])->name('customer.massDestroy');
-    Route::patch('/customer/{customer}/restore', [App\Http\Controllers\CustomersController::class, 'restore'])->withTrashed()->name('customer.restore');
 
     //Filter
     Route::resource('filter', 'App\Http\Controllers\FiltersController');

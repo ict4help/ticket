@@ -21,7 +21,7 @@ class TicketFactory extends Factory
 
         $status = fake()->randomElement(['New', 'Open', 'Unresolved', 'Closed', 'Junk']);
 
-        $customer = Customer::inRandomOrder()->first();
+        $customer = User::inRandomOrder()->first();
 
         switch ($status) {
 

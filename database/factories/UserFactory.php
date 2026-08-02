@@ -24,7 +24,7 @@ class UserFactory extends Factory
      */
     public function definition(): array
     {
-        $role = fake()->randomElement(['Agent', 'User']);
+        /*$role = fake()->randomElement(['Agent', 'User']);
 
         return [
             'name' => fake()->name(),
@@ -34,6 +34,26 @@ class UserFactory extends Factory
             'email_verified_at' => now(),
             'password' => Hash::make('password'),
             'remember_token' => Str::random(10),
+        ];*/
+
+        return [
+            'name' => 'Agent',
+            'role' => 'Agent',
+            'company_id'    => $company?->id,
+            'email' => 'agent@admin.com',
+            'password' => Hash::make('agent123456'),
+            'created_by' => 2,
+            'updated_by' => 2,
+        ];
+
+        return [
+            'name' => 'User',
+            'role' => 'User',
+            'company_id'    => $company?->id,
+            'email' => 'user@admin.com',
+            'password' => Hash::make('user123456'),
+            'created_by' => 2,
+            'updated_by' => 2,
         ];
     }
 

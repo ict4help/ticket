@@ -15,7 +15,6 @@ use App\Models\Ticket;
 use App\Models\Article;
 use App\Models\ArticleNote;
 use App\Models\Setting;
-use App\Models\Customer;
 use App\Models\Attachment;
 use App\Models\MailQueue;
 
@@ -71,7 +70,7 @@ class ArticlesController extends Controller
 
         $setting = Setting::first();
         $aFrom = $setting->appemail;
-        $customers = Customer::orderBy('email')->get();
+        $customers = User::orderBy('email')->get();
 
         $body = ArticleService::getBodyContent($article);
 
@@ -101,7 +100,7 @@ class ArticlesController extends Controller
         abort_unless($article->created_by === auth()->id(), 403);
 
         $setting = Setting::first();
-        $customers = Customer::orderBy('email')->get();
+        $customers = User::orderBy('email')->get();
 
         $body = ArticleService::getBodyContent($article);
 
@@ -232,7 +231,7 @@ class ArticlesController extends Controller
         }        
 
         $setting = Setting::first();
-        $customers = Customer::orderBy('email')->get();
+        $customers = User::orderBy('email')->get();
         $body = ArticleService::getBodyContent($article);
         $attachments = ArticleService::getArticleAttachments($article);
 

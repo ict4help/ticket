@@ -18,6 +18,7 @@ php artisan db:seed --class=DatabaseSeeder
 
 Seeds one by one
 php artisan migrate
+php artisan db:seed --class=UserSeeder
 php artisan db:seed --class=CompanySeeder
 php artisan db:seed --class=CustomerSeeder
 php artisan db:seed --class=TicketSeeder

@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('name', 45);
             $table->string('role', 6);
             $table->string('status', 9);
+            $table->unsignedInteger('company_id')->nullable();
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
@@ -50,6 +51,7 @@ return new class extends Migration
                     'name' => 'Admin',
                     'role' => 'Admin',
                     'status' => 'Active',
+                    'company_id' => null,
                     'email' => 'admin@admin.com',
                     'password' => Hash::make('admin123456'),
                     'created_by' => 2,
@@ -63,8 +65,9 @@ return new class extends Migration
                     'name' => 'System',
                     'role' => 'User',
                     'status' => 'Inactive',
+                    'company_id' => null,
                     'email' => 'system@admin.com',
-                    'password' => Hash::make(Str::random(100)),
+                    'password' => Hash::make(Str::random(32)),
                     'created_by' => 2,
                     'updated_by' => 2,
                     'created_at' => Now(),

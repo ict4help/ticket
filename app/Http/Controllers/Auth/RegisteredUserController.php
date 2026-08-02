@@ -42,6 +42,8 @@ class RegisteredUserController extends Controller
             'status' => 'Active',
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'created_by' => 2,
+            'updated_by' => 2,
         ]);
 
         event(new Registered($user));

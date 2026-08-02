@@ -61,6 +61,9 @@
                                         <td>{!! $ticket->assignedOwner['name'] ?? ''!!}</td>
                                         <td>{!! $ticket->createdBy['name'] ?? ''!!}</td>
                                         <td class="text-center">
+                                            @if(auth()->user()->isAdmin() || auth()->user()->isAgent())
+                                            <x-table.createuser :model="$ticket" route="ticket" />
+                                            @endif
                                             @if($ticket->created_by == auth()->id())
                                             <x-table.actions :model="$ticket" route="ticket" />
                                             @else
