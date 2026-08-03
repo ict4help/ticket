@@ -30,25 +30,12 @@
                             <div class="row g-3">
                                 <div class="col-md-8 mb-3">
                                     <label class="form-label">Title</label>
-                                    <input type="text" name="title" value="{{ $ticket->title }}" class="form-control" required>
+                                    <input type="text" name="title" value="{{ $ticket->title }}" class="form-control" readonly>
                                 </div>
 
-                                <div class="col-md-6 mb-3">
+                                <div class="col-md-4 mb-3">
                                     <label class="form-label">Customer</label>
                                     <input type="text" name="customer" value="{{ $ticket->customer }}" class="form-control" readonly>
-                                    <!-- <select class="form-select" name="customer" id="Customer" aria-label="Customer" required>
-                                        @foreach($customers as $customer)
-                                            <option value="{{ $customer->email }}"
-                                                @if($customer->email == $ticket->email) selected @endif>
-                                                {{ $customer->name }} - {{ $customer->email }}
-                                            </option>
-                                        @endforeach
-                                    </select> -->
-                                </div>
-
-                                <div class="col-md-6 mb-3">
-                                    <label class="form-label">Title</label>
-                                    <input type="text" name="title" value="{{ old('title', $ticket->title) }}" class="form-control" required>
                                 </div>
 
                                 <div class="col-md-6 mb-3">
@@ -84,12 +71,6 @@
 
                     <div class="card-footer border-top bg-light px-4 py-3">
                         <div class="d-flex justify-content-between align-items-center">
-
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="is_html" name="is_html" value="1" checked>
-                                <label class="form-check-label" for="is_html">{{ __('Send as HTML') }}</label>
-                            </div>
-
                             <div class="btn-group">
                                 <button type="submit" name="action" value="Send" class="btn btn-sm btn-success"><i class="bi bi-send me-1"></i>Update</button>
                                 <a href="{{ route('ticket.index') }}" class="btn btn-sm btn-danger"><i class="bi bi-x-lg me-1"></i>Cancel</a>

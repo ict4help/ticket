@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\DB;
 use App\Models\Article;
 
 class ArticleFilterService
@@ -10,7 +11,7 @@ class ArticleFilterService
 	//
 	public function articles(array $filters)
 	{
-	    $query = Article::query()->with(['notes']);
+	    $query = Article::query()->with(['createdBy:id,name', 'ticket.assignedOwner:id,name',]);
 
 	    $query->when($filters['date_from'] ?? null, function ($q, $value) {
 	        $q->whereDate('created_at', '>=', $value);
@@ -48,12 +49,8 @@ class ArticleFilterService
 	        $q->where('a_subject', 'like', "%{$value}%");
 	    });
 
-	    /*$query->when($filters['a_body'] ?? null, function ($q, $value) {
-	        $q->where('a_body', '>=', $value);
-	    });*/
-
 	    $query->when($filters['a_body'] ?? null, function ($q, $value) {
-		    $ids = $this->searchInStorage($q, 'a_body', 'like', "%{$value}%");
+		    $ids = $this->searchInStorage($q, 'a_body', $value);
 		    $q->whereIn('id', $ids);
 		});
 
@@ -91,7 +88,7 @@ class ArticleFilterService
 
 		switch ($filters['deleted'] ?? 'active') {
 		    default:
-		        // doar active (implicit)
+		        // only active (implicit)
 		        break;
 
 		    case 'with':
@@ -104,16 +101,31 @@ class ArticleFilterService
 		}
 
 	    $query->latest();
-
 	    
-	    $hasFilters = collect($filters)->filter(function ($value) {
-	        return $value !== null && $value !== '';
-	    })->isNotEmpty();
+	    $filterCheck = $filters;
+
+	    // Avoid been slow
+	    //We do not count the deleted_at as filter, only if is selected deleted = with or deleted = only
+		if (($filterCheck['deleted'] ?? 'active') === 'active') {
+		    unset($filterCheck['deleted']);
+		}
+
+		unset($filterCheck['model']);
+
+		$hasFilters = collect($filterCheck)
+		    ->filter(fn ($value) => filled($value))
+		    ->isNotEmpty();
 
 	    // If no filter then show only last 50 records
 	    if (! $hasFilters) {
 	        $query->limit(50);
 	    }
+
+	    // For debug
+	    /*DB::enableQueryLog();
+	    $articles = $query->limit(50)->get();
+	    dd(DB::getQueryLog());
+	    return $articles;*/
 
 	    return $query->get();
 	}

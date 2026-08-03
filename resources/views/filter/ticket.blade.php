@@ -194,7 +194,7 @@
                                         </span>
                                     </td>
                                     <td>{{ $ticket->priority }}</td>
-                                    <td>{{ $ticket->articles->count() }}</td>
+                                    <td>{{ $ticket->articles_count }}</td>
                                     <td>{{ $ticket->createdBy?->name }}</td>
                                     <td>{{ $ticket->created_at->format('d.m.Y H:i') }}</td>
                                     <td>{{ $ticket->deleted_at }}</td>

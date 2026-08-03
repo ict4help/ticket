@@ -42,7 +42,7 @@ class ArticleFactory extends Factory
                 $to   = $ticket->customer;
                 $cc   = null;
                 $bcc  = null;
-                $status  = fake()->randomElement(['Draft', 'Send ']);
+                $status  = fake()->randomElement(['Draft', 'Send']);
 
             break;
 
@@ -76,8 +76,7 @@ class ArticleFactory extends Factory
             'a_body'         => $bodyPath,
 
             'direction'      => $direction,
-            'is_html'        => true,
-
+            
             'message_id'     => '<' . fake()->uuid() . '@example.com>',
             'in_reply_to'    => fake()->boolean(40) ? '<' . fake()->uuid() . '@example.com>' : null,
             'references'     => fake()->boolean(40) ? '<' . fake()->uuid() . '@example.com>' : null,

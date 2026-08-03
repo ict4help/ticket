@@ -5,7 +5,7 @@
     'compact' => false,
 ])
 
-@if(($model->status ?? null) !== 'Junk')
+@if(($model->status ?? null) !== 'Junk' || !$model->trashed())
 <form action="{{ route($route.'.destroy', $model) }}" method="POST" class="d-inline" onsubmit="return confirm('Delete this record?')">
     @csrf
     @method('DELETE')

@@ -10,7 +10,8 @@ class NoteFilterService
 	//
 	public function notes(array $filters)
 	{
-	    $query = ArticleNote::query()->with(['article']);
+	    // $query = ArticleNote::query()->with(['article']);
+	    $query = ArticleNote::query()->with(['createdBy:id,name', 'updatedBy:id,name',]);
 
 	    $query->when($filters['date_from'] ?? null, function ($q, $value) {
 	        $q->whereDate('created_at', '>=', $value);
@@ -76,10 +77,23 @@ class NoteFilterService
 
 	    $query->latest();
 
+	    $filterCheck = $filters;
 	    
-	    $hasFilters = collect($filters)->filter(function ($value) {
+	    /*$hasFilters = collect($filters)->filter(function ($value) {
 	        return $value !== null && $value !== '';
-	    })->isNotEmpty();
+	    })->isNotEmpty();*/
+
+	    // Avoid been slow
+	    //We do not count the deleted_at as filter, only if is selected deleted = with or deleted = only
+		if (($filterCheck['deleted'] ?? 'active') === 'active') {
+		    unset($filterCheck['deleted']);
+		}
+
+		unset($filterCheck['model']);
+
+		$hasFilters = collect($filterCheck)
+		    ->filter(fn ($value) => filled($value))
+		    ->isNotEmpty();
 
 	    // If no filter then show only last 50 records
 	    if (! $hasFilters) {

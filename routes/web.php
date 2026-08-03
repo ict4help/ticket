@@ -131,7 +131,7 @@ Route::middleware('auth')->group(function () {
 
     //Artisan Commands
     // Route::post('cleanup', function () {abort_unless(auth()->user()->role == 'Admin', 403); Artisan::call('optimize:clear'); return back()->with('success', 'Laravel cache cleared successfully.');})->name('artisan.cleanup');
-    Route::post('cleanup', function () {abort_unless(auth()->user()->role == 'Admin', 403); Artisan::call('optimize:clear');
+    Route::post('cleanup', function () {abort_unless(auth()->user()->role == 'Admin' || auth()->user()->role == 'Agent', 403); Artisan::call('optimize:clear');
         // Delete all log files
         /*foreach (File::glob(storage_path('logs/*.log')) as $log) {
             File::delete($log);

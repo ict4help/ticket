@@ -13,7 +13,13 @@
                 @foreach($articleRecentActivities as $article)
                     <div class="d-flex mb-3">
                         <div class="me-3" style="width:25%;">
-                            <a href="{{ route('article.show', $article->id) }}"><i class="bi bi-plus-circle text-primary"> {{ $article->status }} </i></a>
+                            @if($article->status == 'Received')
+                                <a href="{{ route('article.show', $article->id) }}"><i class="bi bi-folder2-open text-primary"> {{ __('Received') }}</i></a>
+                            @elseif($article->status == 'Draft')
+                                <a href="{{ route('article.show', $article->id) }}"><i class="bi bi-plus-circle text-warning"> {{ __('Draft') }}</i></a>                            
+                            @elseif($article->status == 'Send')
+                                <a href="{{ route('article.show', $article->id) }}"><i class="bi bi-x-circle text-success"> {{ __('Send') }}</i></a>
+                            @endif
                         </div>
 
                         <div style="width:75%;">

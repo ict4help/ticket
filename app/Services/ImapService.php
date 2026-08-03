@@ -274,7 +274,6 @@ class ImapService
                 'cc'             => collect($message->getCc())->pluck('mail')->implode(','),
                 'bcc'            => collect($message->getBcc())->pluck('mail')->implode(','),
                 'body'           => $bodyPath,
-                'is_html'        => !empty(trim($message->getHTMLBody())),
                 'message_id'     => $messageId,
                 'in_reply_to'    => (string) $message->getInReplyTo(),
                 'references'     => (string) $message->getReferences(),
@@ -382,7 +381,6 @@ class ImapService
             'a_body'           => $bodyPath,
 
             'direction'      => 'Incoming',
-            'is_html'        => !empty(trim($message->getHTMLBody())),
 
             'message_id'     => (string) $message->getMessageId(),
             'in_reply_to'    => (string) $message->getInReplyTo(),

@@ -9,7 +9,10 @@ class TicketFilterService
 	//
 	public function tickets(array $filters)
 	{
-	    $query = Ticket::query()->with(['assignedOwner', 'articles']);
+	    // $query = Ticket::query()->with(['assignedOwner', 'articles']);
+
+	    // We use withCount('articles') to generates a single SQL subquery and returns directly: $ticket->articles_count
+	    $query = Ticket::query()->with(['assignedOwner:id,name', 'createdBy:id,name',])->withCount('articles');
 
 	    $query->when($filters['date_from'] ?? null, function ($q, $value) {
 	        $q->whereDate('created_at', '>=', $value);
@@ -67,10 +70,23 @@ class TicketFilterService
 
 	    $query->latest();
 
+	    $filterCheck = $filters;
 	    
-	    $hasFilters = collect($filters)->filter(function ($value) {
+	    /*$hasFilters = collect($filters)->filter(function ($value) {
 	        return $value !== null && $value !== '';
-	    })->isNotEmpty();
+	    })->isNotEmpty();*/
+
+	    // Avoid been slow
+	    //We do not count the deleted_at as filter, only if is selected deleted = with or deleted = only
+		if (($filterCheck['deleted'] ?? 'active') === 'active') {
+		    unset($filterCheck['deleted']);
+		}
+
+		unset($filterCheck['model']);
+
+		$hasFilters = collect($filterCheck)
+		    ->filter(fn ($value) => filled($value))
+		    ->isNotEmpty();
 
 	    // If no filter then show only last 50 records
 	    if (! $hasFilters) {

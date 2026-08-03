@@ -33,9 +33,6 @@ return new class extends Migration
             // Incoming | Outgoing | Internal Note
             $table->string('direction', 10)->nullable()->index(); //Incoming', 'Outgoing', 'Internal'
 
-            // Body type
-            $table->boolean('is_html')->default(true);
-
             // Email Threading
             $table->string('message_id')->nullable()->unique();
             $table->string('in_reply_to')->nullable()->index();

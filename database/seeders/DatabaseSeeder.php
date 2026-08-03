@@ -21,17 +21,19 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        // User::factory()->create();
         Company::factory()->count(10)->create();
         // Customer::factory()->count(50)->create();      
         Ticket::factory()->count(100)->create();
         Article::factory()->count(1000)->create();
         ArticleNote::factory()->count(100)->create();
 
-        $company = Company::inRandomOrder()->first();        
+        // $company = Company::inRandomOrder()->first();        
 
-        User::factory()->create([
+        /*User::factory()->create([
             'name' => 'Agent',
             'role' => 'Agent',
+            'status' => 'Active',
             'company_id'    => $company?->id,
             'email' => 'agent@admin.com',
             'password' => Hash::make('agent123456'),
@@ -42,12 +44,13 @@ class DatabaseSeeder extends Seeder
         User::factory()->create([
             'name' => 'User',
             'role' => 'User',
+            'status' => 'Active',
             'company_id'    => $company?->id,
             'email' => 'user@admin.com',
             'password' => Hash::make('user123456'),
             'created_by' => 2,
             'updated_by' => 2,
-        ]);
+        ]);*/
 
 
         // Create other users for test if needed

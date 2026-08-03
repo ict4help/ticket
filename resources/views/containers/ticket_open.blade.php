@@ -24,6 +24,7 @@
                                 <th>{{ __('Title') }}</th>
                                 <th>{{ __('Customer') }}</th>
                                 <th>{{ __('Owner') }}</th>
+                                <th>{{ __('Articles') }}</th>
                                 <th>{{ __('Created By') }}</th>
                                 <th>{{__('Options') }}</th>
                             </tr>
@@ -40,6 +41,7 @@
                                         <td>{{ \Illuminate\Support\Str::limit($ticket->title, 50, '…') }}</td>
                                         <td>{{ $ticket->customer }}</td>
                                         <td>{!! $ticket->assignedOwner['name'] ?? ''!!}</td>
+                                        <td>{{ $ticket->articles->count() }}</td>
                                         <td>{!! $ticket->createdBy['name'] ?? ''!!}</td>
                                         <td class="text-center">
                                             @if($ticket->created_by == auth()->id())

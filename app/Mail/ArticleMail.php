@@ -46,27 +46,15 @@ class ArticleMail extends Mailable
      */
     public function content(): Content
     {
-        /*return new Content(
-            view: 'view.name',
-        );*/
-
         $body = Storage::disk('private')->get($this->article->a_body);
 
-        if ($this->article->is_html) {
-            return new Content(
-                view: 'emails.article-html',
-                with: [
-                    'body' => $body,
-                ],
-            );
+        // Attach Agent signature
+        if ($this->article->direction === 'Outgoing') {
+
+            $body .= view('emails.agentsignature', ['user' => $this->article->createdBy,])->render();
         }
 
-        return new Content(
-            view: 'emails.article-text',
-            with: [
-                'body' => $body,
-            ],
-        );
+        return new Content('emails.articlebody', with: ['body' => $body,],);
     }
 
     /**

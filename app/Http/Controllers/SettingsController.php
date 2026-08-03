@@ -91,7 +91,7 @@ class SettingsController extends Controller
     {
         //
         // dd($request->all());
-        $data = $request->only(['appname', 'appstatus', 'license', 'licenseserverpath', 'logoheight', 'logowidth', 'appemail', 'timezone', 'appversion', 'email_fetch_limit', 'email_fetch_folder', 'email_processed_folder', 'email_mark_seen', 'email_move_processed', 'mfastatus', 'cronjobstatus', 'useraction_status']);
+        $data = $request->only(['appname', 'appstatus', 'license', 'licenseserverpath', 'logoheight', 'logowidth', 'appemail', 'timezone', 'website', 'appversion', 'email_fetch_limit', 'email_fetch_folder', 'email_processed_folder', 'email_mark_seen', 'email_move_processed', 'mfastatus', 'cronjobstatus', 'useraction_status']);
 
         foreach ($data as $key => $value) {
             if ($setting->$key != $value) {

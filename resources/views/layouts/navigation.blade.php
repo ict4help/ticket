@@ -179,6 +179,16 @@
                                         </button>
                                     </form>
                                 </li>
+                            @elseif(Auth::user()->role == 'Agent')
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form action="{{ route('artisan.cleanup') }}" method="POST">
+                                        @csrf
+                                        <button type="submit" class="dropdown-item">
+                                            {{ __('Apllication Cleanup') }}
+                                        </button>
+                                    </form>
+                                </li>
                             @else
                             @endif
 

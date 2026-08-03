@@ -21,6 +21,7 @@ return new class extends Migration
             $table->unsignedInteger('logowidth');
             $table->string('appemail', 45);
             $table->string('timezone', 45);
+            $table->string('website', 45)->nullable();
             $table->string('appversion', 45);
             $table->unsignedInteger('email_fetch_limit');
             $table->string('email_fetch_folder', 45);
@@ -46,6 +47,7 @@ return new class extends Migration
                 'logowidth' => 40,
                 'appemail' => 'tms@localhost.com',
                 'timezone' => 'UTC',
+                'website' => '',
                 'appversion' => '2.1.0',
                 'email_fetch_limit' => 5,
                 'email_fetch_folder' => 'INBOX',

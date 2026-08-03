@@ -146,11 +146,6 @@
 
                 <div class="card-footer border-top bg-light px-4 py-3">
                     <div class="d-flex justify-content-between align-items-center">
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" id="is_html" name="is_html" value="1" disabled {{ $article->is_html == 1 ? 'checked' : '' }}>
-                            <label class="form-check-label" for="is_html">{{ __('Send as HTML') }}</label>
-                        </div>
-
                         <div class="btn-group">
                             <a href="{{ route('ticket.show', $article->ticket->id) }}" class="btn btn-danger"><i class="bi bi-x-lg me-1"></i>{{ __('Cancel') }}</a>
                         </div>

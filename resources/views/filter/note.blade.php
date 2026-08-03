@@ -141,8 +141,8 @@
                                     <td>{{ $note->id }}</td>
                                     <td><a href="{{ route('article.show', $note->article_id) }}">{{ $note->article_id }}</a></td>
                                     <td>{{ $note->a_note }}</td>
-                                    <td>{!! $note->createdBy['name'] ?? ''!!}</td>
-                                    <td>{!! $note->updatedBy['name'] ?? ''!!}</td>
+                                    <td>{{ $note->createdBy?->name }}</td>
+                                    <td>{{ $note->updatedBy?->name }}</td>
                                     <td>{{ $note->deleted_at }}</td>
                                     <td class="text-center">
                                         <x-table.actions :model="$note" route="note" />

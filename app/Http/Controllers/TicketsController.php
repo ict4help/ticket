@@ -27,7 +27,14 @@ class TicketsController extends Controller
     public function index()
     {
         //
-        if (auth()->user()->isAdmin() || auth()->user()->isAgent()) {
+        if (auth()->user()->isAdmin()) {
+            $tickets = Ticket::query();
+            $newTickets = (clone $tickets)->where('status', 'New')->take(100)->get();
+            $ticketRecentActivities = (clone $tickets)->latest('updated_at')->take(10)->get();
+
+            return view('ticket.index', compact('newTickets', 'ticketRecentActivities'));
+
+        }elseif (auth()->user()->isAgent()){
             $tickets = Ticket::get();
             $newTickets = $tickets->where('status', 'New');
             $myTickets = Ticket::owner();
@@ -41,8 +48,8 @@ class TicketsController extends Controller
             // dd($myJunkTicketsCount);
 
             return view('ticket.index', compact('newTickets', 'myOpenTickets', 'myOpenTicketsCount', 'myUnresolvedTicketsCount', 'myClosedTicketsCount', 'myJunkTicketsCount', 'ticketRecentActivities'));
-
-        }elseif(auth()->user()->isUser()) {
+        }
+        elseif(auth()->user()->isUser()) {
             $tickets = Ticket::mine();
             $userTickets = (clone $tickets)->get();
             $ticketRecentActivities = (clone $tickets)->latest('updated_at')->take(10)->get();
@@ -108,7 +115,6 @@ class TicketsController extends Controller
             'a_bcc.*'    => 'email',
 
             'a_body'     => 'required|string',
-            'is_html'    => 'nullable|boolean',
         ]);
 
         
@@ -118,7 +124,6 @@ class TicketsController extends Controller
 
             $isUser = auth()->user()->isUser();
 
-            UserService::findOrCreateUsers([$request->a_from, $request->a_to, $request->a_cc, $request->a_bcc,]);
             $customer = $isUser ? auth()->user()->email : $request->a_to;
 
             $ticketStatus = $isUser ? 'New' : 'Open';
@@ -136,7 +141,7 @@ class TicketsController extends Controller
                 'updated_by'               => Auth::id(),
             ]);
 
-            $path = TicketService::saveBody($ticket, $request->a_body, (bool) $request->is_html);
+            $path = TicketService::saveBody($ticket, $request->a_body);
 
             $article = Article::create([
                 'ticket_id'        => $ticket->id,
@@ -151,7 +156,6 @@ class TicketsController extends Controller
                 'a_body'           => $path,
 
                 'direction'        => $articleDirection,
-                'is_html'          => $request->boolean('is_html'),
 
                 'message_id'       => Str::uuid().'@'.parse_url(config('app.url'), PHP_URL_HOST),
 
@@ -262,10 +266,16 @@ class TicketsController extends Controller
 
         // $ticket->update($request->only(['title', 'owner', 'status' => 'Open', 'priority']));
 
-        $ticket->update([
-            ...$request->only(['title', 'owner', 'priority']),
-            'status' => 'Open',
-        ]);
+        if ($request->status === 'Junk') {
+            $ticket->update([
+                ...$request->only(['status', 'priority']),
+            ]);
+            $ticket->delete();
+        }else{
+            $ticket->update([
+                ...$request->only(['status', 'priority']),                
+            ]);
+        }        
 
         return redirect()->route('ticket.index')->with('success', 'Record updated!');
     }

@@ -186,12 +186,6 @@
 
                     <div class="card-footer border-top bg-light px-4 py-3">
                         <div class="d-flex justify-content-between align-items-center">
-
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="is_html" name="is_html" value="1" checked>
-                                <label class="form-check-label" for="is_html">{{ __('Send as HTML') }}</label>
-                            </div>
-
                             <div class="btn-group">
                                 <button type="submit" name="action" value="Send" class="btn btn-success"><i class="bi bi-send me-1"></i>{{ __('Save & Send') }}</button>
                                 @if(auth()->user()->isAdmin() || auth()->user()->isAgent())

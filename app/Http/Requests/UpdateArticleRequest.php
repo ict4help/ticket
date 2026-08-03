@@ -23,7 +23,7 @@ class UpdateArticleRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [            
+        return [
             'a_cc' => ['nullable', 'array'],
             'a_cc.*' => ['email'],
 

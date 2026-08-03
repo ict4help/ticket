@@ -2,31 +2,39 @@
     <div class="col-md-12">
         <div class="card shadow">
             <div class="card-header">
-                <div class="text-left fs-4"><b>{{ __('Ticket New')}}</b>
-                    <i class="bi bi-arrow-right-circle"></i>
-                    <div class="float-end">
-                        <div class="d-flex gap-2 align-items-center">
-                            <form method="POST" action="{{ route('emails.fetchAll') }}" class="m-0">
-                                @csrf
-                                <button type="submit" class="btn btn-sm btn-success">
-                                    Mail Fetch
-                                </button>
-                            </form>
+                <div class="float-start">
+                    <div class="fs-5">
+                        {{ __("Tickets New") }} <i class="bi bi-arrow-right-circle"></i>
+                    </div>
+                    @if(auth()->user()->isAdmin())
+                        <div class="text-muted">
+                             - As you logged as Admin we show only 100 records just for debugger
+                         </div>
+                    @else                        
+                    @endif
+                </div>
+                <div class="float-end">
+                    <div class="d-flex gap-2 align-items-center">
+                        <form method="POST" action="{{ route('emails.fetchAll') }}" class="m-0">
+                            @csrf
+                            <button type="submit" class="btn btn-sm btn-success">
+                                Mail Fetch
+                            </button>
+                        </form>
 
-                            <form method="POST" action="{{ route('emails.sendAll') }}" class="m-0">
-                                @csrf
-                                <button type="submit" class="btn btn-sm btn-info">
-                                    Mail Queue Send
-                                </button>
-                            </form>
+                        <form method="POST" action="{{ route('emails.sendAll') }}" class="m-0">
+                            @csrf
+                            <button type="submit" class="btn btn-sm btn-info">
+                                Mail Queue Send
+                            </button>
+                        </form>
 
-                            <a href="{{ route('ticket.create') }}" class="btn btn-sm btn-dark text-white">
-                                <span class="badge">
-                                    <i class="bi bi-arrow-right-square"></i>
-                                </span>
-                                <b>{{ __('Create') }} {{ __('Ticket') }}</b>
-                            </a>
-                        </div>
+                        <a href="{{ route('ticket.create') }}" class="btn btn-sm btn-dark text-white">
+                            <span class="badge">
+                                <i class="bi bi-arrow-right-square"></i>
+                            </span>
+                            <b>{{ __('Create') }} {{ __('Ticket') }}</b>
+                        </a>
                     </div>
                 </div>
             </div>

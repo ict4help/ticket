@@ -17,6 +17,7 @@ use App\Models\ArticleNote;
 use App\Models\Setting;
 use App\Models\Attachment;
 use App\Models\MailQueue;
+use App\Models\User;
 
 class ArticlesController extends Controller
 {
@@ -248,7 +249,7 @@ class ArticlesController extends Controller
 
         // Use &$ticket only if you need the created model after the transaction
         DB::transaction(function () use ($request, $ticket, $reply) {
-            $path = ArticleService::saveBody($ticket, $request->a_body, (bool) $request->is_html);
+            $path = ArticleService::saveBody($ticket, $request->a_body);
 
             $newArticle = Article::create([
                 'ticket_id'        => $ticket->id,
@@ -263,7 +264,6 @@ class ArticlesController extends Controller
                 'a_body'           => $path,
 
                 'direction'        => 'Outgoing',
-                'is_html'          => $request->boolean('is_html'),
                 
                 'message_id'       => Str::uuid().'@'.parse_url(config('app.url'), PHP_URL_HOST),
                 'in_reply_to'      => $reply->message_id,
