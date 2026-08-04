@@ -7,7 +7,7 @@ use App\Models\Ticket;
 class TicketFilterService
 {
 	//
-	public function tickets(array $filters)
+	public function ticketFilter(array $filters)
 	{
 	    // $query = Ticket::query()->with(['assignedOwner', 'articles']);
 

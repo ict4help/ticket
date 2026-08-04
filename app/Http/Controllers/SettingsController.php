@@ -28,6 +28,8 @@ class SettingsController extends Controller
     public function index()
     {
         //
+        abort_unless(auth()->user()->isAdmin(), 403);
+
         $ids = Setting::max('id');
         
         return redirect()->route('setting.edit', [$ids]);
@@ -63,6 +65,8 @@ class SettingsController extends Controller
     public function edit(ImapService $imapService, string $id)
     {
         //
+        abort_unless(auth()->user()->isAdmin(), 403);
+
         $setting = Setting::findOrFail($id);
         $timezones = Timezone::orderBy('zone', 'asc')->get();
 
@@ -75,31 +79,37 @@ class SettingsController extends Controller
             $updatelogs = array_reverse(array_filter(array_slice(file($updateLogFile), -100)));
         }
 
-        $appLogFile = storage_path('logs/laravel.log');        
+        $appLogFile = storage_path('logs/laravel.log');
 
         if (!file_exists($appLogFile)) {
             $appLogs = ['N/A'];
         } else {
-            // Read last 100 lines for performance
-            $appLogs = array_reverse(array_filter(array_slice(file($appLogFile), -100)));
+            // Read first 100 lines, same order as file
+            $appLogs = array_slice(
+                file($appLogFile, FILE_IGNORE_NEW_LINES),
+                0,
+                100
+            );
         }
-
+        
         return view('setting.edit', compact('setting', 'timezones', 'updatelogs', 'appLogs'));
     }
 
     public function update(Request $request, Setting $setting)
     {
         //
+        abort_unless(auth()->user()->isAdmin(), 403);
+
         // dd($request->all());
         $data = $request->only(['appname', 'appstatus', 'license', 'licenseserverpath', 'logoheight', 'logowidth', 'appemail', 'timezone', 'website', 'appversion', 'email_fetch_limit', 'email_fetch_folder', 'email_processed_folder', 'email_mark_seen', 'email_move_processed', 'mfastatus', 'cronjobstatus', 'useraction_status']);
+
+        $data['updated_by'] = Auth::id();
 
         foreach ($data as $key => $value) {
             if ($setting->$key != $value) {
                 $setting->$key = $value;
             }
-        }
-
-        $data['updated_by'] = Auth::id();
+        }        
 
         $setting->save();
         
@@ -126,6 +136,11 @@ class SettingsController extends Controller
         // Update the .env file
         $envPath = base_path('.env');
         $envContent = File::get($envPath);
+
+        /*TIMEZONE*/
+        if ($request->filled('timezone')) {
+            $envContent = preg_replace('/^APP_TIMEZONE=.*/m', 'APP_TIMEZONE=' . $request->timezone, $envContent);
+        }
 
         /*IMAP*/
         // IMAP Host
@@ -168,6 +183,7 @@ class SettingsController extends Controller
 
         // Also update runtime config immediately
         config([
+            'app.timezone' => $request->filled('timezone') ? $request->timezone : config('app.timezone'),
             // 'imap.accounts.default.host' => $request->db_connection,
             'imap.accounts.default.username' => $request->filled('imap_host') ? $request->imap_host : config('imap.accounts.default.imap_host'),
             'imap.accounts.default.port' => $request->imap_port,
@@ -201,6 +217,8 @@ class SettingsController extends Controller
 
     public function toggleMaintenance(Request $request)
     {
+        abort_unless(auth()->user()->isAdmin(), 403);
+
         $setting = Setting::first();
 
         // Toggle maintenance mode
@@ -332,10 +350,17 @@ class SettingsController extends Controller
             \Illuminate\Support\Facades\File::delete($zipPath);
 
             // Save new version in DB
-            $maxId = Setting::max('id');
-            Setting::where('id', $maxId)->update(
-                ['appversion' => $versionInZip]
-            );
+            Setting::first()?->update([
+                'appversion' => $versionInZip,
+            ]);
+
+            // Update the .env file
+            $envPath = base_path('.env');
+            $envContent = File::get($envPath);
+            $envContent = preg_replace('/APP_VERSION=.*/', 'APP_VERSION=' . $versionInZip, $envContent);
+            File::put($envPath, $envContent);
+
+            Artisan::call('config:clear');
 
             $this->logUpdate("Update to version $versionInZip applied successfully.");
 
@@ -497,6 +522,8 @@ class SettingsController extends Controller
 
     public function runUpdateCleanup(Request $request)
     {
+        abort_unless(auth()->user()->isAdmin(), 403);
+
         Artisan::call('run:updatecleanup');
 
         return back()->with('success', '✅ Cleanup completed successfully.');
@@ -504,6 +531,8 @@ class SettingsController extends Controller
 
     public function runLaravelLogs(Request $request)
     {
+        abort_unless(auth()->user()->isAdmin(), 403);
+
         Artisan::call('run:laravellogscleanup');
 
         return back()->with('success', '✅ Cleanup completed successfully.');
@@ -511,6 +540,8 @@ class SettingsController extends Controller
 
     public function runArtisanCommands(Request $request)
     {
+        abort_unless(auth()->user()->isAdmin(), 403);
+
         Artisan::call('run:artisancommands');
 
         return back()->with('success', '✅ Cleanup completed successfully.');
@@ -518,6 +549,8 @@ class SettingsController extends Controller
 
     public function runAllCleanupCommands(Request $request)
     {
+        abort_unless(auth()->user()->isAdmin(), 403);
+        
         Artisan::call('run:updatecleanup');
         Artisan::call('run:laravellogscleanup');
         Artisan::call('run:artisancommands');
@@ -527,6 +560,8 @@ class SettingsController extends Controller
 
     public function testImapConnection(ImapService $imapService)
     {
+        abort_unless(auth()->user()->isAdmin(), 403);
+
         return response()->json(
             $imapService->testConnection()
         );
@@ -534,6 +569,8 @@ class SettingsController extends Controller
 
     public function testSmtpConnection(SmtpService $smtpService)
     {
+        abort_unless(auth()->user()->isAdmin(), 403);
+
         return response()->json(
             $smtpService->testConnection()
         );

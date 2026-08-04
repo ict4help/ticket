@@ -47,7 +47,7 @@ return new class extends Migration
                 'logowidth' => 40,
                 'appemail' => 'tms@localhost.com',
                 'timezone' => 'UTC',
-                'website' => '',
+                'website' => 'http://localhost.com',
                 'appversion' => '2.1.0',
                 'email_fetch_limit' => 5,
                 'email_fetch_folder' => 'INBOX',

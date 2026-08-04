@@ -9,7 +9,7 @@ use App\Models\Article;
 class ArticleFilterService
 {
 	//
-	public function articles(array $filters)
+	public function articleFilter(array $filters)
 	{
 	    $query = Article::query()->with(['createdBy:id,name', 'ticket.assignedOwner:id,name',]);
 

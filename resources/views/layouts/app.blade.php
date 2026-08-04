@@ -72,11 +72,11 @@
                     <div class="text-center text-md-start">
                         <a href="https://allinside.eu" target="_blank" style="color:#9eaaba;">Powered by Allinside</a>
                         <a href="{{ url('/home') }}" style="color:#9eaaba;"> - Copyright &copy; {{ date('Y') }}</a>
-                        <span style="color:#9eaaba;">{{ $setting->appname ?? '' }}</span>
+                        <span class="d-block d-md-inline" style="color:#9eaaba;"> - {{ $appSetting->appname ?? '' }} - v{{ $appSetting->appversion ?? '2.1.0' }}</span>
                     </div>
 
                     <div class="mt-2 mt-md-0 text-center text-md-end" style="color:#9eaaba;">
-                        <span id="weekday"></span> | <span id="live-clock"></span>
+                        {{ $appSetting->timezone ?? '' }} | <span id="weekday"></span> <span id="live-clock"></span>
                     </div>
 
                 </div>

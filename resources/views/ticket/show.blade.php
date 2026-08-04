@@ -15,20 +15,22 @@
     <div class="row justify-content-center py-2 p-2">
         <div class="col-md-12">
             <div class="card shadow">
-                <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
-                    {{ __("Articles") }}
+                <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center flex-wrap">
                     <div>
-                        {{ __("Ticket:") }} T# {{ $ticket->ticket_number }}
-                        <div class="d-inline ms-2">
+                        {{ __("Articles") }}
+                        <a href="{{ route('ticket.show', $ticket->id) }}" class="text-warning"> - [{{ __('Ticket:') }} T# {{ $ticket->ticket_number }}]</a>
+                    </div>
+                    <div class="">
+                        <div class="d-inline">
                             @if(auth()->user()->isAdmin() || auth()->user()->isAgent())
                                 @if($ticket->status == 'New' OR $ticket->status == 'Closed')
-                                <a href="{{ route('ticket.lock', [$ticket->id]) }}" class="btn btn-sm btn-success border">Lock Ticket</a>
+                                <a href="{{ route('ticket.lock', [$ticket->id]) }}" class="btn btn-sm btn-success">Lock</a>
                                 @elseif($ticket->status == 'Open' AND $ticket->owner == auth()->id())
-                                <a href="{{ route('ticket.unlock', [$ticket->id]) }}" class="btn btn-sm btn-info border">Unlock Ticket</a>
-                                <a href="{{ route('ticket.unresolve', [$ticket->id]) }}" class="btn btn-sm btn-warning border">Unresolve Ticket</a>
-                                <a href="{{ route('ticket.close', [$ticket->id]) }}" class="btn btn-sm btn-success border">Close Ticket</a>
+                                <a href="{{ route('ticket.unlock', [$ticket->id]) }}" class="btn btn-sm btn-info">Unlock</a>
+                                <a href="{{ route('ticket.unresolve', [$ticket->id]) }}" class="btn btn-sm btn-warning">Unresolve</a>
+                                <a href="{{ route('ticket.close', [$ticket->id]) }}" class="btn btn-sm btn-success border">Close</a>
                                 @elseif($ticket->status == 'Unresolved' AND $ticket->owner == auth()->id())
-                                <a href="{{ route('ticket.close', [$ticket->id]) }}" class="btn btn-sm btn-success border">Close Ticket</a>
+                                <a href="{{ route('ticket.close', [$ticket->id]) }}" class="btn btn-sm btn-success border">Close</a>
                                 @else
                                 @endif
                             @endif
@@ -53,7 +55,6 @@
                                     <th>{{ __('Owner') }}</th>
                                     <th>{{ __('Created By') }}</th>
                                     <th>{{ __('Updated By') }}</th>
-                                    <th>{{ __('Deleted At') }}</th>
                                     <th>{{__('Options') }}</th>
                                 </tr>
                             </thead>
@@ -86,7 +87,6 @@
                                             <td>{!! $article->ticket->assignedOwner['name'] ?? ''!!}</td>
                                             <td>{!! $article->createdBy['name'] ?? ''!!}</td>
                                             <td>{!! $article->updatedBy['name'] ?? ''!!}</td>
-                                            <td>{{ $article->deleted_at }}</td>
                                             <td class="text-center">
                                                 @if($article->created_by == auth()->id())
                                                 <x-table.actions :model="$article" route="article" />

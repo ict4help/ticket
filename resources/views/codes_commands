@@ -15,7 +15,6 @@ php artisan schedule:work (run continuously)(daemon)
 Seeds all together
 php artisan migrate
 php artisan db:seed --class=DatabaseSeeder
-php artisan db:seed --class=UserSeeder
 
 Seeds one by one
 php artisan migrate

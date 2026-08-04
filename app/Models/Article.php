@@ -20,9 +20,25 @@ class Article extends Model
         static::observe(\App\Observers\UserActionsObserver::class);
     }
     
-    public function scopeMine($query)
+    /*public function scopeMine($query)
     {
         return $query->where('created_by', auth()->id());
+    }*/
+
+    // We use this since on New tickets we do not know the user ID, so we scope by a_from
+    // In this way the customer can see your own tickets filtered by a_from column
+    public function scopeMine($query)
+    {
+        $user = auth()->user();
+
+        if ($user->isAdmin() || $user->isAgent()) {
+            return $query->where('created_by', $user->id);
+        }
+
+        return $query->where(function ($q) use ($user) {
+            $q->where('created_by', $user->id)
+              ->orWhere('a_from', $user->email);
+        });
     }
 
     public function ticket()

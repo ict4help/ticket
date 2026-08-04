@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\DB;
 use App\Services\TicketFilterService;
 use App\Services\ArticleFilterService;
 use App\Services\NoteFilterService;
+use App\Services\CompanyFilterService;
 use App\Models\Ticket;
 use App\Models\Filter;
 use App\Models\Article;
@@ -29,7 +30,7 @@ class FiltersController extends Controller
     {
         abort_unless(auth()->user()->isAdmin() OR auth()->user()->isAgent(), 403);
 
-        $ticketFilters = $ticketFilterService->tickets($request->all());
+        $ticketFilters = $ticketFilterService->ticketFilter($request->all());
         $users = User::orderBy('name')->get();
         $ticketRecentActivities = Ticket::with(['assignedOwner'])->latest('updated_at')->take(10)->get();
 
@@ -40,7 +41,7 @@ class FiltersController extends Controller
     {
         abort_unless(auth()->user()->isAdmin() OR auth()->user()->isAgent(), 403);
 
-        $articleFilters = $articleFilterService->articles($request->all());
+        $articleFilters = $articleFilterService->articleFilter($request->all());
         $users = User::orderBy('name')->get();
         $articleRecentActivities = Article::orderBy('id', 'desc')->latest('updated_at')->take(10)->get();
 
@@ -51,11 +52,21 @@ class FiltersController extends Controller
     {
         abort_unless(auth()->user()->isAdmin() OR auth()->user()->isAgent(), 403);
 
-        $noteFilters = $noteFilterService->notes($request->all());
+        $noteFilters = $noteFilterService->noteFilter($request->all());
         $users = User::orderBy('name')->get();
         $articleNotes = ArticleNote::orderBy('id', 'desc')->latest('updated_at')->take(10)->get();
 
         return view('filter.note', compact('noteFilters', 'users', 'articleNotes'));
+    }
+
+    public function indexCompany(Request $request, CompanyFilterService $companyFilterService)
+    {
+        abort_unless(auth()->user()->isAdmin() OR auth()->user()->isAgent(), 403);
+
+        $companyFilters = $companyFilterService->companyFilter($request->all());
+        $users = User::orderBy('name')->get();
+
+        return view('filter.company', compact('companyFilters', 'users'));
     }
 
     /**
@@ -79,9 +90,9 @@ class FiltersController extends Controller
         ]);
 
         Filter::create([            
-            'name'       => $request->name,
+            'name'       => $request->filter_name,
             'model'       => $request->model,
-            'filters'    => $request->except(['_token', 'name', 'model']),
+            'filters'    => $request->except(['_token', 'filter_name', 'model']),
             'created_by' => auth()->id(),
             'updated_by' => auth()->id(),
         ]);
@@ -104,6 +115,7 @@ class FiltersController extends Controller
             'ticket' => $this->indexTicket($request, app(TicketFilterService::class)),
             'article' => $this->indexArticle($request, app(ArticleFilterService::class)),
             'note' => $this->indexNote($request, app(NoteFilterService::class)),
+            'company' => $this->indexCompany($request, app(CompanyFilterService::class)),
             default => abort(404),
         };
     }

@@ -14,6 +14,6 @@ class ArticleNoteSeeder extends Seeder
     public function run(): void
     {
         //
-        ArticleNote::factory()->count(100)->create();
+        ArticleNote::factory()->count(500)->create();
     }
 }

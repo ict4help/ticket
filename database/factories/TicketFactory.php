@@ -13,6 +13,8 @@ class TicketFactory extends Factory
 
     public function definition(): array
     {
+        static $ticketNumber = 10001;
+
         $createdAt = fake()->dateTimeBetween('-90 days', 'now');
 
         $lastReply = fake()->boolean(80)
@@ -21,7 +23,11 @@ class TicketFactory extends Factory
 
         $status = fake()->randomElement(['New', 'Open', 'Unresolved', 'Closed', 'Junk']);
 
-        $customer = User::inRandomOrder()->first();
+        $createdBy = $status === 'New' ? 2 : fake()->randomElement([3, 4]);
+        // no need, will copy the exact value od createdBy - we use this if we have more than 2 numbers
+        // $updatedBy = $status === 'New' ? 2 : $createdBy = 3 ? 3 : 4;
+
+        // $customer = User::inRandomOrder()->first();
 
         switch ($status) {
 
@@ -57,7 +63,9 @@ class TicketFactory extends Factory
         }
 
         return [
-            'ticket_number' => fake()->unique()->numberBetween(1001, 1101),
+            // 'ticket_number' => fake()->unique()->numberBetween(10001, 99999),
+            // 'ticket_number' => fake()->unique()->randomNumber(8);
+            'ticket_number' => $ticketNumber++,
 
             'status' => $status,
 
@@ -65,8 +73,8 @@ class TicketFactory extends Factory
 
             'title' => fake()->sentence(6),
 
-            // 'customer' => fake()->unique()->safeEmail(),
-            'customer' => $customer->email,
+            'customer' => fake()->unique()->safeEmail(),
+            // 'customer' => $customer->email,
 
             // 'owner' => User::inRandomOrder()->value('id') ?? 1,
             // 'owner' => fake()->randomElement([3, 4]), // We choose only 2 users IDs
@@ -74,8 +82,8 @@ class TicketFactory extends Factory
                 ? 2
                 : fake()->randomElement([3, 4]),
 
-            'created_by' => 2,
-            'updated_by' => 2,
+            'created_by' => $createdBy,
+            'updated_by' => $createdBy,
 
             'created_at' => $createdAt,
             'updated_at' => $lastReply ?? $createdAt,

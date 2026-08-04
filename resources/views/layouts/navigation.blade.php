@@ -76,18 +76,23 @@
                             <ul class="dropdown-menu">
                                 <div class="d-flex justify-content-between align-items-center px-3 py-2">
                                     <li>
-                                        <a class="nav-link {{ request()->routeIs('filterticketMain.*') ? 'active fw-semibold' : '' }}" href="{{ route('filter.filterticketMain') }}">
+                                        <a class="nav-link {{ request()->routeIs('filterTicketMain.*') ? 'active fw-semibold' : '' }}" href="{{ route('filter.filterTicketMain') }}">
                                             {{ __('Ticket') }}
                                         </a>
                                     </li>
                                     <li>
-                                        <a class="nav-link {{ request()->routeIs('filterarticleMain.*') ? 'active fw-semibold' : '' }}" href="{{ route('filter.filterarticleMain') }}">
+                                        <a class="nav-link {{ request()->routeIs('filterArticleMain.*') ? 'active fw-semibold' : '' }}" href="{{ route('filter.filterArticleMain') }}">
                                             {{ __('Article') }}
                                         </a>
                                     </li>
                                     <li>
-                                        <a class="nav-link {{ request()->routeIs('filternoteMain.*') ? 'active fw-semibold' : '' }}" href="{{ route('filter.filternoteMain') }}">
+                                        <a class="nav-link {{ request()->routeIs('filterNoteMain.*') ? 'active fw-semibold' : '' }}" href="{{ route('filter.filterNoteMain') }}">
                                             {{ __('Note') }}
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="nav-link {{ request()->routeIs('filternoteMain.*') ? 'active fw-semibold' : '' }}" href="{{ route('filter.filterCompanyMain') }}">
+                                            {{ __('Company') }}
                                         </a>
                                     </li>
                                 </div>

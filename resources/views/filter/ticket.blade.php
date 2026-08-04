@@ -20,7 +20,7 @@
             </div>
 
             <div class="card-body">
-                <form method="GET" action="{{ route('filter.filterticketMain') }}" id="ticketFilterForm">
+                <form method="GET" action="{{ route('filter.filterTicketMain') }}" id="ticketFilterForm">
                     <div class="row g-3">
 
                         <div class="col-md-2">
@@ -141,7 +141,7 @@
                                 <i class="bi bi-bookmark-plus"></i> {{ __('Save the Filter') }}
                             </button>
 
-                            <a href="{{ route('filter.filterticketMain') }}"
+                            <a href="{{ route('filter.filterTicketMain') }}"
                                class="btn btn-secondary">
                                 {{ __('Reset') }}
                             </a>

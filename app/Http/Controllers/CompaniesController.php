@@ -16,6 +16,8 @@ class CompaniesController extends Controller
     public function index()
     {
         //
+        abort_unless(auth()->user()->isAdmin() OR auth()->user()->isAgent(), 403);
+        
         $companies = Company::orderBy('id', 'desc')->get();
 
         $companyActivites = Ticket::with('customerName')->latest('updated_at')->take(10)->get();
@@ -98,7 +100,7 @@ class CompaniesController extends Controller
 
         $company->delete(); //We use softdelete, so not real deletion
 
-        return redirect()->route('ticket.index')->with('success', 'Record deleted!');
+        return redirect()->route('company.index')->with('success', 'Record deleted!');
     }
 
     /**

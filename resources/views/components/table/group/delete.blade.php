@@ -5,7 +5,15 @@
     'compact' => false,
 ])
 
-@if(($model->status ?? null) !== 'Junk' || !$model->trashed())
+@php
+    $usesSoftDeletes = in_array(
+        \Illuminate\Database\Eloquent\SoftDeletes::class,
+        class_uses_recursive($model)
+    );
+@endphp
+
+<!-- we check if the model uses the SoftDeletes trait -->
+@if(!$usesSoftDeletes || !$model->trashed())
 <form action="{{ route($route.'.destroy', $model) }}" method="POST" class="d-inline" onsubmit="return confirm('Delete this record?')">
     @csrf
     @method('DELETE')

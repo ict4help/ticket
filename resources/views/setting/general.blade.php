@@ -33,7 +33,7 @@
             </div>
 
             <div class="col-md-6 mb-3">
-                <label class="form-label">{{ __('Website') }}</label>
+                <label class="form-label">{{ __('Website') }} (used as link in emails)</label>
                 <input type="text" name="website" class="form-control" value="{{ old('website', $setting->website) }}">
             </div>
 

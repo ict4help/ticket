@@ -27,7 +27,6 @@
                                         <th>{{ __('Path') }}</th>                      
                                         <th>{{ __('Created By') }}</th>
                                         <th>{{ __('Updated By') }}</th>
-                                        <th>{{ __('Deleted At') }}</th>
                                         <th>{{__('Options') }}</th>
                                     </tr>
                                 </thead>
@@ -47,7 +46,6 @@
                                                 <td>{{ $note->a_note }}</td>
                                                 <td>{!! $note->createdBy['name'] ?? ''!!}</td>
                                                 <td>{!! $note->updatedBy['name'] ?? ''!!}</td>
-                                                <td>{{ $note->deleted_at }}</td>
                                                 <td class="text-center">
                                                     <x-table.actions :model="$note" route="note" modal />
                                                 </td>

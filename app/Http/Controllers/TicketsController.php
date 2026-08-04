@@ -103,9 +103,9 @@ class TicketsController extends Controller
             'priority'   => 'required|string',
             'customer'   => 'nullable|integer',
 
-            'a_from'     => 'nullable|email',
+            'a_from'     => 'required|email',
 
-            'a_to'       => 'nullable|array|max:1',
+            'a_to'       => 'required|array|max:1',
             'a_to.*'     => 'email',
 
             'a_cc'       => 'nullable|array',
@@ -130,8 +130,12 @@ class TicketsController extends Controller
             $articleStatus = $request->action === 'Send' ? 'Send' : 'Draft';
             $articleDirection = $isUser ? 'Internal' : 'Outgoing';
 
+            // ticket_number is temporarily set to 0 because the column is NOT NULL.
+            // The final ticket number is assigned by assignTicketNumber() after the ticket is created.
+            // This avoids race conditions and prevents duplicate ticket numbers
+            // caused by concurrent requests or form resubmissions.
             $ticket = Ticket::create([
-                'ticket_number'            => TicketService::generateTicketNumber(),
+                'ticket_number'            => 0,
                 'status'                   => $ticketStatus,
                 'priority'                 => $request->priority,
                 'title'                    => $request->title,
@@ -140,6 +144,8 @@ class TicketsController extends Controller
                 'created_by'               => Auth::id(),
                 'updated_by'               => Auth::id(),
             ]);
+
+            TicketService::assignTicketNumber($ticket);
 
             $path = TicketService::saveBody($ticket, $request->a_body);
 
@@ -288,19 +294,25 @@ class TicketsController extends Controller
         //
         $ticket = Ticket::mine()->findOrFail($id);
 
-        abort_unless($ticket->created_by === auth()->id(), 403);
+            if ($ticket->created_by = auth()->id()) {
 
-        if ($ticket->created_by !== auth()->id()) {
-            return redirect()->route('ticket.index')->with('erroroops', 'Cannot be Deleted since is not created by you!');
+            // abort_unless($ticket->created_by === auth()->id(), 403);
+
+            if ($ticket->created_by !== auth()->id()) {
+                return redirect()->route('ticket.index')->with('erroroops', 'Cannot be Deleted since is not created by you!');
+            }
+
+            $ticket->delete(); //We use softdelete, so not real deletion
+
+            $ticket->update([
+                'status' => 'Junk',
+            ]);
+
+            return redirect()->route('ticket.index')->with('success', 'Record updated status to Junk!');
+
+        }else{
+            return redirect()->back()->with('erroroops', 'Cannot Delete since is not Created by you!');
         }
-
-        $ticket->delete(); //We use softdelete, so not real deletion
-
-        $ticket->update([
-            'status' => 'Junk',
-        ]);
-
-        return redirect()->route('ticket.index')->with('success', 'Record updated status to Junk!');
     }
 
     /**
@@ -410,16 +422,16 @@ class TicketsController extends Controller
         return back()->with('success', 'Ticket restored.');
     }
 
-    public function createUser(Ticket $ticket)
+    public function createCustomer(Ticket $ticket)
     {
-        if (User::where('email', $ticket->customer)->exists()) {
-            return back()->with('info', 'User already exists.');
+        $user = UserService::createCustomer($ticket->customer);
+
+        // dd($user->wasRecentlyCreated);
+
+        if (!$user->wasRecentlyCreated) {
+            return back()->with('error', __('User already exists.'));
         }
 
-        UserService::createUser(
-            $ticket->customer
-        );
-
-        return back()->with('success', 'User created successfully.');
+        return back()->with('success', __('Customer account created successfully. An welcome email has been sent.'));
     }
 }

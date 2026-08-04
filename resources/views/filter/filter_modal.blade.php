@@ -13,7 +13,7 @@
 
                 <div class="modal-body">
                     <label class="form-label">{{ __('Filter Name') }}</label>
-                    <input type="text" name="name" class="form-control" required>
+                    <input type="text" name="filter_name" class="form-control" required>
                 </div>
 
                 <input type="hidden" name="model" id="filterModel">

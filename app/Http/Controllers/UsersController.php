@@ -8,6 +8,7 @@ use Illuminate\Validation\Rules\Password;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use App\Models\User;
+use App\Models\Ticket;
 use DB;
 use Auth;
 
@@ -19,9 +20,9 @@ class UsersController extends Controller
     public function index()
     {
         //
-        $users = User::withTrashed()->get();
-
         abort_unless(auth()->user()->isAdmin(), 403);
+
+        $users = User::withTrashed()->get();
 
         return view('user.index', compact('users'));
     }
@@ -41,6 +42,8 @@ class UsersController extends Controller
     public function store(Request $request)
     {
         //
+        abort_unless(auth()->user()->isAdmin(), 403);
+
         $validator = Validator::make($request->all(), [
             'email' => ['string', 'lowercase', 'email', 'max:100', 'unique:' . User::class],
             'password' => ['required', 'string', 'min:6, max:20'],
@@ -114,6 +117,8 @@ class UsersController extends Controller
     public function update(Request $request, string $id)
     {
         //
+        abort_unless(auth()->user()->isAdmin(), 403);
+
         $user = User::findOrFail($id);
 
         if ($user->id == 1 || $user->id == 2) {
@@ -202,6 +207,8 @@ class UsersController extends Controller
 
     public function list(Request $request)
     {
+        abort_unless(auth()->user()->isAdmin(), 403);
+        
         $query = User::query();
 
         if ($request->filled('status')) {
@@ -228,5 +235,5 @@ class UsersController extends Controller
         ]);
 
         return back()->with('success', 'User restored.');
-    }
+    }    
 }

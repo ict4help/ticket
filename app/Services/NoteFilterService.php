@@ -8,7 +8,7 @@ use App\Models\ArticleNote;
 class NoteFilterService
 {
 	//
-	public function notes(array $filters)
+	public function noteFilter(array $filters)
 	{
 	    // $query = ArticleNote::query()->with(['article']);
 	    $query = ArticleNote::query()->with(['createdBy:id,name', 'updatedBy:id,name',]);
@@ -54,11 +54,11 @@ class NoteFilterService
 		});
 
 	    $query->when($filters['created_by'] ?? null, function ($q, $value) {
-	        $q->where('created_by', '<=', $value);
+	        $q->where('created_by', '=', $value);
 	    });
 
 	    $query->when($filters['updated_by'] ?? null, function ($q, $value) {
-	        $q->where('updated_by', '<=', $value);
+	        $q->where('updated_by', '=', $value);
 	    });
 
 		switch ($filters['deleted'] ?? 'active') {

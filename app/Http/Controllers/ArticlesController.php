@@ -139,26 +139,32 @@ class ArticlesController extends Controller
     public function destroy(string $id)
     {
         //
-        $article = Article::mine()->findOrFail($id);
-        $emailqueue = MailQueue::where('article_id', $article->id)->first();
+        $article = Article::findOrFail($id);
 
-        abort_unless($article->created_by === auth()->id(), 403);
+        if ($article->created_by = auth()->id()) {
 
-        if ($article->created_by !== auth()->id()) {
-            return redirect()->back()->with('erroroops', 'Cannot be Deleted since is not created by you!');
+            $emailqueue = MailQueue::where('article_id', $article->id)->first();
+
+            abort_unless($article->created_by === auth()->id(), 403);
+
+            if ($article->created_by !== auth()->id()) {
+                return redirect()->back()->with('erroroops', 'Cannot be Deleted since is not created by you!');
+            }
+
+            if ($emailqueue) {
+                return redirect()->back()->with('erroroops', __('The Article cannot be Deleted since is waiting to be sent in MailQueue.!'));
+            }
+
+            if ($article->status === 'Send') {
+                return redirect()->back()->with('erroroops', __('The Article cannot be Deleted since is Sent! Make it as Draft first'));
+            }
+
+            $article->delete(); //We use softdelete, so not real deletion
+
+            return redirect()->back()->with('success', 'Article deleted successfully.');
+        }else{
+            return redirect()->back()->with('erroroops', 'Cannot Delete since is not Created by you!');
         }
-
-        if ($emailqueue) {
-            return redirect()->back()->with('erroroops', __('The Article cannot be Deleted since is waiting to be sent in MailQueue.!'));
-        }
-
-        if ($article->status === 'Send') {
-            return redirect()->back()->with('erroroops', __('The Article cannot be Deleted since is Sent! Make it as Draft first'));
-        }
-
-        $article->delete(); //We use softdelete, so not real deletion
-
-        return redirect()->back()->with('success', 'Article deleted successfully.');
     }
 
     /**
@@ -241,11 +247,13 @@ class ArticlesController extends Controller
         return view('article.create', ['ticket'  => $article->ticket, 'article' => $article, 'customers' => $customers, 'articleNotes' => $articleNotes]);
     }
 
-    public function storeReply(Request $request, Article $article)
+    public function storeReply(UpdateArticleRequest $request, Article $article)
     {
+        $data = $request->validated();
+
         // Create a new Article in the Ticket
         $ticket = $article->ticket;
-        $reply = $article;
+        $reply = $article;        
 
         // Use &$ticket only if you need the created model after the transaction
         DB::transaction(function () use ($request, $ticket, $reply) {

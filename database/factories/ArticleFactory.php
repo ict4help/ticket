@@ -22,6 +22,10 @@ class ArticleFactory extends Factory
 
         $direction = fake()->randomElement(['Incoming', 'Outgoing', 'Internal']);
 
+        $createdBy = fake()->randomElement([3, 4]);
+        // no need, will copy the exact value od createdBy - we use this if we have more than 2 numbers
+        // $updatedBy = $createdBy = 3 ? 3 : 4;
+
         switch ($direction) {
 
             case 'Incoming':
@@ -63,8 +67,8 @@ class ArticleFactory extends Factory
         }
 
         return [
-            'ticket_id'      => $ticket?->id ?? 1,
-            'ticket_number'  => $ticket?->ticket_number ?? 1001,
+            'ticket_id'      => $ticket?->id,
+            'ticket_number'  => $ticket?->ticket_number,
 
             'a_from'         => $ticket->customer,
             'a_to'           => $to,
@@ -85,8 +89,8 @@ class ArticleFactory extends Factory
 
             'status'         => $status,
 
-            'created_by'     => 2,
-            'updated_by'     => 2,
+            'created_by'     => $createdBy,
+            'updated_by'     => $createdBy,
         ];
     }
 }

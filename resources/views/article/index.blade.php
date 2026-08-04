@@ -33,8 +33,7 @@
                                     <th>{{ __('Direction') }}</th>
                                     <th>{{ __('Owner') }}</th>
                                     <th>{{ __('Created By') }}</th>
-                                    <th>{{ __('Created At') }}</th>
-                                    <th>{{ __('Deleted At') }}</th>
+                                    <th>{{ __('Updated By') }}</th>
                                     <th>{{__('Options') }}</th>
                                 </tr>
                             </thead>
@@ -52,8 +51,7 @@
                                             <td>{{ $article->direction }}</td>
                                             <td>{{ $article->ticket?->assignedOwner?->name }}</td>                                        
                                             <td>{!! $article->createdBy['name'] ?? ''!!}</td>
-                                            <td>{{ $article->created_at }}</td>
-                                            <td>{{ $article->deleted_at }}</td>
+                                            <td>{!! $article->updatedBy['name'] ?? ''!!}</td>
                                             <td class="text-center">
                                                 @if($article->created_by == auth()->id())
                                                 <x-table.actions :model="$article" route="article" />

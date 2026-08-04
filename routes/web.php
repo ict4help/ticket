@@ -43,7 +43,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('user', 'App\Http\Controllers\UsersController');
     Route::post('/user/massDestroy', [App\Http\Controllers\UsersController::class, 'massDestroy'])->name('user.massDestroy');
     Route::patch('/user/{user}/restore', [App\Http\Controllers\UsersController::class, 'restore'])->withTrashed()->name('user.restore');
-    Route::get('/users', [App\Http\Controllers\UsersController::class, 'list'])->name('users.list');
+    Route::get('/users', [App\Http\Controllers\UsersController::class, 'list'])->name('users.list');    
 
     //Setting
     Route::resource('setting', 'App\Http\Controllers\SettingsController');
@@ -87,8 +87,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/ticket/{ticket}/lock', [App\Http\Controllers\TicketsController::class, 'openTicket'])->name('ticket.lock');
     Route::get('/ticket/{ticket}/unlock', [App\Http\Controllers\TicketsController::class, 'newTicket'])->name('ticket.unlock');
     Route::get('/ticket/{ticket}/unresolve', [App\Http\Controllers\TicketsController::class, 'unresolveTicket'])->name('ticket.unresolve');
-    Route::get('/ticket/{ticket}/close', [App\Http\Controllers\TicketsController::class, 'closeTicket'])->name('ticket.close');
-    Route::post('/ticket/{ticket}/create-user', [App\Http\Controllers\TicketsController::class, 'createUser'])->name('ticket.createUser');   
+    Route::get('/ticket/{ticket}/close', [App\Http\Controllers\TicketsController::class, 'closeTicket'])->name('ticket.close'); 
+    Route::post('/ticket/{ticket}/create-customer', [App\Http\Controllers\TicketsController::class, 'createCustomer'])->name('ticket.createCustomer');    
 
     //Article
     Route::resource('article', 'App\Http\Controllers\ArticlesController');
@@ -116,9 +116,10 @@ Route::middleware('auth')->group(function () {
 
     //Filter
     Route::resource('filter', 'App\Http\Controllers\FiltersController');
-    Route::get('/filterticketMain', [App\Http\Controllers\FiltersController::class, 'indexTicket'])->name('filter.filterticketMain');
-    Route::get('/filterarticleMain', [App\Http\Controllers\FiltersController::class, 'indexArticle'])->name('filter.filterarticleMain');
-    Route::get('/filternoteMain', [App\Http\Controllers\FiltersController::class, 'indexNote'])->name('filter.filternoteMain');
+    Route::get('/filterTicketMain', [App\Http\Controllers\FiltersController::class, 'indexTicket'])->name('filter.filterTicketMain');
+    Route::get('/filterArticleMain', [App\Http\Controllers\FiltersController::class, 'indexArticle'])->name('filter.filterArticleMain');
+    Route::get('/filterNoteMain', [App\Http\Controllers\FiltersController::class, 'indexNote'])->name('filter.filterNoteMain');
+    Route::get('/filterCompanyMain', [App\Http\Controllers\FiltersController::class, 'indexCompany'])->name('filter.filterCompanyMain');
     Route::get('/filter/{filter}', [App\Http\Controllers\FiltersController::class, 'show'])->name('filter.show');
     Route::delete('/filter/{filter}', [App\Http\Controllers\FiltersController::class, 'destroy'])->name('filter.destroy');
 

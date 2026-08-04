@@ -69,7 +69,7 @@ class ArticleService
         );
     }
 
-    public static function saveBody(Ticket $ticket, string $body, bool $isHtml, ?string $messageId = null): string
+    public static function saveBody(Ticket $ticket, string $body, ?string $messageId = null): string
     {
         $folder = TicketService::getTicketFolder($ticket) . '/body';
 
@@ -77,7 +77,7 @@ class ArticleService
             ? md5($messageId)
             : (string) Str::uuid();
 
-        $filename .= $isHtml ? '.html' : '.txt';
+        $filename .= '.html';
 
         $path = "{$folder}/{$filename}";
 

@@ -12,13 +12,22 @@ use App\Models\Attachment;
 
 class TicketService
 {
-    public static function generateTicketNumber(): int
+    /*public static function generateTicketNumber(): int
     {
         $last = Ticket::orderByDesc('ticket_number')->first();
 
         return $last
             ? ((int) $last->ticket_number + 1)
             : 100000;
+    }*/
+
+    // We use this method because avoids race conditions and prevents duplicate ticket numbers
+    // caused by concurrent requests or form resubmissions.
+    public static function assignTicketNumber(Ticket $ticket): void
+    {
+        $ticket->update([
+            'ticket_number' => 100000 + $ticket->id,
+        ]);
     }
 
     public static function getTicketFolder(Ticket $ticket): string
@@ -33,7 +42,7 @@ class TicketService
         );
     }
 
-    public static function saveBody(Ticket $ticket, string $body, bool $isHtml, ?string $messageId = null): string
+    public static function saveBody(Ticket $ticket, string $body, ?string $messageId = null): string
     {
         $folder = self::getTicketFolder($ticket) . '/body';
 
@@ -41,7 +50,7 @@ class TicketService
             ? md5($messageId)
             : (string) Str::uuid();
 
-        $filename .= $isHtml ? '.html' : '.txt';
+        $filename .= '.html';
 
         $path = "{$folder}/{$filename}";
 

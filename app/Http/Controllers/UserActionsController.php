@@ -16,6 +16,8 @@ class UserActionsController extends Controller
     public function index()
     {
         //
+        abort_unless(auth()->user()->isAdmin() OR auth()->user()->isAgent(), 403);
+
         // $useractions = UserAction::all();
         $useractions = UserAction::orderBy('id', 'desc')->get();
 
@@ -65,7 +67,9 @@ class UserActionsController extends Controller
     public function DeleteAll()
     {
         //
-        if (Auth::user()->role == 'Admin') {
+        abort_unless(auth()->user()->isAdmin(), 403);
+
+        if (auth()->user()->isAdmin()) {
             DB::table('user_actions')->delete();
             return redirect()->back()->with('success', __('Records Deleted'));
         }else{        
@@ -82,6 +86,8 @@ class UserActionsController extends Controller
     public function destroy($id)
     {
         //
+        abort_unless(auth()->user()->isAdmin(), 403);
+
         $user_actions = UserAction::findOrFail($id);
 
         if (auth()->user()->isAdmin()) {
@@ -102,6 +108,8 @@ class UserActionsController extends Controller
      */
     public function massDestroy(Request $request)
     {
+        abort_unless(auth()->user()->isAdmin(), 403);
+
         if ($request->input('ids')) {
             $entries = UserAction::whereIn('id', $request->input('ids'))->get();
 
@@ -113,6 +121,8 @@ class UserActionsController extends Controller
 
     public function changes(UserAction $userAction)
     {
+        abort_unless(auth()->user()->isAdmin(), 403);
+        
         if (!$userAction->changes) {
             return response()->json([]);
         }

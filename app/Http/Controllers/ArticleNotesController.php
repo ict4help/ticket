@@ -103,11 +103,16 @@ class ArticleNotesController extends Controller
      */
     public function destroy(string $id)
     {
-        //
-        $note = ArticleNote::mine()->findOrFail($id);
-        $note->delete(); //We use softdelete, so not real deletion
+        //        
+        $note = ArticleNote::findOrFail($id);
+        
+        if ($note->created_by = auth()->id()) {
+            $note->delete(); //We use softdelete, so not real deletion
 
-        return redirect()->route('note.index')->with('success', 'Record deleted!');
+            return redirect()->back()->with('success', 'Record deleted!');
+        }else{
+            return redirect()->back()->with('erroroops', 'Cannot Delete since is not Created by you!');
+        }
     }
 
     /**

@@ -14,8 +14,8 @@ class CompanyFactory extends Factory
     {
         return [
             'name'      => fake()->unique()->company(),
-            'created_by'     => 2,
-            'updated_by'     => 2,
+            'created_by'     => 3,
+            'updated_by'     => 3,
         ];
     }
 }

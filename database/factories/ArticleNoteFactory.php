@@ -21,11 +21,15 @@ class ArticleNoteFactory extends Factory
         
         $notePath = ArticleService::saveNoteBody($article->ticket, $article, $note);
 
+        $createdBy = fake()->randomElement([3, 4]);
+        // no need, will copy the exact value od createdBy - we use this if we have more than 2 numbers
+        // $updatedBy = $createdBy = 3 ? 3 : 4;
+
         return [
             'article_id'    => $article?->id ?? 1,
             'a_note'        => $notePath,
-            'created_by'    => 3,
-            'updated_by'    => 3,
+            'created_by'     => $createdBy,
+            'updated_by'     => $createdBy,
         ];
     }
 }

@@ -51,7 +51,7 @@
                                 <label class="form-label mb-0">{{ __('From') }}</label>
                             </div>
                             <div class="col-md-10">
-                                <input type="email" name="a_from" value="{{ $aFrom }}" class="form-control" readonly>
+                                <input type="email" name="a_from" value="{{ $appSetting->appemail }}" class="form-control" readonly>
                             </div>
                         </div>
 

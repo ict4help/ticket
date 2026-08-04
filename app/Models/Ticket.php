@@ -21,9 +21,25 @@ class Ticket extends Model
         static::observe(\App\Observers\UserActionsObserver::class);
     }
 
-    public function scopeMine($query)
+    /*public function scopeMine($query)
     {
         return $query->where('created_by', auth()->id());
+    }*/
+
+    // We use this since on New tickets we do not know the user ID, so we scope by customer
+    // In this way the customer can see your own tickets filtered by customer column related to user email
+    public function scopeMine($query)
+    {
+        $user = auth()->user();
+
+        if ($user->isAdmin() || $user->isAgent()) {
+            return $query->where('created_by', $user->id);
+        }
+
+        return $query->where(function ($q) use ($user) {
+            $q->where('created_by', $user->id)
+              ->orWhere('customer', $user->email);
+        });
     }
 
     public function scopeOwner($query)
@@ -53,12 +69,17 @@ class Ticket extends Model
 
     public function customerName()
     {
-        return $this->belongsTo(User::class, 'customer', 'email');
+        return $this->belongsTo(User::class, 'customer', 'email')->withTrashed();
     }
 
     public function articles()
     {
         return $this->hasMany(Article::class);
+    }
+
+    public function articlesWithTrashed()
+    {
+        return $this->hasMany(Article::class)->withTrashed();
     }
 
     public function articleNotes()

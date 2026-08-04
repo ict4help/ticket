@@ -10,7 +10,7 @@ class AppVersionHelper
 {
     public static function getAppVersion(): string
     {
-        return Setting::value('appversion') ?? '1.0.0';
+        return Setting::value('appversion') ?? '2.1.0';
     }
 
     public static function getRemoteVersion(): array

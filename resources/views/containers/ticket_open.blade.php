@@ -41,7 +41,7 @@
                                         <td>{{ \Illuminate\Support\Str::limit($ticket->title, 50, '…') }}</td>
                                         <td>{{ $ticket->customer }}</td>
                                         <td>{!! $ticket->assignedOwner['name'] ?? ''!!}</td>
-                                        <td>{{ $ticket->articles->count() }}</td>
+                                        <td>{{ $ticket->articlesWithTrashed->count() }}</td>
                                         <td>{!! $ticket->createdBy['name'] ?? ''!!}</td>
                                         <td class="text-center">
                                             @if($ticket->created_by == auth()->id())
