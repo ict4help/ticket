@@ -27,29 +27,20 @@ class TicketsController extends Controller
     public function index()
     {
         //
-        if (auth()->user()->isAdmin()) {
+        if (auth()->user()->isAdmin() || auth()->user()->isAgent()) {
             $tickets = Ticket::query();
             $newTickets = (clone $tickets)->where('status', 'New')->take(100)->get();
-            $ticketRecentActivities = (clone $tickets)->latest('updated_at')->take(10)->get();
-
-            return view('ticket.index', compact('newTickets', 'ticketRecentActivities'));
-
-        }elseif (auth()->user()->isAgent()){
-            $tickets = Ticket::get();
-            $newTickets = $tickets->where('status', 'New');
             $myTickets = Ticket::owner();
             $myOpenTickets = (clone $myTickets)->where('status', 'Open')->get();
             $myOpenTicketsCount = (clone $myTickets)->where('status', 'Open')->count();
             $myUnresolvedTicketsCount = (clone $myTickets)->where('status', 'Unresolved')->count();
             $myClosedTicketsCount = (clone $myTickets)->where('status', 'Closed')->count();
             $myJunkTicketsCount = (clone $myTickets)->onlyTrashed()->count();
-            $ticketRecentActivities = (clone $myTickets)->latest('updated_at')->take(10)->get();
-
-            // dd($myJunkTicketsCount);
+            $ticketRecentActivities = (clone $tickets)->latest('updated_at')->take(10)->get();
 
             return view('ticket.index', compact('newTickets', 'myOpenTickets', 'myOpenTicketsCount', 'myUnresolvedTicketsCount', 'myClosedTicketsCount', 'myJunkTicketsCount', 'ticketRecentActivities'));
-        }
-        elseif(auth()->user()->isUser()) {
+
+        }elseif(auth()->user()->isUser()) {
             $tickets = Ticket::mine();
             $userTickets = (clone $tickets)->get();
             $ticketRecentActivities = (clone $tickets)->latest('updated_at')->take(10)->get();
@@ -130,12 +121,8 @@ class TicketsController extends Controller
             $articleStatus = $request->action === 'Send' ? 'Send' : 'Draft';
             $articleDirection = $isUser ? 'Internal' : 'Outgoing';
 
-            // ticket_number is temporarily set to 0 because the column is NOT NULL.
-            // The final ticket number is assigned by assignTicketNumber() after the ticket is created.
-            // This avoids race conditions and prevents duplicate ticket numbers
-            // caused by concurrent requests or form resubmissions.
             $ticket = Ticket::create([
-                'ticket_number'            => 0,
+                'ticket_number'            => TicketService::generateTicketNumber(),
                 'status'                   => $ticketStatus,
                 'priority'                 => $request->priority,
                 'title'                    => $request->title,
@@ -144,8 +131,6 @@ class TicketsController extends Controller
                 'created_by'               => Auth::id(),
                 'updated_by'               => Auth::id(),
             ]);
-
-            TicketService::assignTicketNumber($ticket);
 
             $path = TicketService::saveBody($ticket, $request->a_body);
 

@@ -11,6 +11,7 @@
     
     @if(auth()->user()->isAdmin())
         @include('containers.ticket_new')
+        @include('containers.ticket_open')
     @elseif(auth()->user()->isAgent())
         @include('containers.ticket_new')
         @include('containers.ticket_open')

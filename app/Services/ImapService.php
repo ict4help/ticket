@@ -353,22 +353,16 @@ class ImapService
         $from = $message->getFrom()->first();
         // dd($message->getFrom(), $message->getFrom()->first());
 
-        // ticket_number is temporarily set to 0 because the column is NOT NULL.
-        // The final ticket number is assigned by assignTicketNumber() after the ticket is created.
-        // This avoids race conditions and prevents duplicate ticket numbers
-        // caused by concurrent requests or form resubmissions.
         return Ticket::create([
-            'ticket_number' => 0,
+            'ticket_number' => TicketService::generateTicketNumber(),
             'status'        => 'New',
-            'priority'        => 'Medium',
+            'priority'      => 'Medium',
             'title'         => (string) $message->getSubject(),
             'customer'      => $from?->mail,
             'owner'         => 2,
             'created_by'    => 2,
             'updated_by'    => 2,
         ]);
-
-        TicketService::assignTicketNumber($ticket);
     }
 
     private function createArticle(Ticket $ticket, $message, string $bodyPath): Article

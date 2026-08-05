@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\DB;
 use App\Services\QueueService;
 use App\Models\MailQueue;
+use App\Models\MailFlow;
 
 class ProcessEmailQueue extends Command
 {
@@ -25,6 +26,7 @@ class ProcessEmailQueue extends Command
         if ($sentInLastMinute >= 60) {
             Log::info("_______________________________________");
             Log::info("Mail queue paused: 60 emails sent in the last minute.");
+            Log::info("_______________________________________");
             return self::SUCCESS;            
         }
 
@@ -35,10 +37,12 @@ class ProcessEmailQueue extends Command
         $limit = min(10, $availableSlots);
         Log::info("_______________________________________");
         Log::info("Mail queue rate limit", ['sent_last_minute' => $sentInLastMinute, 'available_slots' => $availableSlots, 'batch_limit' => $limit,]);
+        Log::info("_______________________________________");
 
         if ($limit <= 0) {
             Log::info("_______________________________________");
             Log::info('Mail queue skipped: rate limit reached (60 emails/minute).');
+            Log::info("_______________________________________");
             return self::SUCCESS;
         }
 
@@ -81,8 +85,17 @@ class ProcessEmailQueue extends Command
                     'available_at' => now()->addMinutes(1),
                 ]);
             }
+
+            Log::info("_______________________________________");
+            Log::info('Mail sent with success.');
+            MailFlow::create([
+                    'article_id'    => $job->article->id,
+                    'status'   => 'Sent',
+                ]);
+            Log::info("MailFlow created for Article ID:{$job->article->id} and T#{$job->article->ticket_number}");
+            Log::info("_______________________________________");
         }
 
-        return self::SUCCESS;
+        return self::SUCCESS;        
     }
 }

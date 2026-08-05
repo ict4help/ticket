@@ -12,22 +12,13 @@ use App\Models\Attachment;
 
 class TicketService
 {
-    /*public static function generateTicketNumber(): int
+    public static function generateTicketNumber(): int
     {
         $last = Ticket::orderByDesc('ticket_number')->first();
 
         return $last
             ? ((int) $last->ticket_number + 1)
-            : 100000;
-    }*/
-
-    // We use this method because avoids race conditions and prevents duplicate ticket numbers
-    // caused by concurrent requests or form resubmissions.
-    public static function assignTicketNumber(Ticket $ticket): void
-    {
-        $ticket->update([
-            'ticket_number' => 100000 + $ticket->id,
-        ]);
+            : 10000;
     }
 
     public static function getTicketFolder(Ticket $ticket): string

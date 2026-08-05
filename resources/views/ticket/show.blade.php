@@ -24,7 +24,7 @@
                         <div class="d-inline">
                             @if(auth()->user()->isAdmin() || auth()->user()->isAgent())
                                 @if($ticket->status == 'New' OR $ticket->status == 'Closed')
-                                <a href="{{ route('ticket.lock', [$ticket->id]) }}" class="btn btn-sm btn-success">Lock</a>
+                                <a href="{{ route('ticket.lock', [$ticket->id]) }}" class="btn btn-sm btn-success border">Lock</a>
                                 @elseif($ticket->status == 'Open' AND $ticket->owner == auth()->id())
                                 <a href="{{ route('ticket.unlock', [$ticket->id]) }}" class="btn btn-sm btn-info">Unlock</a>
                                 <a href="{{ route('ticket.unresolve', [$ticket->id]) }}" class="btn btn-sm btn-warning">Unresolve</a>
