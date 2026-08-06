@@ -127,11 +127,11 @@
                                 Log in
                             </a>
 
-                            @if (Route::has('register'))
+                            <!-- @if (Route::has('register'))
                                 <a href="{{ route('register') }}" class="btn btn-outline-dark">
                                     Register
                                 </a>
-                            @endif
+                            @endif -->
 
                         @endauth
                     </div>
@@ -180,7 +180,7 @@
                                         <span class="timeline-dot"></span>
 
                                         Watch video tutorials at
-                                        <a href="https://allinside.eu/ticket-system"
+                                        <a href="https://youtu.be/gKHI0T6fxGQ"
                                            target="_blank"
                                            class="link-danger fw-semibold ms-1">
                                             TMS →

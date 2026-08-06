@@ -202,10 +202,10 @@
                                     <td><a href="{{ route('ticket.show', $article->ticket_id) }}">{{ $article->ticket_number }}</a></td>
                                     <td>{{ $article->status }}</td>
                                     <td>{{ \Illuminate\Support\Str::limit($article->a_subject, 50) }}</td>
-                                    <td>{{ $article->a_from }}</td>
-                                    <td>{{ $article->createdBy?->name }}</td>
-                                    <td>{{ $article->direction }}</td>
-                                    <td>{{ $article->ticket?->assignedOwner?->name }}</td>
+                                    <td>{{ $article->a_from }}</td>                                    
+                                    <td>{{ $article->direction }}</td>                                    
+                                    <td>{{ $article->ticket?->assignedOwner?->name }}</td> 
+                                    <td>{{ $article->createdBy?->name }}</td>                                   
                                     <td>{{ $article->created_at }}</td>
                                     <td>{{ $article->deleted_at }}</td>
                                     <td class="text-center">

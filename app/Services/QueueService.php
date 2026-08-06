@@ -42,14 +42,9 @@ class QueueService
             Log::info("_______________________________________");
             Log::info("Mail sent for Article ID:{$article->id} and T#{$article->ticket_number}");            
 
-            $mailQueue->update([
-                'status' => 'Sent',
-                'sent_at' => now(),
-                'attempts' => $mailQueue->attempts + 1,
-                'error' => null,
-            ]);
-
             Log::info("Mail Queue updated to Sent for Article ID:{$article->id} and T#{$article->ticket_number}");
+
+            $mailQueue->delete();
 
             MailFlow::create([
                 'article_id'    => $article->id,
@@ -60,6 +55,13 @@ class QueueService
             Log::info("_______________________________________");
 
         } catch (\Throwable $e) {
+
+            $mailQueue->update([
+                'status' => 'Error',
+                'sent_at' => now(),
+                'attempts' => $mailQueue->attempts + 1,
+                'error' => $e->getMessage(),
+            ]);
 
             Log::error('Mail send failed', [
                 'article_id' => $article->id,

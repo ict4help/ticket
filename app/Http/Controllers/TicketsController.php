@@ -55,9 +55,14 @@ class TicketsController extends Controller
     public function create()
     {
         //
-        $customers = User::orderBy('email')->get();
+        // Ticket should be Created only by Admin or Agent
+        abort_unless(auth()->user()->isAdmin() || auth()->user()->isAgent(), 403);
 
-        return view('ticket.create', compact('customers'));
+        $customers = User::orderBy('email')->get();
+        $myTickets = Ticket::mine();
+        $ticketRecentActivities = (clone $myTickets)->latest('updated_at')->take(10)->get();
+
+        return view('ticket.create', compact('customers', 'ticketRecentActivities'));
     }
 
     /**
@@ -161,7 +166,7 @@ class TicketsController extends Controller
             // Attachment are handled here
             TicketService::saveAttachments($ticket, $article, $request->file('attachments', []));
 
-            if ($request->action === 'Send') {
+            if ($request->action === 'Send' && $article->direction !== 'Internal') {
 
                 MailQueue::create([
                     'article_id'   => $article->id,

@@ -7,6 +7,9 @@
     <x-slot:right>
         @if(auth()->user()->isAdmin() || auth()->user()->isAgent()) 
             @include('containers.user_online')
+            @include('containers.ticket_recent_activity')
+        @elseif(auth()->user()->isUser()) 
+            @include('containers.ticket_recent_activity')
         @endif
     </x-slot:right>
 
@@ -123,7 +126,7 @@
                                         </select>
 
                                     @else
-                                        <input id="a_ccTicketUser" name="a_cc[]" class="form-control" value="{{ implode(',', $selectedCc) }}">
+                                        <input id="a_ccTicketUser" name="a_cc[]" class="form-control bg-secondary" value="{{ implode(',', $selectedCc) }}" disabled>
                                     @endif
                                 </div>
                             </div>
@@ -158,7 +161,7 @@
                                             @endforeach
                                         </select>
                                     @else
-                                        <input id="a_bccTicketUser" name="a_bcc[]" class="form-control" value="{{ implode(',', $selectedBcc) }}">
+                                        <input id="a_bccTicketUser" name="a_bcc[]" class="form-control bg-secondary" value="{{ implode(',', $selectedBcc) }}" disabled>
                                     @endif
                                 </div>
                             </div>

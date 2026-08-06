@@ -46,9 +46,9 @@ class DatabaseSeeder extends Seeder
 
         // User::factory()->create();
         Company::factory()->count(10)->create();
-        Ticket::factory()->count(1000)->create();
-        Article::factory()->count(5000)->create();
-        ArticleNote::factory()->count(500)->create();
+        Ticket::factory()->count(100)->create();
+        Article::factory()->count(200)->create();
+        ArticleNote::factory()->count(50)->create();
 
         // Create other users for test if needed
         // User::factory()->count(10)->create();

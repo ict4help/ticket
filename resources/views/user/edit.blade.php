@@ -40,6 +40,19 @@
 				</div>
 				<div class="modal-body">
 					<div class="mb-3">
+		                <label for="companyId">{{ __('Company') }}</label>
+	                    <select class="form-select" name="company_id" id="companyId" aria-label="companyId" required>
+		                    @foreach($companies as $company)
+		                        <option value="{{ $company->id }}"
+		                            @if($company->id == $user->company?->id) selected @endif>
+		                            {{ $company->name }}
+		                        </option>
+		                    @endforeach
+		                </select>
+		            </div>
+	            </div>
+				<div class="modal-body">
+					<div class="mb-3">
 			            <label for="userEditEmail" class="form-label">{{ __('Email') }}</label>
 			            <input type="text" class="form-control" name="email" id="userEditEmail" oninput="this.value = this.value.toLowerCase().replace(/\s/g, '')" required>
 			         </div>					

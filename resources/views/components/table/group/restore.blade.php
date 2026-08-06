@@ -1,5 +1,5 @@
 {{-- Restore --}}
-@if($model->trashed() && $model->id != 2)
+@if($model->trashed())
     <form action="{{ route($route.'.restore', $model) }}" method="POST" class="d-inline" onsubmit="return confirm('Restore this record?')">
         @csrf
         @method('PATCH')

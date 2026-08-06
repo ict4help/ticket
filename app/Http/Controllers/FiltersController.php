@@ -28,24 +28,37 @@ class FiltersController extends Controller
 
     public function indexTicket(Request $request, TicketFilterService $ticketFilterService)
     {
-        abort_unless(auth()->user()->isAdmin() OR auth()->user()->isAgent(), 403);
+        if (auth()->user()->isAdmin() || auth()->user()->isAgent()) {
+            $ticketFilters = $ticketFilterService->ticketFilter($request->all());
+            $users = User::orderBy('name')->get();
+            $ticketRecentActivities = Ticket::with(['assignedOwner'])->latest('updated_at')->take(10)->get();
 
-        $ticketFilters = $ticketFilterService->ticketFilter($request->all());
-        $users = User::orderBy('name')->get();
-        $ticketRecentActivities = Ticket::with(['assignedOwner'])->latest('updated_at')->take(10)->get();
+            return view('filter.ticket', compact('ticketFilters', 'users', 'ticketRecentActivities'));
+        }elseif (auth()->user()->isUser()) {
+            $ticketFilters = $ticketFilterService->ticketFilter($request->all());
+            $users = User::mine()->orderBy('name')->get();
+            $ticketRecentActivities = Ticket::with(['assignedOwner'])->latest('updated_at')->take(10)->get();
 
-        return view('filter.ticket', compact('ticketFilters', 'users', 'ticketRecentActivities'));
+            return view('filter.ticket', compact('ticketFilters', 'users', 'ticketRecentActivities'));
+        }
     }
 
     public function indexArticle(Request $request, ArticleFilterService $articleFilterService)
     {
-        abort_unless(auth()->user()->isAdmin() OR auth()->user()->isAgent(), 403);
+        if (auth()->user()->isAdmin() || auth()->user()->isAgent()) {
+            $articleFilters = $articleFilterService->articleFilter($request->all());
+            $users = User::orderBy('name')->get();
+            $articleRecentActivities = Article::orderBy('id', 'desc')->latest('updated_at')->take(10)->get();
 
-        $articleFilters = $articleFilterService->articleFilter($request->all());
-        $users = User::orderBy('name')->get();
-        $articleRecentActivities = Article::orderBy('id', 'desc')->latest('updated_at')->take(10)->get();
+            return view('filter.article', compact('articleFilters', 'users', 'articleRecentActivities'));
 
-        return view('filter.article', compact('articleFilters', 'users', 'articleRecentActivities'));
+        }elseif (auth()->user()->isUser()) {
+            $articleFilters = $articleFilterService->articleFilter($request->all());
+            $users = User::mine()->orderBy('name')->get();
+            $articleRecentActivities = Article::orderBy('id', 'desc')->latest('updated_at')->take(10)->get();
+
+            return view('filter.article', compact('articleFilters', 'users', 'articleRecentActivities'));
+        }
     }
 
     public function indexNote(Request $request, NoteFilterService $noteFilterService)
@@ -86,7 +99,7 @@ class FiltersController extends Controller
         abort_unless(auth()->user()->isAdmin() OR auth()->user()->isAgent(), 403);
 
         $request->validate([
-        'name' => 'required|string|max:255',
+        'filter_name' => 'required|string|max:255',
         ]);
 
         Filter::create([            

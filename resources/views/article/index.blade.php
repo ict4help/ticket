@@ -32,6 +32,7 @@
                                     <th>{{ __('Customer') }}</th>
                                     <th>{{ __('Direction') }}</th>
                                     <th>{{ __('Owner') }}</th>
+                                    <th>{{ __('Notes') }}</th>
                                     <th>{{ __('Created By') }}</th>
                                     <th>{{ __('Updated By') }}</th>
                                     <th>{{__('Options') }}</th>
@@ -49,7 +50,8 @@
                                             <td>{{ \Illuminate\Support\Str::limit($article->a_subject, 50) }}</td>
                                             <td>{{ $article->a_from }}</td>                                            
                                             <td>{{ $article->direction }}</td>
-                                            <td>{{ $article->ticket?->assignedOwner?->name }}</td>                                        
+                                            <td>{{ $article->ticket?->assignedOwner?->name }}</td>
+                                            <td>{{ $article->notes?->count() }}</td>
                                             <td>{!! $article->createdBy['name'] ?? ''!!}</td>
                                             <td>{!! $article->updatedBy['name'] ?? ''!!}</td>
                                             <td class="text-center">

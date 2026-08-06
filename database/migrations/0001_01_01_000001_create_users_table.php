@@ -15,8 +15,8 @@ return new class extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('name', 45);
-            $table->string('role', 6);
             $table->string('status', 9);
+            $table->string('role', 6);            
             $table->unsignedInteger('company_id')->nullable();
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
@@ -49,8 +49,8 @@ return new class extends Migration
                 [
                     'id' => 1,
                     'name' => 'Admin',
-                    'role' => 'Admin',
                     'status' => 'Active',
+                    'role' => 'Admin',                    
                     'company_id' => null,
                     'email' => 'admin@admin.com',
                     'password' => Hash::make('admin123456'),
@@ -63,8 +63,8 @@ return new class extends Migration
                 [
                     'id' => 2,
                     'name' => 'System',
-                    'role' => 'User',
                     'status' => 'Inactive',
+                    'role' => 'System',                    
                     'company_id' => null,
                     'email' => 'system@admin.com',
                     'password' => Hash::make(Str::random(32)),

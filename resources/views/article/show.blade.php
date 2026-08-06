@@ -21,23 +21,26 @@
                     Article ID: {{ $article->id }} | View
                     <div>
                         T#{{ $article->ticket_number }}
-                        <div class="d-inline ms-2">
-                            <a class="btn btn-sm btn-warning text-dark ms-3" data-bs-toggle="modal" data-bs-target="#noteCreateModal">
-                                <span class="badge">
-                                    <i class="bi bi-arrow-right-square"></i>
-                                </span>
-                                <b>{{ __('Note') }}</b>
-                            </a>                
-                            @if($article->direction === 'Incoming' && $article->ticket->status !== 'Closed' && $article->ticket->owner == auth()->id())
-                                <a href="{{ route('articles.reply', $article->id) }}" class="btn btn-sm btn-success text-white">
+                        @if(auth()->user()->isAdmin() || auth()->user()->isAgent())
+                            <div class="d-inline ms-2">
+                                <a class="btn btn-sm btn-warning text-dark ms-3" data-bs-toggle="modal" data-bs-target="#noteCreateModal">
                                     <span class="badge">
                                         <i class="bi bi-arrow-right-square"></i>
                                     </span>
-                                    <b>{{ __('Reply') }}</b>
-                                </a>                    
-                            @else
-                            @endif
-                        </div>
+                                    <b>{{ __('Note') }}</b>
+                                </a>                
+                                @if($article->direction === 'Incoming' && $article->ticket->status !== 'Closed' && $article->ticket->owner == auth()->id())
+                                    <a href="{{ route('articles.reply', $article->id) }}" class="btn btn-sm btn-success text-white">
+                                        <span class="badge">
+                                            <i class="bi bi-arrow-right-square"></i>
+                                        </span>
+                                        <b>{{ __('Reply') }}</b>
+                                    </a>                    
+                                @else
+                                @endif
+                            </div>
+                        @else
+                        @endif
                         <x-header-back />
                     </div>
                 </div>
@@ -47,7 +50,7 @@
                         <div class="row g-3">
                             <div class="col-lg-6">
                                 <label class="form-label">{{ __('Owner') }}</label>
-                                <input type="text" value="{{ Auth::user()->name }}" class="form-control" disabled>
+                                <input type="text" value="{{ $article->ticket->assignedOwner->name }}" class="form-control" disabled>
                                 <input type="text" hidden name="owner" value="{{ Auth::user()->id }}">
                             </div>
 

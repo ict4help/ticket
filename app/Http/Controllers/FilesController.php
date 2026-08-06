@@ -8,7 +8,6 @@ use Illuminate\Support\Facades\Storage;
 class FilesController extends Controller
 {
     //
-
     public static function getLogo($filename) {
 
         // $path = './public/myfiles/uploads/logo/' .$filename;

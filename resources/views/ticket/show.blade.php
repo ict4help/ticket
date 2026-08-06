@@ -65,7 +65,7 @@
                                         <tr>
                                             <td class="text-center"><input type="checkbox" class="row-checkbox" value="{{ $article->id }}"></td>
                                             <td>{{ $article->id }}</td>
-                                            @if($article->direction !== 'Outgoing' && $article->ticket->status !== 'Closed' && $article->status !== 'Send' && ($article->ticket->owner === Auth::id() || $article->ticket->created_by === Auth::id()))
+                                            @if($article->direction !== 'Outgoing' && $article->ticket->status !== 'Closed' && $article->status !== 'Junk' && ($article->ticket->owner === Auth::id() || $article->ticket->created_by === Auth::id()))
                                             <td>
                                                 <a href="{{ route('articles.reply', $article->id) }}" class="btn btn-sm btn-dark text-white">
                                                     <span class="badge">
@@ -82,7 +82,7 @@
                                             <td>{{ $article->ticket_number }}</td>
                                             <td>{{ $article->status }}</td>
                                             <td>{{ \Illuminate\Support\Str::limit($article->a_subject, 50) }}</td>
-                                            <td>{{ $article->a_from }}</td>
+                                            <td>{{ $article->ticket->customer }}</td>
                                             <td>{{ $article->direction }}</td>                                            
                                             <td>{!! $article->ticket->assignedOwner['name'] ?? ''!!}</td>
                                             <td>{!! $article->createdBy['name'] ?? ''!!}</td>

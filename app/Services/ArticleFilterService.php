@@ -11,7 +11,7 @@ class ArticleFilterService
 	//
 	public function articleFilter(array $filters)
 	{
-	    $query = Article::query()->with(['createdBy:id,name', 'ticket.assignedOwner:id,name',]);
+	    $query = Article::query()->mine()->with(['createdBy:id,name', 'ticket.assignedOwner:id,name',]);
 
 	    $query->when($filters['date_from'] ?? null, function ($q, $value) {
 	        $q->whereDate('created_at', '>=', $value);

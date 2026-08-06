@@ -39,6 +39,15 @@
 			</div>
 			<div class="modal-body">
 				<div class="mb-3">
+	                <label for="companyId">{{ __('Company') }}</label>
+                    <select class="form-select" name="company_id" id="companyId" aria-label="companyId" disabled>
+	                    <option value="" disabled selected>{{ __('Select an option...') }}</option>
+	                    @foreach($companies as $company) <option value="{{ $company->id }}">{{ $company->name }}</option>@endforeach
+	                </select>
+	            </div>
+            </div>
+			<div class="modal-body">
+				<div class="mb-3">
 		            <label for="userShowEmail" class="form-label">{{ __('Email') }}</label>
 		            <input type="text" class="form-control" id="userShowEmail" disabled>
 		         </div>					

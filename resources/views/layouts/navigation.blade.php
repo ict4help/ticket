@@ -39,13 +39,13 @@
                         </a>
                     </li>
 
-                    <li class="nav-item">
-                        <a href="{{ route('note.index') }}" class="nav-link {{ request()->routeIs('note.*') ? 'active fw-semibold' : '' }}">
-                            {{ __('Notes') }}
-                        </a>
-                    </li>
-
                     @if(auth()->user()->isAdmin() || auth()->user()->isAgent())
+                        <li>
+                            <a class="nav-link {{ request()->routeIs('filterNoteMain.*') ? 'active fw-semibold' : '' }}" href="{{ route('filter.filterNoteMain') }}">
+                                {{ __('Note') }}
+                            </a>
+                        </li>
+
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('mailqueue.*') ? 'active fw-semibold' : '' }}" href="{{ route('mailqueue.index') }}">
                                  {{ __('Mail Queue') }}
@@ -62,71 +62,54 @@
                                  {{ __('Mail Flow') }}
                              </a>
                         </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('company.*') ? 'active fw-semibold' : '' }}" href="{{ route('company.index') }}">
-                                {{ __('Companies') }}
-                            </a>
-                        </li>
-
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                <i class="bi bi-funnel"></i> {{ __('Filters') }}
-                            </a>
-                            <ul class="dropdown-menu">
-                                <div class="d-flex justify-content-between align-items-center px-3 py-2">
-                                    <li>
-                                        <a class="nav-link {{ request()->routeIs('filterTicketMain.*') ? 'active fw-semibold' : '' }}" href="{{ route('filter.filterTicketMain') }}">
-                                            {{ __('Ticket') }}
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="nav-link {{ request()->routeIs('filterArticleMain.*') ? 'active fw-semibold' : '' }}" href="{{ route('filter.filterArticleMain') }}">
-                                            {{ __('Article') }}
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="nav-link {{ request()->routeIs('filterNoteMain.*') ? 'active fw-semibold' : '' }}" href="{{ route('filter.filterNoteMain') }}">
-                                            {{ __('Note') }}
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="nav-link {{ request()->routeIs('filternoteMain.*') ? 'active fw-semibold' : '' }}" href="{{ route('filter.filterCompanyMain') }}">
-                                            {{ __('Company') }}
-                                        </a>
-                                    </li>
-                                </div>
-                            </ul>                       
-                        </li>
-
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                <i class="bi bi-funnel"></i> {{ __('Show Filters') }}
-                            </a>
-
-                            <ul class="dropdown-menu">
-                                @forelse($filters as $filter)
-                                    <div class="d-flex justify-content-between align-items-center px-3 py-2">
-                                        <li>
-                                            <a class="dropdown-item"
-                                               href="{{ route('filter.show', $filter) }}">
-                                                {{ $filter->name }}
-                                            </a>
-                                        </li>
-                                        <x-table.group.delete :model="$filter" route="filter" compact />
-                                    </div>
-                                @empty
-                                    <li>
-                                        <span class="dropdown-item-text text-muted">
-                                            {{ __('No filters found') }}
-                                        </span>
-                                    </li>
-                                @endforelse
-                            </ul>
-                        </li>
                     @else
                     @endif
 
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-funnel"></i> {{ __('Filters') }}
+                        </a>
+                        <ul class="dropdown-menu">
+                            <div class="d-flex justify-content-between align-items-center px-3 py-2">
+                                <li>
+                                    <a class="nav-link {{ request()->routeIs('filterTicketMain.*') ? 'active fw-semibold' : '' }}" href="{{ route('filter.filterTicketMain') }}">
+                                        {{ __('Ticket') }}
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="nav-link {{ request()->routeIs('filterArticleMain.*') ? 'active fw-semibold' : '' }}" href="{{ route('filter.filterArticleMain') }}">
+                                        {{ __('Article') }}
+                                    </a>
+                                </li>
+                            </div>
+                        </ul>                       
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-funnel"></i> {{ __('Show Filters') }}
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            @forelse($filters as $filter)
+                                <div class="d-flex justify-content-between align-items-center px-3 py-2">
+                                    <li>
+                                        <a class="dropdown-item"
+                                           href="{{ route('filter.show', $filter) }}">
+                                            {{ $filter->name }}
+                                        </a>
+                                    </li>
+                                    <x-table.group.delete :model="$filter" route="filter" compact />
+                                </div>
+                            @empty
+                                <li>
+                                    <span class="dropdown-item-text text-muted">
+                                        {{ __('No filters found') }}
+                                    </span>
+                                </li>
+                            @endforelse
+                        </ul>
+                    </li>
                 @endauth
 
             </ul>
@@ -162,6 +145,16 @@
                                     </a>
                                 </li>
 
+                                <li><hr class="dropdown-divider"></li>
+
+                                <li>
+                                    <a class="dropdown-item"
+                                       href="{{ route('company.index') }}">
+                                        {{ __('Company') }}
+                                    </a>
+                                </li>
+                                
+
                                 <li>
                                     <a class="dropdown-item"
                                        href="{{ route('user.index') }}">
@@ -169,10 +162,12 @@
                                     </a>
                                 </li>
 
+                                <li><hr class="dropdown-divider"></li>
+
                                 <li>
                                     <a class="dropdown-item"
                                        href="{{ route('useraction.index') }}">
-                                        {{ __('User Action') }}
+                                        {{ __('Action Logs') }}
                                     </a>
                                 </li>
 

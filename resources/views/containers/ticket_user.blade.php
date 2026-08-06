@@ -5,12 +5,15 @@
                 <div class="d-flex gap-2 flex-wrap">
                     {{ __("My Tickets") }}           
                 </div>
+                @if(auth()->user()->isAdmin() || auth()->user()->isAgent())
                 <a href="{{ route('ticket.create') }}" class="btn btn-sm btn-dark text-white">
                     <span class="badge">
                         <i class="bi bi-arrow-right-square"></i>
                     </span>
                     <b>{{ __('Create') }} {{ __('Ticket') }}</b>
-                </a>                
+                </a>
+                @else
+                @endif
             </div>
             <div class="card-body">
                 <div class="row justify-content-center p-3">
@@ -25,7 +28,6 @@
                                 <th>{{ __('Customer') }}</th>
                                 <th>{{ __('Owner') }}</th>
                                 <th>{{ __('Created By') }}</th>
-                                <th>{{ __('Deleted At') }}</th>
                                 <th>{{__('Options') }}</th>
                             </tr>
                         </thead>
@@ -42,7 +44,6 @@
                                         <td>{{ $ticket->customer }}</td>
                                         <td>{!! $ticket->assignedOwner['name'] ?? ''!!}</td>
                                         <td>{!! $ticket->createdBy['name'] ?? ''!!}</td>
-                                        <td>{{ $ticket->deleted_at }}</td>
                                         <td class="text-center">
                                             @if($ticket->created_by == auth()->id())
                                             <x-table.actions :model="$ticket" route="ticket" />

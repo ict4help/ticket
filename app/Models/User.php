@@ -12,7 +12,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 
-#[Fillable(['name', 'role', 'status', 'email', 'password', 'created_by', 'updated_by'])]
+#[Fillable(['name', 'status', 'role', 'company_id', 'email', 'password', 'created_by', 'updated_by'])]
 #[Hidden(['password', 'remember_token'])]
 
 class User extends Authenticatable
@@ -73,6 +73,11 @@ class User extends Authenticatable
     public function scopeInactive($query)
     {
         return $query->where('status', 'Inactive');
+    }
+
+    public function company()
+    {
+        return $this->belongsTo(Company::class, 'company_id')->withTrashed();
     }    
 
     public function createdBy()

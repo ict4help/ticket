@@ -16,16 +16,6 @@
 				</div>
 				<div class="modal-body">
 					<div class="mb-3">
-			            <label for="userCreateRole" class="form-label">{{ __('Role') }}</label>
-			            <select class="form-select" name="role" value="{{ old('role') }}" id="userCreateRole" aria-label="userCreateRole" required>
-			            	<option value="" disabled selected>{{ __('Select an option...') }}</option>
-		                    <option value="Agent">{{ __('Agent') }}</option>
-		                    <option value="User">{{ __('User') }}</option>
-		                </select>
-					 </div>
-				</div>
-				<div class="modal-body">
-					<div class="mb-3">
 			            <label for="userCreateStatus" class="form-label">{{ __('Status') }}</label>
 			            <select class="form-select" name="status" value="{{ old('status') }}" id="userCreateStatus" aria-label="userCreateStatus" required>
 			            	<option value="" disabled selected>{{ __('Select an option...') }}</option>
@@ -34,6 +24,25 @@
 		                </select>
 			         </div>					
 				</div>
+				<div class="modal-body">
+					<div class="mb-3">
+			            <label for="userCreateRole" class="form-label">{{ __('Role') }}</label>
+			            <select class="form-select" name="role" value="{{ old('role') }}" id="userCreateRole" aria-label="userCreateRole" required>
+			            	<option value="" disabled selected>{{ __('Select an option...') }}</option>
+		                    <option value="Agent">{{ __('Agent') }}</option>
+		                    <option value="User">{{ __('User') }}</option>
+		                </select>
+					 </div>
+				</div>				
+				<div class="modal-body">
+					<div class="mb-3">
+		                <label for="companyId">{{ __('Company') }}</label>
+	                    <select class="form-select" name="company_id" id="companyId" aria-label="companyId" required>
+		                    <option value="" disabled selected>{{ __('Select an option...') }}</option>
+		                    @foreach($companies as $company) <option value="{{ $company->id }}">{{ $company->name }}</option>@endforeach
+		                </select>
+		            </div>
+	            </div>
 				<div class="modal-body">
 					<div class="mb-3">
 			            <label for="userCreateEmail" class="form-label">{{ __('Email') }}</label>

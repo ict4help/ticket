@@ -8,6 +8,7 @@ use Illuminate\Validation\Rules\Password;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use App\Models\User;
+use App\Models\Company;
 use App\Models\Ticket;
 use DB;
 use Auth;
@@ -22,9 +23,11 @@ class UsersController extends Controller
         //
         abort_unless(auth()->user()->isAdmin(), 403);
 
+        // $users = User::withTrashed()->get();
         $users = User::withTrashed()->get();
+        $companies = Company::orderBy('name', 'asc')->get();
 
-        return view('user.index', compact('users'));
+        return view('user.index', compact('users', 'companies'));
     }
 
     /**
@@ -59,8 +62,9 @@ class UsersController extends Controller
         $user = new User;
 
         $user->name        = $request->input('name');
+        $user->status      = $request->input('status');        
         $user->role        = $request->input('role');
-        $user->status      = $request->input('status'); 
+        $user->company_id  = $request->input('company_id');
         $user->created_by  = Auth::user()->id;
         $user->updated_by  = Auth::user()->id;
 
@@ -149,8 +153,9 @@ class UsersController extends Controller
         ]);        
 
         $user->name = $request->name;
-        $user->role = $request->role;
         $user->status = $request->status;
+        $user->role = $request->role;        
+        $user->company_id  = $request->company_id;
 
         if ($request->filled('email')) {
             $user->email = $request->email;

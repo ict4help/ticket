@@ -141,22 +141,14 @@ class ArticlesController extends Controller
         //
         $article = Article::findOrFail($id);
 
+        abort_unless($article->created_by === auth()->id(), 403);
+
         if ($article->created_by = auth()->id()) {
 
-            $emailqueue = MailQueue::where('article_id', $article->id)->first();
-
-            abort_unless($article->created_by === auth()->id(), 403);
-
-            if ($article->created_by !== auth()->id()) {
-                return redirect()->back()->with('erroroops', 'Cannot be Deleted since is not created by you!');
-            }
+            $emailqueue = MailQueue::where('article_id', $article->id)->first();            
 
             if ($emailqueue) {
                 return redirect()->back()->with('erroroops', __('The Article cannot be Deleted since is waiting to be sent in MailQueue.!'));
-            }
-
-            if ($article->status === 'Send') {
-                return redirect()->back()->with('erroroops', __('The Article cannot be Deleted since is Sent! Make it as Draft first'));
             }
 
             $article->delete(); //We use softdelete, so not real deletion
@@ -186,9 +178,12 @@ class ArticlesController extends Controller
     public function restore(Article $article)
     {
         // Only Admin and Agent should Restore
-        abort_unless(auth()->user()->isAdmin() || auth()->user()->isAgent(), 403);
-
-        $article->restore();
+        // abort_unless(auth()->user()->isAdmin() || auth()->user()->isAgent(), 403);
+        if (auth()->user()->isAdmin() || auth()->user()->isAgent()) {
+            $article->restore();
+        }elseif (auth()->user()->isUser()) {
+            $article->mine()->restore();
+        }        
 
         return back()->with('success', 'Article restored.');
     }
@@ -200,12 +195,15 @@ class ArticlesController extends Controller
 
     public function reply(Article $article)
     {
+        // Reply should be done only by Admin or Agent since is Internal chat
+        abort_unless(auth()->user()->isAdmin() || auth()->user()->isAgent(), 403);
+
         if (auth()->user()->isAdmin() || auth()->user()->isAgent()) {
             if ($article->direction == 'Outgoing') {
                 return redirect()->back()->with('erroroops', __('Cannot Reply. The Article is created by an Agent for Outgoing!'));
             }
-            elseif ($article->status == 'Send') {
-                return redirect()->back()->with('erroroops', __('Cannot Reply. The Article is waiting to be Sent!'));
+            elseif ($article->created_by == auth()->id()) {
+                return redirect()->back()->with('erroroops', __('Cannot Reply to your own Article!'));
             }
             elseif ($article->ticket->status == 'New') {
                 return redirect()->back()->with('erroroops', __('Cannot Reply. Take the Ownership by Locking the Ticket first!'));
@@ -213,29 +211,17 @@ class ArticlesController extends Controller
             elseif ($article->ticket->status == 'Closed') {
                 return redirect()->back()->with('erroroops', __('Cannot Reply. The Ticket is Closed. Lock it first to Open!'));
             }
-            elseif ($article->ticket->status == 'Junk') {
-                return redirect()->back()->with('erroroops', __('Cannot Reply. The Ticket is Junk. Go to Filter Menu and select Only Deleted then Restore it!'));
+            elseif ($article->ticket->status == 'Junk' || $article->trashed()) {
+                return redirect()->back()->with('erroroops', __('Cannot Reply. The Ticket is Junk. Must be Restored first!'));
             }
-        }elseif(auth()->user()->isUser()) {            
+        }/*elseif(auth()->user()->isUser()) {            
             if ($article->direction == 'Outgoing') {
                 return redirect()->back()->with('erroroops', __('Cannot Reply. The Article is created by an Agent for Outgoing!'));
             }
-            elseif ($article->ticket->created_by !== auth()->user()->id) {
-                return redirect()->back()->with('erroroops', __('Cannot Reply. The Ticket is not created by you!'));
+            elseif ($article->ticket->status == 'Junk' || $article->trashed()) {
+                return redirect()->back()->with('erroroops', __('Cannot Reply. The Ticket is Junk. Must be Restored first!'));
             }
-            elseif ($article->status == 'Send') {
-                return redirect()->back()->with('erroroops', __('Cannot Reply. The Article is waiting to be Sent!'));
-            }
-            elseif ($article->ticket->status == 'New') {
-                return redirect()->back()->with('erroroops', __('Cannot Reply. Take the Ownership by Locking the Ticket first!'));
-            }
-            elseif ($article->ticket->status == 'Closed') {
-                return redirect()->back()->with('erroroops', __('Cannot Reply. The Ticket is Closed. Lock it first to Open!'));
-            }
-            elseif ($article->ticket->status == 'Junk') {
-                return redirect()->back()->with('erroroops', __('Cannot Reply. The Ticket is Junk. Go to Filter Menu and select Only Deleted then Restore it!'));
-            }
-        }        
+        } */       
 
         $setting = Setting::first();
         $customers = User::orderBy('email')->get();
@@ -249,6 +235,9 @@ class ArticlesController extends Controller
 
     public function storeReply(UpdateArticleRequest $request, Article $article)
     {
+        // Reply Store should be done only by Admin or Agent since is Internal chat
+        abort_unless(auth()->user()->isAdmin() || auth()->user()->isAgent(), 403);
+
         $data = $request->validated();
 
         // Create a new Article in the Ticket

@@ -39,13 +39,13 @@
                                     <tr class="text-bg-secondary">
                                         <th class="text-center"><input type="checkbox" id="select-all"></th>
                                         <th>{{ __('ID') }}</th>
-                                        <th>{{ __('Name') }}</th>
+                                        <th>{{ __('Name') }}</th>                                        
                                         <th>{{ __('Status') }}</th>
                                         <th>{{ __('Role') }}</th>
+                                        <th>{{ __('Company') }}</th>
                                         <th>{{ __('Email') }}</th>
                                         <th>{{ __('Created By') }}</th>
                                         <th>{{ __('Updated By') }}</th>
-                                        <th>{{ __('Deleted At') }}</th>
                                         <th>{{__('Options') }}</th>
                                     </tr>
                                 </thead>
@@ -64,13 +64,13 @@
                                                 >
                                                 <td class="text-center"><input type="checkbox" class="row-checkbox" value="{{ $user->id }}"></td>
                                                 <td>{{ $user->id }}</td>
-                                                <td>{{ $user->name }}</td>
+                                                <td>{{ $user->name }}</td>                                                
                                                 <td>{{ $user->status }}</td>
                                                 <td>{{ $user->role }}</td>
+                                                <td>{{ $user->company?->name }}</td>
                                                 <td>{{ $user->email }}</td>
-                                                <td>{!! $user->createdBy['name'] ?? ''!!}</td>
-                                                <td>{!! $user->updatedBy['name'] ?? ''!!}</td>
-                                                <td>{{ $user->deleted_at }}</td>
+                                                <td>{{$user->createdBy?->name}}</td>
+                                                <td>{{$user->updatedBy?->name}}</td>
                                                 <td class="text-center">
                                                     <x-table.actions :model="$user" route="user" modal />
                                                 </td>
