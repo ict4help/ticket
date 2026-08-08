@@ -12,7 +12,11 @@ class TicketFilterService
 	    // $query = Ticket::query()->with(['assignedOwner', 'articles']);
 
 	    // We use withCount('articles') to generates a single SQL subquery and returns directly: $ticket->articles_count
-	    $query = Ticket::query()->mine()->with(['assignedOwner:id,name', 'createdBy:id,name',])->withCount('articles');
+	    if (auth()->user()->isAdmin() || auth()->user()->isAgent()) {
+	    	$query = Ticket::query()->with(['assignedOwner:id,name', 'createdBy:id,name',])->withCount('articles');
+	    }elseif(auth()->user()->isUser()) {
+	    	$query = Ticket::query()->mine()->with(['assignedOwner:id,name', 'createdBy:id,name',])->withCount('articles');
+	    }
 
 	    $query->when($filters['date_from'] ?? null, function ($q, $value) {
 	        $q->whereDate('created_at', '>=', $value);

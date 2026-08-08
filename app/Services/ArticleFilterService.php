@@ -10,8 +10,12 @@ class ArticleFilterService
 {
 	//
 	public function articleFilter(array $filters)
-	{
-	    $query = Article::query()->mine()->with(['createdBy:id,name', 'ticket.assignedOwner:id,name',]);
+	{	
+		if (auth()->user()->isAdmin() || auth()->user()->isAgent()) {
+	    	$query = Article::query()->with(['createdBy:id,name', 'ticket.assignedOwner:id,name',]);
+	    }elseif(auth()->user()->isUser()) {
+	    	$query = Article::query()->mine()->with(['createdBy:id,name', 'ticket.assignedOwner:id,name',]);
+	    }
 
 	    $query->when($filters['date_from'] ?? null, function ($q, $value) {
 	        $q->whereDate('created_at', '>=', $value);
