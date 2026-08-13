@@ -65,7 +65,7 @@
                                         <tr>
                                             <td class="text-center"><input type="checkbox" class="row-checkbox" value="{{ $article->id }}"></td>
                                             <td>{{ $article->id }}</td>
-                                            @if($article->direction !== 'Outgoing' && $article->ticket->status !== 'Closed' && $article->status !== 'Junk' && ($article->ticket->owner === Auth::id() || $article->ticket->created_by === Auth::id()))
+                                            @if(!in_array($article->direction, ['Outgoing', 'Internal']) && !in_array($article->ticket->status, ['Closed', 'Junk']) && !$article->trashed() && !$article->ticket->trashed() && $article->created_by != Auth::id() && $article->ticket->owner == Auth::id())
                                             <td>
                                                 <a href="{{ route('articles.reply', $article->id) }}" class="btn btn-sm btn-dark text-white">
                                                     <span class="badge">

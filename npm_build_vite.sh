@@ -1,6 +1,6 @@
 #!/bin/bash
 
-cd /home2/allinsid/tmsdemo.allinside.eu || exit 1
+cd /home2/user/domain || exit 1
 
 if [ ! -d node_modules ]; then
     npm install

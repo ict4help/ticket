@@ -1,9 +1,9 @@
 <!-- <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> -->
 <script type="text/javascript" src="{{ url('quickadmin/js') }}/chart.js"></script>
 <script>
-const statsCtx = document.getElementById('ticketsStatusChart');
+const ticketsStatusCtx = document.getElementById('ticketsStatusChart');
 
-new Chart(statsCtx, {
+new Chart(ticketsStatusCtx, {
     type: 'bar',
     data: {
         labels: @json(array_keys($ticketStat)),
@@ -56,9 +56,56 @@ new Chart(statsCtx, {
     }
 });
 
-const priorityCtx = document.getElementById('ticketsPriorityChart');
+const ticketsActivitCtx = document.getElementById('ticketsActivityChart');
 
-new Chart(priorityCtx, {
+new Chart(ticketsActivitCtx, {
+    type: 'line',
+    data: {
+        labels: @json(
+            $activityDates->map(
+                fn ($date) => \Carbon\Carbon::parse($date)->format('d M')
+            )
+        ),
+        datasets: @json($activityDatasets),
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: {
+            mode: 'index',
+            intersect: false
+        },
+        plugins: {
+            legend: {
+                position: 'bottom'
+            },
+            tooltip: {
+                callbacks: {
+                    label: (context) =>
+                        `${context.dataset.label}: ${context.raw} tickets`
+                }
+            }
+        },
+        scales: {
+            x: {
+                grid: {
+                    display: false
+                }
+            },
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    precision: 0,
+                    stepSize: 1
+                }
+            }
+        }
+    }
+});
+
+const ticketsPriorityCtx = document.getElementById('ticketsPriorityChart');
+
+new Chart(ticketsPriorityCtx, {
     type: 'doughnut',
     data: {
         labels: @json(array_keys($ticketPriority)),
@@ -93,9 +140,81 @@ new Chart(priorityCtx, {
     }
 });
 
-const hourCtx = document.getElementById('ticketsHourChart');
+const articleStatusCtx = document.getElementById('articleStatusChart');
 
-new Chart(hourCtx, {
+new Chart(articleStatusCtx, {
+    type: 'polarArea',
+    data: {
+        labels: @json(array_keys($articleStatus)),
+        datasets: [{
+            data: @json(array_values($articleStatus)),
+            backgroundColor: [
+                '#0d6efd', // Received
+                '#fd7e14', // Draft
+                '#198754', // Send
+            ],
+            borderWidth: 0,
+            hoverOffset: 12
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '65%',
+        plugins: {
+            legend: {
+                position: 'bottom'
+            },
+            tooltip: {
+                callbacks: {
+                    label: (context) => {
+                        return `${context.label}: ${context.raw} articles`;
+                    }
+                }
+            }
+        }
+    }
+});
+
+const articleDirectionCtx = document.getElementById('articleDirectionChart');
+
+new Chart(articleDirectionCtx, {
+    type: 'radar',
+    data: {
+        labels: @json(array_keys($articleDirection)),
+        datasets: [{
+            data: @json(array_values($articleDirection)),
+            backgroundColor: [
+                '#0d6efd', // Incoming
+                '#fd7e14', // Outgoing
+                '#198754', // Received
+            ],
+            borderWidth: 0,
+            hoverOffset: 12
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '65%',
+        plugins: {
+            legend: {
+                position: 'bottom'
+            },
+            tooltip: {
+                callbacks: {
+                    label: (context) => {
+                        return `${context.label}: ${context.raw} articles`;
+                    }
+                }
+            }
+        }
+    }
+});
+
+const ticketsHourCtx = document.getElementById('ticketsHourChart');
+
+new Chart(ticketsHourCtx, {
     type: 'line',
     data: {
         labels: @json(array_keys($ticketHours->toArray())),

@@ -22,6 +22,9 @@ class DashboardsController extends Controller
         if (auth()->user()->isAdmin()) {
             $ticketStats = Ticket::selectRaw('status, COUNT(*) as total')->groupBy('status')->pluck('total', 'status');
             $ticketPriorities = Ticket::selectRaw('priority, COUNT(*) as total')->groupBy('priority')->pluck('total', 'priority');
+            $ticketActivities = Ticket::query()->selectRaw('DATE(updated_at) as date, owner, COUNT(*) as total')->with('assignedOwner:id,name')->where('updated_at', '>=', now()->subDays(6)->startOfDay())->whereNotNull('owner')->groupBy('date', 'owner')->orderBy('date')->get();
+            $articleStatuses = Article::selectRaw('status, COUNT(*) as total')->groupBy('status')->pluck('total', 'status');
+            $articleDirections = Article::selectRaw('direction, COUNT(*) as total')->groupBy('direction')->pluck('total', 'direction');
 
             $junkCount = Ticket::onlyTrashed()->count();
 
@@ -39,6 +42,35 @@ class DashboardsController extends Controller
                 'Medium'    => $ticketPriorities['Medium'] ?? 0,
                 'Low'       => $ticketPriorities['Low'] ?? 0,
             ];
+
+            $articleStatus = [
+                'Received'  => $articleStatuses['Received'] ?? 0,
+                'Draft'      => $articleStatuses['Draft'] ?? 0,
+                'Send'    => $articleStatuses['Send'] ?? 0,
+            ];
+
+            $articleDirection = [
+                'Incoming'  => $articleDirections['Incoming'] ?? 0,
+                'Outgoing'      => $articleDirections['Outgoing'] ?? 0,
+                'Internal'    => $articleDirections['Internal'] ?? 0,
+            ];
+
+            $activityDates = collect(range(6, 0))->map(fn ($i) => now()->subDays($i)->format('Y-m-d'));
+            $activityOwners = $ticketActivities
+                ->map(fn ($item) => [
+                    'id' => $item->owner,
+                    'name' => $item->assignedOwner?->name ?? __('Unassigned'),
+                ])
+                ->unique('id')
+                ->values();
+            $activityDatasets = $activityOwners->map(function ($owner) use ($ticketActivities, $activityDates) {
+                return [
+                    'label' => $owner['name'],
+                    'data' => $activityDates->map(function ($date) use ($ticketActivities, $owner) {
+                        return $ticketActivities->where('date', $date)->where('owner', $owner['id'])->sum('total');
+                    })->values(),
+                ];
+            });
 
             $hours = collect(range(0, 23))->mapWithKeys(function ($hour) {
                 return [sprintf('%02d:00', $hour) => 0];
@@ -78,11 +110,14 @@ class DashboardsController extends Controller
             $usersActiveCount = (clone $users)->where('status', 'Active')->count();
             $usersInactiveCount = (clone $users)->where('status', 'Inactive')->count();
 
-            return view('dashboard', compact('ticketStat', 'ticketPriority', 'ticketHours', 'ticketRecentActivities', 'newTickets', 'ticketsCount', 'ticketsNewCount', 'ticketsOpenCount', 'ticketsUnresolvedCount', 'ticketsClosedCount', 'ticketsJunkCount', 'users', 'usersCount', 'usersActiveCount', 'usersInactiveCount'));
+            return view('dashboard', compact('ticketStat', 'ticketPriority', 'ticketActivities', 'activityDates', 'activityDatasets', 'articleStatus', 'articleDirection', 'ticketHours', 'ticketRecentActivities', 'newTickets', 'ticketsCount', 'ticketsNewCount', 'ticketsOpenCount', 'ticketsUnresolvedCount', 'ticketsClosedCount', 'ticketsJunkCount', 'users', 'usersCount', 'usersActiveCount', 'usersInactiveCount'));
 
         }elseif (auth()->user()->isAgent()) {
             $ticketStats = Ticket::owner()->selectRaw('status, COUNT(*) as total')->groupBy('status')->pluck('total', 'status');
             $ticketPriorities = Ticket::owner()->selectRaw('priority, COUNT(*) as total')->groupBy('priority')->pluck('total', 'priority');
+            $ticketActivities = Ticket::query()->owner()->selectRaw('DATE(updated_at) as date, owner, COUNT(*) as total')->with('assignedOwner:id,name')->where('updated_at', '>=', now()->subDays(6)->startOfDay())->whereNotNull('owner')->groupBy('date', 'owner')->orderBy('date')->get();
+            $articleStatuses = Article::mine()->selectRaw('status, COUNT(*) as total')->groupBy('status')->pluck('total', 'status');
+            $articleDirections = Article::mine()->selectRaw('direction, COUNT(*) as total')->groupBy('direction')->pluck('total', 'direction');
 
             $ticketsJunkCount = Ticket::owner()->onlyTrashed()->count();
 
@@ -100,6 +135,35 @@ class DashboardsController extends Controller
                 'Medium'    => $ticketPriorities['Medium'] ?? 0,
                 'Low'       => $ticketPriorities['Low'] ?? 0,
             ];
+
+            $articleStatus = [
+                'Received'  => $articleStatuses['Received'] ?? 0,
+                'Draft'      => $articleStatuses['Draft'] ?? 0,
+                'Send'    => $articleStatuses['Send'] ?? 0,
+            ];
+
+            $articleDirection = [
+                'Incoming'  => $articleDirections['Incoming'] ?? 0,
+                'Outgoing'      => $articleDirections['Outgoing'] ?? 0,
+                'Internal'    => $articleDirections['Internal'] ?? 0,
+            ];
+
+            $activityDates = collect(range(6, 0))->map(fn ($i) => now()->subDays($i)->format('Y-m-d'));
+            $activityOwners = $ticketActivities
+                ->map(fn ($item) => [
+                    'id' => $item->owner,
+                    'name' => $item->assignedOwner?->name ?? __('Unassigned'),
+                ])
+                ->unique('id')
+                ->values();
+            $activityDatasets = $activityOwners->map(function ($owner) use ($ticketActivities, $activityDates) {
+                return [
+                    'label' => $owner['name'],
+                    'data' => $activityDates->map(function ($date) use ($ticketActivities, $owner) {
+                        return $ticketActivities->where('date', $date)->where('owner', $owner['id'])->sum('total');
+                    })->values(),
+                ];
+            });
 
             $hours = collect(range(0, 23))->mapWithKeys(function ($hour) {
                 return [sprintf('%02d:00', $hour) => 0];
@@ -131,11 +195,13 @@ class DashboardsController extends Controller
             $ticketsClosedCount = (clone $tickets)->where('status', 'Closed')->count();
             $ticketsJunkCount = $ticketsJunkCount;
 
-            return view('dashboard', compact('ticketStat', 'ticketPriority', 'ticketHours', 'ticketRecentActivities', 'newTickets', 'ticketsCount', 'ticketsNewCount', 'ticketsOpenCount', 'ticketsUnresolvedCount', 'ticketsClosedCount', 'ticketsJunkCount'));
+            return view('dashboard', compact('ticketStat', 'ticketPriority', 'ticketActivities', 'activityDates', 'activityDatasets', 'articleStatus', 'articleDirection', 'ticketHours', 'ticketRecentActivities', 'newTickets', 'ticketsCount', 'ticketsNewCount', 'ticketsOpenCount', 'ticketsUnresolvedCount', 'ticketsClosedCount', 'ticketsJunkCount'));
 
         }elseif (auth()->user()->isUser()) {
             $ticketStats = Ticket::mine()->selectRaw('status, COUNT(*) as total')->groupBy('status')->pluck('total', 'status');
             $ticketPriorities = Ticket::mine()->selectRaw('priority, COUNT(*) as total')->groupBy('priority')->pluck('total', 'priority');
+            $articleStatuses = Article::mine()->selectRaw('status, COUNT(*) as total')->groupBy('status')->pluck('total', 'status');
+            $articleDirections = Article::mine()->selectRaw('direction, COUNT(*) as total')->groupBy('direction')->pluck('total', 'direction');
 
             $ticketMineStats = [
                 'New'      => $ticketStats['New'] ?? 0,
@@ -150,6 +216,18 @@ class DashboardsController extends Controller
                 'High'      => $ticketPriorities['High'] ?? 0,
                 'Medium'    => $ticketPriorities['Medium'] ?? 0,
                 'Low'       => $ticketPriorities['Low'] ?? 0,
+            ];
+
+            $articleMineStatus = [
+                'Received'  => $articleStatuses['Received'] ?? 0,
+                'Draft'      => $articleStatuses['Draft'] ?? 0,
+                'Send'    => $articleStatuses['Send'] ?? 0,
+            ];
+
+            $articleMineDirections = [
+                'Incoming'  => $articleDirections['Incoming'] ?? 0,
+                'Outgoing'      => $articleDirections['Outgoing'] ?? 0,
+                'Internal'    => $articleDirections['Internal'] ?? 0,
             ];
 
             $ticketsMineCount = $ticketStats->sum();
@@ -174,7 +252,7 @@ class DashboardsController extends Controller
 
             $ticketRecentActivities = Ticket::mine()->latest('updated_at')->take(10)->get();
 
-            return view('dashboard', compact('ticketMineStats', 'ticketMinePriority', 'ticketsMineCount', 'ticketsMineOpenCount', 'ticketsMineNewCount', 'ticketMineHours', 'ticketRecentActivities'));
+            return view('dashboard', compact('ticketMineStats', 'ticketMinePriority', 'articleMineStatus', 'articleMineDirections', 'ticketsMineCount', 'ticketsMineOpenCount', 'ticketsMineNewCount', 'ticketMineHours', 'ticketRecentActivities'));
         }
     }
 
