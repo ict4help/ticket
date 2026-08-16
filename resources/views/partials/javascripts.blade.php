@@ -50,6 +50,17 @@ const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstra
         );
     });
 
+    // DataTables redraw
+    $('#example').on('draw.dt', function () {
+        $('#select-all').prop('checked', false);
+        $('#example tbody .row-checkbox').prop('checked', false);
+    });
+
+    $(window).on('pageshow', function () {
+        $('#select-all').prop('checked', false);
+        $('#example tbody .row-checkbox').prop('checked', false);
+    });
+
     $.ajaxSetup({
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')

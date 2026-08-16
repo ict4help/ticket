@@ -41,7 +41,7 @@
 
                     @if(auth()->user()->isAdmin() || auth()->user()->isAgent())
                         <li>
-                            <a class="nav-link {{ request()->routeIs('filterNoteMain.*') ? 'active fw-semibold' : '' }}" href="{{ route('filter.filterNoteMain') }}">
+                            <a class="nav-link {{ request()->routeIs('note.*') ? 'active fw-semibold' : '' }}" href="{{ route('note.index') }}">
                                 {{ __('Note') }}
                             </a>
                         </li>
@@ -61,29 +61,55 @@
                             <a class="nav-link {{ request()->routeIs('mailflow.*') ? 'active fw-semibold' : '' }}" href="{{ route('mailflow.index') }}">
                                  {{ __('Mail Flow') }}
                              </a>
+                        </li>                    
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-funnel"></i> {{ __('Filters') }}
+                            </a>
+                            <ul class="dropdown-menu">
+                                <div class="d-flex justify-content-between align-items-center px-3 py-2">
+                                    <li>
+                                        <a class="nav-link {{ request()->routeIs('filterTicketMain.*') ? 'active fw-semibold' : '' }}" href="{{ route('filter.filterTicketMain') }}">
+                                            {{ __('Ticket') }}
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="nav-link {{ request()->routeIs('filterArticleMain.*') ? 'active fw-semibold' : '' }}" href="{{ route('filter.filterArticleMain') }}">
+                                            {{ __('Article') }}
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="nav-link {{ request()->routeIs('filterNoteMain.*') ? 'active fw-semibold' : '' }}" href="{{ route('filter.filterNoteMain') }}">
+                                            {{ __('Note') }}
+                                        </a>
+                                    </li>
+                                </div>
+                            </ul>                       
+                        </li>
+                    @elseif(auth()->user()->isUser())
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-funnel"></i> {{ __('Filters') }}
+                            </a>
+                            <ul class="dropdown-menu">
+                                <div class="d-flex justify-content-between align-items-center px-3 py-2">
+                                    <li>
+                                        <a class="nav-link {{ request()->routeIs('filterTicketMain.*') ? 'active fw-semibold' : '' }}" href="{{ route('filter.filterTicketMain') }}">
+                                            {{ __('Ticket') }}
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="nav-link {{ request()->routeIs('filterArticleMain.*') ? 'active fw-semibold' : '' }}" href="{{ route('filter.filterArticleMain') }}">
+                                            {{ __('Article') }}
+                                        </a>
+                                    </li>
+
+                                </div>
+                            </ul>                       
                         </li>
                     @else
                     @endif
-
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="bi bi-funnel"></i> {{ __('Filters') }}
-                        </a>
-                        <ul class="dropdown-menu">
-                            <div class="d-flex justify-content-between align-items-center px-3 py-2">
-                                <li>
-                                    <a class="nav-link {{ request()->routeIs('filterTicketMain.*') ? 'active fw-semibold' : '' }}" href="{{ route('filter.filterTicketMain') }}">
-                                        {{ __('Ticket') }}
-                                    </a>
-                                </li>
-                                <li>
-                                    <a class="nav-link {{ request()->routeIs('filterArticleMain.*') ? 'active fw-semibold' : '' }}" href="{{ route('filter.filterArticleMain') }}">
-                                        {{ __('Article') }}
-                                    </a>
-                                </li>
-                            </div>
-                        </ul>                       
-                    </li>
 
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">

@@ -32,7 +32,7 @@ class ArticlesController extends Controller
             $articles = (clone $articlesQuery)->latest('updated_at')->take(100)->get();
             $articleRecentActivities = (clone $articlesQuery)->latest('updated_at')->take(10)->get();
         }else{
-            $articlesMine = Article::mine();        
+            $articlesMine = Article::mine();
             $articles = $articlesMine->get();
             $articleRecentActivities = (clone $articlesMine)->latest('updated_at')->take(10)->get();
         }        
