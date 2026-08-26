@@ -1,6 +1,7 @@
 <!-- <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> -->
 <script type="text/javascript" src="{{ url('quickadmin/js') }}/chart.js"></script>
-<script>
+
+<script>    
 const ticketsStatusCtx = document.getElementById('ticketsStatusChart');
 
 new Chart(ticketsStatusCtx, {
