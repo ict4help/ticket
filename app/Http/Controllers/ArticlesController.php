@@ -75,7 +75,7 @@ class ArticlesController extends Controller
 
         $body = ArticleService::getBodyContent($article);
 
-        $ticket = Ticket::findOrFail($article->ticket_id);
+        $ticket = Ticket::withTrashed()->findOrFail($article->ticket_id);
         $attachments = ArticleService::getArticleAttachments($article);
 
         $articleNotes = ArticleNote::where('article_id',$article->id)->orderBy('id', 'desc')->get();
@@ -105,7 +105,7 @@ class ArticlesController extends Controller
 
         $body = ArticleService::getBodyContent($article);
 
-        $ticket = Ticket::findOrFail($article->ticket_id);
+        $ticket = Ticket::withTrashed()->findOrFail($article->ticket_id);
         $attachments = ArticleService::getArticleAttachments($article);
 
         $articleNotes = ArticleNote::where('article_id',$article->id)->orderBy('id', 'desc')->get();

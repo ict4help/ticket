@@ -33,8 +33,13 @@
                             <input type="date" name="date_to" value="{{ request('date_to') }}" class="form-control">
                         </div>
 
-                        <div class="col-md-2">
-                            <label class="form-label">{{ __('Ticket Number') }}</label>
+                        <div class="col-md-1">
+                            <label class="form-label">{{ __('Article ID') }}</label>
+                            <input type="text" name="id" value="{{ request('id') }}" class="form-control">
+                        </div>
+
+                        <div class="col-md-1">
+                            <label class="form-label">{{ __('Ticket No. #') }}</label>
                             <input type="text" name="ticket_number" value="{{ request('ticket_number') }}" class="form-control">
                         </div>
 

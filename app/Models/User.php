@@ -42,7 +42,7 @@ class User extends Authenticatable
 
     public function isSystem(): bool
     {
-        return $this->id === 1;
+        return $this->id === 2;
     }
 
     public function isAdmin(): bool

@@ -29,6 +29,10 @@ class ArticleFilterService
 	        $q->where('ticket_id', $value);
 	    });
 
+	    $query->when($filters['id'] ?? null, function ($q, $value) {
+	        $q->where('id', '=', $value);
+	    });
+
 	    $query->when($filters['ticket_number'] ?? null, function ($q, $value) {
 	        $q->where('ticket_number', $value);
 	    });
