@@ -10,7 +10,7 @@
         </div>
     </div>
 
-    <div class="row justify-content-center py-2 p-2">
+    <div class="row justify-content-center py-2 p-2 mb-4">
         <div class="col-md-12">
                 <div class="row justify-center p-4 g-4 gap-3">
                     <div class="col-md-4 col-sm-12 p-4 sm:p-8 bg-white shadow sm:rounded-lg">
