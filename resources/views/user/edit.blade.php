@@ -51,6 +51,19 @@
 		                </select>
 		            </div>
 	            </div>
+	            <div class="modal-body">
+	            	<div class="mb-3">
+                        <label class="form-label">{{ __('Department') }}</label>
+                        <select name="department_id" class="form-select">
+                            @foreach($departments as $department)
+                                <option value="{{ $department->id }}"
+                                	@if($department->id == $user->department?->id) selected @endif>
+                                    {{ $department->name }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
 				<div class="modal-body">
 					<div class="mb-3">
 			            <label for="userEditEmail" class="form-label">{{ __('Email') }}</label>

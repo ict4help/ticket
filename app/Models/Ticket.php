@@ -14,7 +14,7 @@ class Ticket extends Model
     use HasFactory, SoftDeletes;
     
     protected $table = 'tickets';
-    protected $fillable = ['ticket_number', 'status', 'priority', 'title', 'customer', 'owner', 'created_by', 'updated_by'];
+    protected $fillable = ['ticket_number', 'department_id', 'status', 'priority', 'title', 'customer', 'owner', 'created_by', 'updated_by'];
 
     protected static function booted(): void
     {
@@ -85,6 +85,11 @@ class Ticket extends Model
     public function articleNotes()
     {
         return $this->hasMany(ArticleNote::class);
+    }
+
+    public function department()
+    {
+        return $this->belongsTo(Department::class)->withTrashed();
     }
 
     public function createdBy()

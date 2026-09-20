@@ -38,7 +38,20 @@
                             <input type="text" name="ticket_number" value="{{ request('ticket_number') }}" class="form-control">
                         </div>
 
-                        <div class="col-md-6">
+                        <div class="col-md-2">
+                            <label class="form-label">{{ __('Department') }}</label>
+                            <select name="department_id" class="form-select">
+                                <option value="">{{ __('All') }}</option>
+                                @foreach($departments as $department)
+                                    <option value="{{ $department->id }}"
+                                        @selected(request('department_id') == $department->id)>
+                                        {{ $department->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
                             <label class="form-label">{{ __('Title') }}</label>
                             <input type="text" name="title" value="{{ request('title') }}" class="form-control">
                         </div>
@@ -166,7 +179,8 @@
                         <tr>
                             <th class="text-center"><input type="checkbox" id="select-all"></th>
                             <th>{{ __('Ticket #') }}</th>
-                            <th>{{ __('Title') }}</th>
+                            <th>{{ __('Department') }}</th>
+                            <th>{{ __('Title') }}</th>                            
                             <th>{{ __('Customer') }}</th>
                             <th>{{ __('Owner') }}</th>
                             <th>{{ __('Status') }}</th>
@@ -185,6 +199,7 @@
                                 <tr>
                                     <td class="text-center"><input type="checkbox" class="row-checkbox" value="{{ $ticket->id }}"></td>
                                     <td><a href="{{ route('ticket.show', $ticket->id) }}">{{ $ticket->ticket_number }}</a></td>
+                                    <td>{{ $ticket->department?->name }}</td>
                                     <td>{{ \Illuminate\Support\Str::limit($ticket->title, 50) }}</td>
                                     <td>{{ $ticket->customer }}</td>
                                     <td>{{ $ticket->assignedOwner?->name }}</td>

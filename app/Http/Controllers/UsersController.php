@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use App\Models\User;
 use App\Models\Company;
+use App\Models\Department;
 use App\Models\Ticket;
 use DB;
 use Auth;
@@ -26,8 +27,9 @@ class UsersController extends Controller
         // $users = User::withTrashed()->get();
         $users = User::withTrashed()->get();
         $companies = Company::orderBy('name', 'asc')->get();
+        $departments = Department::orderBy('name')->get();
 
-        return view('user.index', compact('users', 'companies'));
+        return view('user.index', compact('users', 'companies', 'departments'));
     }
 
     /**
@@ -65,6 +67,7 @@ class UsersController extends Controller
         $user->status      = $request->input('status');        
         $user->role        = $request->input('role');
         $user->company_id  = $request->input('company_id');
+        $user->department_id  = $request->input('department_id');
         $user->created_by  = Auth::user()->id;
         $user->updated_by  = Auth::user()->id;
 
@@ -156,6 +159,7 @@ class UsersController extends Controller
         $user->status = $request->status;
         $user->role = $request->role;        
         $user->company_id  = $request->company_id;
+        $user->department_id  = $request->department_id;
 
         if ($request->filled('email')) {
             $user->email = $request->email;

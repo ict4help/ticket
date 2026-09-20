@@ -30,6 +30,10 @@ class TicketFilterService
 	        $q->where('ticket_number', $value);
 	    });
 
+	    $query->when($filters['department_id'] ?? null, function ($q, $value) {
+	        $q->where('department_id', $value);
+	    });
+
 	    $query->when($filters['title'] ?? null, function ($q, $value) {
 	        $q->where('title', 'like', "%{$value}%");
 	    });

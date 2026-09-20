@@ -128,6 +128,7 @@ class TicketsController extends Controller
 
             $ticket = Ticket::create([
                 'ticket_number'            => TicketService::generateTicketNumber(),
+                'department_id'            => auth()->user()->department_id,
                 'status'                   => $ticketStatus,
                 'priority'                 => $request->priority,
                 'title'                    => $request->title,

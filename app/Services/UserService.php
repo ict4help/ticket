@@ -33,6 +33,7 @@ class UserService
                     'role'              => 'User',
                     'status'            => 'Active',
                     'company_id'        => 0,
+                    'department_id'     => 0,
                     'password'          => Hash::make(Str::random(64)),
                     'email_verified_at' => null,
                     'created_by'        => auth()->id(),

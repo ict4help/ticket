@@ -36,13 +36,27 @@
 				</div>				
 				<div class="modal-body">
 					<div class="mb-3">
-		                <label for="companyId">{{ __('Company') }}</label>
+		                <label for="companyId" class="form-label">{{ __('Company') }}</label>
 	                    <select class="form-select" name="company_id" id="companyId" aria-label="companyId" required>
 		                    <option value="" disabled selected>{{ __('Select an option...') }}</option>
 		                    @foreach($companies as $company) <option value="{{ $company->id }}">{{ $company->name }}</option>@endforeach
 		                </select>
 		            </div>
 	            </div>
+	            <div class="modal-body">
+	            	<div class="mb-3">
+                        <label class="form-label">{{ __('Department') }}</label>
+                        <select name="department_id" class="form-select">
+                            <option value="">{{ __('Select an option...') }}</option>
+                            @foreach($departments as $department)
+                                <option value="{{ $department->id }}"
+                                    @selected(request('department_id') == $department->id)>
+                                    {{ $department->name }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
 				<div class="modal-body">
 					<div class="mb-3">
 			            <label for="userCreateEmail" class="form-label">{{ __('Email') }}</label>

@@ -12,7 +12,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 
-#[Fillable(['name', 'status', 'role', 'company_id', 'email', 'password', 'created_by', 'updated_by'])]
+#[Fillable(['name', 'status', 'role', 'company_id', 'department_id', 'email', 'password', 'created_by', 'updated_by'])]
 #[Hidden(['password', 'remember_token'])]
 
 class User extends Authenticatable
@@ -78,7 +78,12 @@ class User extends Authenticatable
     public function company()
     {
         return $this->belongsTo(Company::class, 'company_id')->withTrashed();
-    }    
+    }
+
+    public function department()
+    {
+        return $this->belongsTo(Department::class)->withTrashed();
+    }
 
     public function createdBy()
     {

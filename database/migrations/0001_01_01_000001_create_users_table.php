@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('status', 9);
             $table->string('role', 6);            
             $table->unsignedInteger('company_id')->nullable();
+            $table->unsignedInteger('department_id')->nullable();
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');

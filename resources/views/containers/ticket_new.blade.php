@@ -47,6 +47,7 @@
                                 <th class="text-center"><input type="checkbox" id="select-all"></th>
                                 <th>{{ __('ID') }}</th>
                                 <th>{{ __('T#') }}</th>
+                                <th>{{ __('Department') }}</th>
                                 <th>{{ __('Status') }}</th>
                                 <th>{{ __('Title') }}</th>
                                 <th>{{ __('Customer') }}</th>
@@ -63,6 +64,7 @@
                                         <td class="text-center"><input type="checkbox" class="row-checkbox" value="{{ $ticket->id }}"></td>
                                         <td>{{ $ticket->id }}</td>
                                         <td>{{ $ticket->ticket_number }}</td>
+                                        <td>{{ $ticket->department?->name }}</td>
                                         <td>{{ $ticket->status }}</td>
                                         <td>{{ \Illuminate\Support\Str::limit($ticket->title, 50, '…') }}</td>
                                         <td>{{ $ticket->customer }}</td>

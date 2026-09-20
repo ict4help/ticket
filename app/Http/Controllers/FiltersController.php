@@ -14,6 +14,7 @@ use App\Models\Filter;
 use App\Models\Article;
 use App\Models\ArticleNote;
 use App\Models\User;
+use App\Models\Department;
 
 class FiltersController extends Controller
 {
@@ -31,9 +32,10 @@ class FiltersController extends Controller
         if (auth()->user()->isAdmin() || auth()->user()->isAgent()) {
             $ticketFilters = $ticketFilterService->ticketFilter($request->all());
             $users = User::orderBy('name')->get();
+            $departments = Department::orderBy('name')->get();
             $ticketRecentActivities = Ticket::with(['assignedOwner'])->latest('updated_at')->take(10)->get();
 
-            return view('filter.ticket', compact('ticketFilters', 'users', 'ticketRecentActivities'));
+            return view('filter.ticket', compact('ticketFilters', 'users', 'departments', 'ticketRecentActivities'));
         }elseif (auth()->user()->isUser()) {
             $ticketFilters = $ticketFilterService->ticketFilter($request->all());
             $users = User::mine()->orderBy('name')->get();

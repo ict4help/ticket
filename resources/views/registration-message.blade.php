@@ -9,10 +9,10 @@
 <div class="container">
     <div class="text-center text-secondary fs-6">
         <div class="fs-5 mb-4">
-            Welcome to MyCar!
+            Welcome to TMS!
         </div>
         <p>Your account is Disabled, but wait for an Admin to change the status.</p>
-        </n>You'll be notified by email when the account is ready for use
+        </n>You'll be notified by email when the account is ready for use.
     </div>
 </div>
 

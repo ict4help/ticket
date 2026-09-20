@@ -14,6 +14,7 @@ use App\Models\Ticket;
 use App\Models\Article;
 use App\Models\Attachment;
 use App\Models\User;
+use App\Models\Department;
 
 class ImapService
 {
@@ -41,16 +42,31 @@ class ImapService
         }
     }
 
-    private function connect()
+    private function getImapCredentials(Department $department): array
     {
+        $key = strtoupper(str_replace(['@', '.', '-', '+'], '_', $department->email));
+
+        return [
+            'username' => env("IMAP_{$key}_USERNAME"),
+            'password' => env("IMAP_{$key}_PASSWORD"),
+        ];
+    }
+
+    private function connect(?Department $department = null)
+    {
+        $credentials = $department ? $this->getImapCredentials($department) : [
+            'username' => env('IMAP_USERNAME'),
+            'password' => env('IMAP_PASSWORD'),
+        ];
+
         try {
             $client = (new ClientManager())->make([
                 'host'          => env('IMAP_HOST'),
                 'port'          => env('IMAP_PORT'),
                 'encryption'    => env('IMAP_ENCRYPTION'),
                 'validate_cert' => env('IMAP_VALIDATE_CERT'),
-                'username'      => env('IMAP_USERNAME'),
-                'password'      => env('IMAP_PASSWORD'),
+                'username'      => $credentials['username'],
+                'password'      => $credentials['password'],
                 'protocol'      => 'imap',
             ]);
 
@@ -60,7 +76,13 @@ class ImapService
 
         } catch (\Throwable $e) {
              Log::warning('IMAP connection failed: '. $e->getMessage());
-            return $e;
+             
+            //if one department is not founded return Call to undefined method ConnectionFailedException::getFolder()
+            // return $e;
+
+            //We use this if we have more departments and avoid Call to undefined method ConnectionFailedException::getFolder()
+            // The actual error is propagated and can be handled by the higher level.
+            throw $e;
         }
     }
 
@@ -97,13 +119,27 @@ class ImapService
         return $folders;
     }
 
-    public function fetch(): void
+    public function fetch(?Department $department = null): void
     {
+        if ($department) {
+            $this->fetchDepartment($department);
+            return;
+        }
+
+        Department::each(function (Department $department) {
+            $this->fetchDepartment($department);
+        });
+    }
+
+    private function fetchDepartment(Department $department): void
+    {
+        Log::info("Fetching emails for Department: {$department->name} ({$department->email})");
+
         // We make a Benchmark in Logs to follow the email IMAP servers timeout
         set_time_limit(230);
         $start = microtime(true);
 
-        $client = $this->connect();
+        $client = $this->connect($department);
 
         $appSettingHelper = AppSettingHelper::get();
 
@@ -127,7 +163,8 @@ class ImapService
             // If one email is corrupted, the others are still processed.
             try {
 
-                $this->processMessage($message);
+                // $this->processMessage($message);
+                $this->processMessage($message, $department);
 
                 // Mark as read
                 // $message->setFlag('Seen');
@@ -179,10 +216,10 @@ class ImapService
         return trim((string) $id, " <>\t\r\n");
     }
 
-    private function processMessage($message): void
+    private function processMessage($message, Department $department): void
     {
         //We check if an error occurs with attachments, we are not left with a created ticket and no article.
-        DB::transaction(function () use ($message) {
+        DB::transaction(function () use ($message, $department) {
 
             $messageId = (string) $message->getMessageId();
 
@@ -242,7 +279,7 @@ class ImapService
 
                 $from = $message->getFrom()->first();
 
-                $ticket = $this->createTicket($message);
+                $ticket = $this->createTicket($message, $department);
 
                 Log::info("_______________________________");
                 Log::info("Created ticket {$ticket->ticket_number}");
@@ -348,13 +385,14 @@ class ImapService
         return null;
     }
 
-    private function createTicket($message): Ticket
+    private function createTicket($message, Department $department): Ticket
     {
         $from = $message->getFrom()->first();
         // dd($message->getFrom(), $message->getFrom()->first());
 
         return Ticket::create([
             'ticket_number' => TicketService::generateTicketNumber(),
+            'department_id' => $department->id,
             'status'        => 'New',
             'priority'      => 'Medium',
             'title'         => (string) $message->getSubject(),

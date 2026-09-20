@@ -43,6 +43,7 @@
                                         <th>{{ __('Status') }}</th>
                                         <th>{{ __('Role') }}</th>
                                         <th>{{ __('Company') }}</th>
+                                        <th>{{ __('Department') }}</th>
                                         <th>{{ __('Email') }}</th>
                                         <th>{{ __('Created By') }}</th>
                                         <th>{{ __('Updated By') }}</th>
@@ -68,6 +69,7 @@
                                                 <td>{{ $user->status }}</td>
                                                 <td>{{ $user->role }}</td>
                                                 <td>{{ $user->company?->name }}</td>
+                                                <td>{{ $user->department?->name }}</td>
                                                 <td>{{ $user->email }}</td>
                                                 <td>{{$user->createdBy?->name}}</td>
                                                 <td>{{$user->updatedBy?->name}}</td>
