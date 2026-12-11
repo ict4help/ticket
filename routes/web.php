@@ -114,6 +114,11 @@ Route::middleware('auth')->group(function () {
     Route::post('/company/massDestroy', [App\Http\Controllers\CompaniesController::class, 'massDestroy'])->name('company.massDestroy');
     Route::patch('/company/{company}/restore', [App\Http\Controllers\CompaniesController::class, 'restore'])->withTrashed()->name('company.restore');
 
+    //Department
+    Route::resource('department', 'App\Http\Controllers\DepartmentsController');
+    Route::post('/department/massDestroy', [App\Http\Controllers\DepartmentsController::class, 'massDestroy'])->name('department.massDestroy');
+    Route::patch('/department/{department}/restore', [App\Http\Controllers\DepartmentsController::class, 'restore'])->withTrashed()->name('department.restore');
+
     //Filter
     Route::resource('filter', 'App\Http\Controllers\FiltersController');
     Route::get('/filterTicketMain', [App\Http\Controllers\FiltersController::class, 'indexTicket'])->name('filter.filterTicketMain');

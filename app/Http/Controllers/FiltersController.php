@@ -31,7 +31,7 @@ class FiltersController extends Controller
     {
         if (auth()->user()->isAdmin() || auth()->user()->isAgent()) {
             $ticketFilters = $ticketFilterService->ticketFilter($request->all());
-            $users = User::orderBy('name')->get();
+            $users = User::agent()->orderBy('name')->get();
             $departments = Department::orderBy('name')->get();
             $ticketRecentActivities = Ticket::with(['assignedOwner'])->latest('updated_at')->take(10)->get();
 
@@ -49,7 +49,7 @@ class FiltersController extends Controller
     {
         if (auth()->user()->isAdmin() || auth()->user()->isAgent()) {
             $articleFilters = $articleFilterService->articleFilter($request->all());
-            $users = User::orderBy('name')->get();
+            $users = User::agent()->orderBy('name')->get();
             $articleRecentActivities = Article::orderBy('id', 'desc')->latest('updated_at')->take(10)->get();
 
             return view('filter.article', compact('articleFilters', 'users', 'articleRecentActivities'));
@@ -68,7 +68,7 @@ class FiltersController extends Controller
         abort_unless(auth()->user()->isAdmin() OR auth()->user()->isAgent(), 403);
 
         $noteFilters = $noteFilterService->noteFilter($request->all());
-        $users = User::orderBy('name')->get();
+        $users = User::agent()->orderBy('name')->get();
         $articleNotes = ArticleNote::orderBy('id', 'desc')->latest('updated_at')->take(10)->get();
 
         return view('filter.note', compact('noteFilters', 'users', 'articleNotes'));
@@ -79,7 +79,7 @@ class FiltersController extends Controller
         abort_unless(auth()->user()->isAdmin() OR auth()->user()->isAgent(), 403);
 
         $companyFilters = $companyFilterService->companyFilter($request->all());
-        $users = User::orderBy('name')->get();
+        $users = User::agent()->orderBy('name')->get();
 
         return view('filter.company', compact('companyFilters', 'users'));
     }

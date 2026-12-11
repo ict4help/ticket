@@ -84,6 +84,11 @@
                                             {{ __('Note') }}
                                         </a>
                                     </li>
+                                    <li>
+                                        <a class="nav-link {{ request()->routeIs('filterCompanyMain.*') ? 'active fw-semibold' : '' }}" href="{{ route('filter.filterCompanyMain') }}">
+                                            {{ __('Company') }}
+                                        </a>
+                                    </li>
                                 </div>
                             </ul>                       
                         </li>
@@ -177,6 +182,13 @@
                                     <a class="dropdown-item"
                                        href="{{ route('company.index') }}">
                                         {{ __('Company') }}
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item"
+                                       href="{{ route('department.index') }}">
+                                        {{ __('Department') }}
                                     </a>
                                 </li>
                                 

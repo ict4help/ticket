@@ -44,7 +44,7 @@
 
             <div class="col-md-12">
                 <x-input-label for="email" :value="__('Email')" />
-                <x-text-input id="email" name="email" type="email" class="mt-1 block w-full" :value="old('email', $user->email)" oninput="this.value = this.value.toLowerCase().replace(/\s/g, '')" autocomplete="email" readonly />
+                <x-text-input id="email" name="email" type="email" class="mt-1 block w-full" :value="old('email', $user->email)" oninput="this.value = this.value.toLowerCase().replace(/\s/g, '')" autocomplete="email" />
                 <x-input-error class="mt-2" :messages="$errors->get('email')" />
 
                 @if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! $user->hasVerifiedEmail())

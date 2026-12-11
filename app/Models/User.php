@@ -65,6 +65,11 @@ class User extends Authenticatable
         return $query->where('created_by', auth()->id())->withTrashed();
     }
 
+    public function scopeAgent($query)
+    {
+        return $query->where('role', 'Agent');
+    }
+
     public function scopeActive($query)
     {
         return $query->where('status', 'Active');

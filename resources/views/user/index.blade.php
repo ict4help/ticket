@@ -132,7 +132,7 @@
                 const editModal = document.getElementById('userEditModal');
 
                 if (editModal) {
-                    editModal.addEventListener('show.bs.modal', function (event) {
+                    editModal.addEventListener('edit.bs.modal', function (event) {
                         const row = event.relatedTarget.closest('tr');
                         document.getElementById('userEditName').value = row.dataset.name;
                         document.getElementById('userEditRole').value = row.dataset.role;
