@@ -1,5 +1,12 @@
 # Ticket Management System (TMS)
 
+IMPORTANT: Please check the DEMO of the application before you get it. Download is free, but support and updates are paid.
+
+<p>Please check our video on <a href="https://www.youtube.com/watch?v=gKHI0T6fxGQ" target="_blank">TMS</a></p>
+<p>Check the demo on <a href="https://tmsdemo.allinsidemarket.eu" target="_blank">DEMO</a></p>
+<p>You can thank to <a href="https://allinsidemarket.eu" target="_blank">Allinside Market Codes</a></p>
+<p>You can buy me a coffee <a href="https://buymeacoffee.com/allinside" target="_blank">Allinside</a></p><a href="https://www.buymeacoffee.com/allinside" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a>
+
 [![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white)](https://laravel.com)
 [![PHP](https://img.shields.io/badge/PHP-8.2+-777BB4?logo=php&logoColor=white)](https://www.php.net)
 [![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?logo=bootstrap&logoColor=white)](https://getbootstrap.com)
