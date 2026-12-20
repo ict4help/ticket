@@ -44,8 +44,8 @@ A modern **Ticket Management System** built with **Laravel**, designed to simpli
 ## Installation
 
 ```bash
-git clone https://github.com/yourusername/ticket-management-system.git
-cd ticket-management-system
+git clone https://github.com/ict4help/ticket.git
+cd ticket
 
 composer install
 npm install
